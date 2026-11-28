@@ -46,7 +46,7 @@ body {
 
 .sheet {
   position: relative;
-  margin-right: 23mm;
+  margin-right: 10mm;
   border-top: 1.4pt solid var(--accent);
   padding-top: 4mm;
 }
@@ -57,13 +57,16 @@ body {
 
 .page-tab {
   position: absolute;
-  right: -23mm;
-  width: 20mm;
-  min-height: 14mm;
-  padding: 1.7mm 1mm;
+  right: -10mm;
+  width: 7.5mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3mm;
+  padding: 1.65mm .55mm 1.9mm;
   border: .5pt solid var(--accent);
-  border-right: 2mm solid var(--accent);
-  border-radius: 2mm 0 0 2mm;
+  border-right: 1.2mm solid var(--accent);
+  border-radius: 1.1mm 0 0 1.1mm;
   background: color-mix(in srgb, var(--accent) 11%, white);
   color: var(--accent);
   text-align: center;
@@ -73,15 +76,17 @@ body {
 
 .page-tab > span {
   display: block;
-  font: 700 9pt system-ui, sans-serif;
+  font: 700 8pt system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
-  margin-bottom: 1.15mm;
 }
 
 .page-tab > strong {
   display: block;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
   font-size: 8.5pt;
   font-weight: 700;
+  letter-spacing: .035em;
 }
 
 h1, h2, h3 {
