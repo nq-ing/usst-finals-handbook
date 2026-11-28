@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='utf-8'?>
+<handbook course="组合数学">
+  <page label="第 1–2 题" keywords="整除容斥 · 常系数递推" color="#27607f">
+    <h1>MIT 18.211 作业 3</h1>
+    <p>原题中文译文 · 按 MIT 原题号逐题带解</p>
+    <h2>原题 1 · 整除容斥</h2>
+    <blockquote>
+      <p>
+        <strong>编写依据</strong>  MIT 原题中文译文，对照本班 PPT 3 第 7–12 张的补集容斥。<a href="https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf#page=1">MIT 原题第 1 页</a>
+      </p>
+    </blockquote>
+    <h3>题面</h3>
+    <p>用容斥原理求 1 至 1000 中不被 2、3、5、7 中任何一个整除的正整数个数。</p>
+    <h3>完整解答</h3>
+    <p>对每组指定除数，交集大小为 1000 除以其乘积向下取整。单重交之和为 500+333+200+142=1175。按 6、10、14、15、21、35 计算两重交之和为 166+100+71+66+47+28=478。按 30、42、70、105 计算三重交为 33+23+14+9=79，四重交为 4。</p>
+    <eq>1000-1175+478-79+4=228.</eq>
+    <h2>原题 2 · 常系数递推</h2>
+    <blockquote>
+      <p>
+        <strong>编写依据</strong>  MIT 原题中文译文，对照本班 PPT 2 第 34–40、54–60 张的递推与通项。<a href="https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf#page=1">MIT 原题第 1 页</a>
+      </p>
+    </blockquote>
+    <h3>题面</h3>
+    <p>设 <m>A_0=2,A_1=1</m>。对 <m>n\geq2</m>，有 <m>A_n=A_{n-1}+6A_{n-2}</m>。求通项。</p>
+    <h3>完整解答</h3>
+    <p>代入 <m>A_n=t^n</m> 得 <m>t^2-t-6=0</m>，两根为 3 和 −2。令 <m>A_n=u3^n+v(-2)^n</m>，初值得 <m>u+v=2,3u-2v=1</m>，故 <m>u=v=1</m>。两初值与递推唯一决定数列。</p>
+    <eq>A_n=3^n+(-2)^n.</eq>
+  </page>
+  <page label="第 3–4 题" keywords="变系数非齐次递推 · 两个指数数列" color="#176d61">
+    <h2>原题 3 · 变系数非齐次递推</h2>
+    <blockquote>
+      <p>
+        <strong>编写依据</strong>  MIT 原题中文译文，对照本班 PPT 2 的初值与递推方法，练习归一化。<a href="https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf#page=1">MIT 原题第 1 页</a>
+      </p>
+    </blockquote>
+    <h3>题面</h3>
+    <p>
+      <m>B_0=0</m>，且对 <m>n\geq1</m>，<m>B_n=nB_{n-1}+3n!</m>。求通项。</p>
+    <h3>完整解答</h3>
+    <p>除以 <m>n!</m>，得到 <m>B_n/n!=B_{n-1}/(n-1)!+3</m>。由零初值累加得 <m>B_n/n!=3n</m>。因此 <m>B_n=3n\cdot n!</m>，在 <m>n=0</m> 时也满足。</p>
+    <h2>原题 4 · 两个指数数列</h2>
+    <blockquote>
+      <p>
+        <strong>编写依据</strong>  MIT 原题中文译文，对照本班 PPT 2 第 15–22、36–40 张的普通母函数与移项。<a href="https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf#page=1">MIT 原题第 1 页</a>
+      </p>
+    </blockquote>
+    <h3>题面</h3>
+    <p>令 <m>C_n=3^n+4^n</m>，<m>n\geq0</m>。求普通母函数，并找常数 <m>a,b</m>，使 <m>C_n=aC_{n-1}+bC_{n-2}</m> 对 <m>n\geq2</m> 成立。</p>
+    <h3>完整解答</h3>
+    <p>分别求两项几何级数，得到</p>
+    <eq>C(x)=\frac{1}{1-3x}+\frac{1}{1-4x}=\frac{2-7x}{1-7x+12x^2}.</eq>
+    <p>等式 <m>(1-7x+12x^2)C(x)=2-7x</m> 在 <m>n\geq2</m> 时右侧系数为零，所以 <m>a=7,b=-12</m>。初值为 <m>C_0=2,C_1=7</m>。</p>
+  </page>
+  <page label="第 5–6 题" keywords="错排的两条递推 · 零个和一个固定点" color="#894054">
+    <h2>原题 5 · 错排的两条递推</h2>
+    <blockquote>
+      <p>
+        <strong>编写依据</strong>  MIT 原题中文译文，对照本班 PPT 3 第 19–23 张的错排。<a href="https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf#page=1">MIT 原题第 1 页</a>
+      </p>
+    </blockquote>
+    <h3>题面</h3>
+    <p>设 <m>D_n</m> 为 <m>n</m> 元排列的错排数。证明 <m>D_n=(n-1)(D_{n-1}+D_{n-2})</m> 对 <m>n\geq2</m> 成立，并证明 <m>D_n=nD_{n-1}+(-1)^n</m> 对 <m>n\geq1</m> 成立。</p>
+    <h3>完整解答</h3>
+    <p>看元素 1 的像 <m>j</m>，有 <m>n-1</m> 种。若 <m>j</m> 的像是 1，则删去这两个元素，剩 <m>D_{n-2}</m> 种。若两者不互换，在置换环中删除元素 1，将它的前驱直接连到 <m>j</m>。未制造固定点，且从 <m>j</m> 的前驱处插回 1 可复原，所以各有 <m>D_{n-1}</m> 种。</p>
+    <p>容斥式为 <m>D_n=n!\sum_{i=0}^n(-1)^i/i!</m>。前 <m>n</m> 项是 <m>nD_{n-1}</m>，剩最后一项 <m>(-1)^n</m>，第二式成立，空排列按 <m>D_0=1</m> 计。</p>
+    <h2>原题 6 · 零个和一个固定点</h2>
+    <blockquote>
+      <p>
+        <strong>编写依据</strong>  MIT 原题中文译文，对照本班 PPT 3 第 19–23 张，比较不同的固定点条件。<a href="https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf#page=1">MIT 原题第 1 页</a>
+      </p>
+    </blockquote>
+    <h3>题面</h3>
+    <p>对每个正整数 <m>n</m>，比较 <m>n</m> 元排列中没有固定点的数目和恰有一个固定点的数目。</p>
+    <h3>完整解答</h3>
+    <p>前者 <m>D_n</m>。后者先指定唯一固定点，再错排余下元素，有 <m>nD_{n-1}</m> 种。由第 5 题，两者之差是 <m>(-1)^n</m>。偶数 <m>n</m> 时前者多 1，奇数 <m>n</m> 时后者多 1。</p>
+  </page>
+  <page label="第 7–8 题" keywords="错排的指数型母函数 · 每组至多三人" color="#8b4c1f">
+    <h2>原题 7 · 错排的指数型母函数</h2>
+    <blockquote>
+      <p>
+        <strong>编写依据</strong>  MIT 原题中文译文，对照本班错排公式与清华母函数样章的指数型母函数。<a href="https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf#page=1">MIT 原题第 1 页</a>
+      </p>
+    </blockquote>
+    <h3>题面</h3>
+    <p>计算错排数的指数型母函数 <m>\sum_{n\geq0}D_n x^n/n!</m>。</p>
+    <h3>完整解答</h3>
+    <p>由容斥 <m>D_n/n!=\sum_{k=0}^n(-1)^k/k!</m>。按 <m>n=k+j</m> 重排形式幂级数，每个固定次数的系数只有有限项。</p>
+    <eq>\sum_{n\geq0}D_n\frac{x^n}{n!}=\left(\sum_{j\geq0}x^j\right)\left(\sum_{k\geq0}\frac{(-x)^k}{k!}\right)=\frac{e^{-x}}{1-x}.</eq>
+    <h2>原题 8 · 每组至多三人</h2>
+    <blockquote>
+      <p>
+        <strong>编写依据</strong>  MIT 原题中文译文，对照清华母函数样章第 3 章的指数型母函数。<a href="https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf#page=1">MIT 原题第 1 页</a>
+      </p>
+    </blockquote>
+    <h3>题面</h3>
+    <p>将编号 1 至 <m>n</m> 划分为若干无序非空块，块的大小只能是 1、2、3。记方案数为 <m>P_n</m>，求其指数型母函数。</p>
+    <h3>完整解答</h3>
+    <p>一个块贡献 <m>x+x^2/2!+x^3/3!</m>。若固定有 <m>m</m> 个块，先按有序块相乘，再除以 <m>m!</m>，因为这些块各有不同的非空元素集合。</p>
+    <eq>\sum_{n\geq0}P_n\frac{x^n}{n!}=\sum_{m\geq0}\frac{(x+x^2/2!+x^3/3!)^m}{m!}</eq>
+    <eq>\exp(x+x^2/2!+x^3/3!).</eq>
+  </page>
+  <page label="第 9 题" keywords="幂和与集合划分" color="#27607f">
+    <h2>原题 9 · 幂和与集合划分</h2>
+    <blockquote>
+      <p>
+        <strong>编写依据</strong>  MIT 原题中文译文，对照PPT 3 第 14 张第二类 Stirling 数和 PPT 1 的组合数。<a href="https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf#page=1">MIT 原题第 1–2 页</a>
+      </p>
+    </blockquote>
+    <h3>题面</h3>
+    <p>设 <m>S(k,r)</m> 为把 <m>k</m> 个不同元素划分为 <m>r</m> 个无序非空块的方案数。对任意正整数 <m>n,k</m>，证明</p>
+    <eq>\sum_{i=1}^n i^k=\sum_{r=1}^k r!S(k,r)\binom{n+1}{r+1}.</eq>
+    <h3>完整解答</h3>
+    <p>
+      <m>i^k</m> 数从一个 <m>k</m> 元集合到一个 <m>i</m> 元集合的函数。若像集恰有 <m>r</m> 元，先选像集，划分定义域为 <m>r</m> 个非空原像，再把原像与选中的像一一对应。因此</p>
+    <eq>i^k=\sum_{r=1}^k\binom{i}{r}r!S(k,r).</eq>
+    <p>对 <m>i</m> 求和。<m>\sum_{i=1}^n\binom{i}{r}=\binom{n+1}{r+1}</m>，因为在 1 至 <m>n+1</m> 中任选 <m>r+1</m> 元，按最大元素 <m>i+1</m> 分类，余下从 1 至 <m>i</m> 选。代入即得。</p>
+  </page>
+  <page label="第 10 题" keywords="只向一条斜线攻击" color="#176d61">
+    <h2>原题 10 · 只向一条斜线攻击</h2>
+    <blockquote>
+      <p>
+        <strong>编写依据</strong>  MIT 原题中文译文，对照PPT 3 的有向相邻禁令与错排，联系原题的棋盘模型。<a href="https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf#page=2">MIT 原题第 2 页</a>
+      </p>
+    </blockquote>
+    <h3>题面</h3>
+    <p>超级车像普通车一样攻击同行同列，也攻击沿东北或西南方向相隔一步的格。在 <m>n\times n</m> 棋盘上放置 <m>n</m> 辆互不攻击的超级车，记方案数为 <m>SR_n</m>。写出容斥式，并证明 <m>SR_n=D_n+D_{n-1}</m>。其中 <m>D_n</m> 是错排数。例如 <m>SR_1=1,SR_2=1,SR_3=3</m>。</p>
+    <h3>完整解答</h3>
+    <p>普通车条件使每行每列恰有一辆。按行从南到北排列，对应列号的排列 <m>p_1,\ldots,p_n</m>。坏事件是 <m>p_{i+1}=p_i+1</m>。指定 <m>k</m> 条相邻坏边，把行顺序压缩为 <m>n-k</m> 段；每段占一段连续且递增的列。这些列段铺满全部列，只需决定各段从左到右的顺序，共 <m>(n-k)!</m>。</p>
+    <eq>SR_n=\sum_{k=0}^{n-1}(-1)^k\binom{n-1}{k}(n-k)!.</eq>
+    <p>等式 <m>\binom{n-1}{k}(n-k)!=(n-1)!(n-k)/k!</m> 可把和延至 <m>k=n</m>，该项为零。把 <m>n-k</m> 拆成两项，第二个和令 <m>j=k-1</m>。</p>
+    <eq>SR_n=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}+(n-1)!\sum_{j=0}^{n-1}\frac{(-1)^j}{j!}=D_n+D_{n-1}.</eq>
+  </page>
+  <page label="第 11 题" keywords="双向一步斜线" color="#894054">
+    <h2>原题 11 · 双向一步斜线</h2>
+    <blockquote>
+      <p>
+        <strong>编写依据</strong>  MIT 原题中文译文，对照PPT 3 的无方向相邻禁令及容斥。<a href="https://math.mit.edu/~apost/courses/18.211_2019/pset3.pdf#page=2">MIT 原题第 2 页</a>
+      </p>
+    </blockquote>
+    <h3>题面</h3>
+    <p>附加题。皇家车兼有普通车和国际象棋中王的攻击能力。王能攻击周围八个相邻格。在 <m>n\times n</m> 棋盘放置 <m>n</m> 辆互不攻击的皇家车，给出方案数表达式。</p>
+    <h3>完整解答</h3>
+    <p>仍由每行每列一辆得到排列。王的同行、同列攻击已包含在普通车条件中。额外坏事件为相邻行的两辆车列号之差的绝对值为 1。取坏边集合 <m>S</m>，令 <m>c(S)</m> 为其中最大的连续边段数，空集取零。每个非空连续段必须单调，因为方向一旦反转就重复使用一列。每段可升或降，有 <m>2^{c(S)}</m> 种选法。压缩后 <m>n-|S|</m> 段以任意顺序铺满各列，故答案为</p>
+    <eq>\sum_{S\subseteq\{1,\ldots,n-1\}}(-1)^{|S|}2^{c(S)}(n-|S|)!.</eq>
+    <p>例如 <m>n=4</m> 时，唯一两种排列是 <m>(2,4,1,3)</m> 和 <m>(3,1,4,2)</m>。这也验证双向限制与上题的差别。</p>
+  </page>
+</handbook>

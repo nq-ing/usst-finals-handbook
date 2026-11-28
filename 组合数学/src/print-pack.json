@@ -1,0 +1,159 @@
+{
+  "filename": "组合数学期末开卷资料.pdf",
+  "topic_index": "topic-index.txt",
+  "index_labels": {
+    "ppt-1": "PPT 1",
+    "ppt-2": "PPT 2",
+    "ppt-3": "PPT 3",
+    "ppt-4": "PPT 4",
+    "quick": "速查",
+    "course-book": "本班教材",
+    "tju-5": "天大讲义 5",
+    "tju-6": "天大讲义 6",
+    "rook-book": "棋盘样章",
+    "gen-book": "母函数样章",
+    "worked-a": "PPT 预测题",
+    "worked-b": "纪要预测题",
+    "practice": "专题练习",
+    "mock": "原创卷",
+    "mit-homework": "MIT 作业",
+    "mit-exam": "MIT 旧卷"
+  },
+  "groups": [
+    {
+      "label": "速查",
+      "title": "考场速查",
+      "color": "#1958a3",
+      "sections": [
+        {"id": "quick", "title": "组合数学开卷速查", "file": "src/quick-reference.xml"}
+      ]
+    },
+    {
+      "label": "课件",
+      "title": "本班老师 PPT · 四份原课件",
+      "color": "#0d627e",
+      "page_grid": [2, 4],
+      "trim_white_margins": true,
+      "sections": [
+        {
+          "id": "ppt-1",
+          "title": "本班 PPT 第 1 份 · 排列组合与模型转换",
+          "file": "references/原件/上理一网畅学-组合数学-第1章.ppt",
+          "slide_count": 71,
+          "print_white": true,
+          "bookmarks": [[19, "排列与组合"], [40, "一一对应与格路"], [49, "模型转换与树"], [58, "全排列生成与字典序"]]
+        },
+        {
+          "id": "ppt-2",
+          "title": "本班 PPT 第 2 份 · 母函数与递归关系",
+          "file": "references/原件/上理一网畅学-组合数学-第2章.ppt",
+          "slide_count": 63,
+          "extra_slide_margins": {"15": [0, 44], "52": [14, 0]},
+          "bookmarks": [[15, "母函数定义"], [34, "递归关系"], [54, "Fibonacci 数列"]]
+        },
+        {
+          "id": "ppt-3",
+          "title": "本班 PPT 第 3 份 · 容斥、禁位与围坐",
+          "file": "references/原件/上理一网畅学-组合数学-第3章.ppt",
+          "slide_count": 72,
+          "bookmarks": [[7, "容斥原理"], [19, "错排"], [24, "例 6.2 与相对禁位"], [36, "棋盘多项式"], [59, "禁位排列"], [65, "夫妻围坐"]]
+        },
+        {
+          "id": "ppt-4",
+          "title": "本班 PPT 第 4 份 · 鸽巢原理与 Ramsey 数",
+          "file": "references/原件/上理一网畅学-组合数学-第4章.ppt",
+          "slide_count": 48,
+          "extra_slide_margins": {"19": [0, 55]},
+          "bookmarks": [[6, "鸽巢原理"], [24, "Ramsey 数"]]
+        }
+      ]
+    },
+    {
+      "label": "教材",
+      "title": "本班教材原页 · 第 4 版",
+      "color": "#007569",
+      "page_grid": [2, 2],
+      "trim_white_margins": true,
+      "sections": [
+        {
+          "id": "course-book",
+          "title": "本班教材原页",
+          "file": "references/原件/上理一网畅学-组合数学第4版教材.pdf",
+          "printed_pages": [[8, 10], [42, 44], [120, 122], [128, 134], [141, 142], [145, 148], [155, 161]],
+          "scan_edge_mm": [12, 15, 7, 10],
+          "bookmarks": [
+            [8, "排列与组合 · 印刷页 8–10"],
+            [42, "递推关系与母函数 · 印刷页 42–44"],
+            [120, "容斥定理 · 印刷页 120–122"],
+            [128, "棋盘与禁位 · 印刷页 128–134"],
+            [141, "欧拉函数、夫妻围坐 · 印刷页 141–142"],
+            [145, "鸽巢原理 · 印刷页 145–148"],
+            [155, "Ramsey 数与章末练习 · 印刷页 155–161"]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "原讲义",
+      "title": "天津大学原讲义",
+      "color": "#6643a5",
+      "page_grid": [2, 2],
+      "trim_white_margins": true,
+      "sections": [
+        {
+          "id": "tju-5",
+          "title": "第 5 讲 · 容斥原理",
+          "file": "references/原件/公开资料/天津大学/何英华-第5讲.pdf",
+          "bookmarks": [[3, "有限制的排列"], [5, "错排与禁位"], [6, "棋盘多项式"], [9, "广义容斥"], [13, "夫妻入座"]]
+        },
+        {
+          "id": "tju-6",
+          "title": "第 6 讲 · 鸽巢原理与 Ramsey 数",
+          "file": "references/原件/公开资料/天津大学/何英华-第6讲.pdf",
+          "bookmarks": [[1, "鸽巢原理"], [3, "Ramsey 定理"], [8, "R(3,4) 的证明"]]
+        }
+      ]
+    },
+    {
+      "label": "样章",
+      "title": "清华大学出版社公开样章",
+      "color": "#9c4b0f",
+      "page_grid": [2, 2],
+      "trim_white_margins": true,
+      "sections": [
+        {
+          "id": "rook-book",
+          "title": "容斥、棋盘多项式与禁位排列",
+          "file": "references/原件/公开资料/清华大学出版社/卢开澄卢华明-组合数学第5版-样章.pdf",
+          "bookmarks": [[10, "棋盘多项式 · 印刷页 129 起"], [13, "禁位排列 · 印刷页 132 起"]]
+        },
+        {
+          "id": "gen-book",
+          "title": "母函数与系数提取",
+          "file": "references/原件/公开资料/清华大学出版社/马昱春高健-面向计算机科学的组合数学-样章.pdf",
+          "bookmarks": [[1, "普通母函数与系数提取"], [4, "母函数的性质"], [7, "整数拆分与 Ferrers 图"], [14, "指数型母函数"], [19, "母函数章末习题"]]
+        }
+      ]
+    },
+    {
+      "label": "例题",
+      "title": "预测题 · 课件与纪要",
+      "color": "#9b3152",
+      "sections": [
+        {"id": "worked-a", "title": "PPT 考点预测题", "file": "src/courseworked.xml"},
+        {"id": "worked-b", "title": "纪要重点预测题", "file": "src/restricted-worked.xml"}
+      ]
+    },
+    {
+      "label": "习题",
+      "title": "专题练习、他校原题与模拟卷",
+      "color": "#516e24",
+      "sections": [
+        {"id": "practice", "title": "六道专题练习", "file": "src/practice.xml"},
+        {"id": "mock", "title": "100 分组合数学原创限时卷", "file": "src/mock-exam.xml"},
+        {"id": "mit-homework", "title": "MIT 18.211 作业 3 · 中文带解", "file": "src/mit-homework.xml"},
+        {"id": "mit-exam", "title": "MIT 18.314 2005 年开卷旧卷 · 中文带解", "file": "src/mit-exam.xml"}
+      ]
+    }
+  ]
+}
