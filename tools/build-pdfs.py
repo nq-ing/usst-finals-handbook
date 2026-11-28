@@ -52,13 +52,13 @@ DOCUMENTS = (
         Section("专题题目", "练习 1–6 · 建模、棋盘、圆桌", BLUE),
     )),
     Document("courses/combinatorics/mock-exam.md", MATH, (
-        Section("第 1–5 题", "先后、错排、容斥、棋盘分块", BLUE),
-        Section("第 6–10 题", "棋盘递推、命中数、圆桌、混合限制", PURPLE),
+        Section("前五题", "第 1–5 题 · 先后、错排、容斥、分块", BLUE),
+        Section("后五题", "第 6–10 题 · 棋盘递推、命中、圆桌", PURPLE),
     )),
     Document("courses/combinatorics/solutions.md", MATH, (
-        Section("专题与 1–2", "练习 1–6 解答、限时卷第 1–2 题评分", BLUE),
-        Section("解答 3–8", "错排、容斥、棋盘、圆桌评分", PURPLE),
-        Section("解答 9–10", "六位偶数、连块位置与评分", ORANGE),
+        Section("专题解答", "练习 1–6、限时卷第 1–2 题评分", BLUE),
+        Section("卷中解答", "第 3–8 题 · 错排、容斥、棋盘、圆桌", PURPLE),
+        Section("卷末解答", "第 9–10 题 · 六位偶数、连块位置", ORANGE),
     )),
     Document("courses/computational-intelligence/handbook.md", "计算智能及其应用", (
         Section("搜索优化", "答题框架、遗传算法、粒子群", TEAL),
