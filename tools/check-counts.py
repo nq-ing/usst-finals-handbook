@@ -5,8 +5,9 @@ from collections import Counter
 from itertools import combinations, permutations
 from pathlib import Path
 import re
+from xml.etree import ElementTree as ET
 
-MATH = Path(__file__).resolve().parents[1] / "courses" / "combinatorics"
+MATH = Path(__file__).resolve().parents[1] / "组合数学" / "src"
 
 
 def assignments(size):
@@ -93,12 +94,21 @@ def main():
             for p in permutations("ABCDEF")
         ),
     ]
-    answers = MATH.joinpath("solutions.md").read_text(encoding="utf-8")
-    for label, values in (("练习 ", practice), ("", mock)):
-        pattern = rf"^\*\*{label}(\d+) · (\d+)。\*\*"
-        published = [(int(i), int(count)) for i, count in re.findall(pattern, answers, re.M)]
+    for filename, label, values in (
+        ("practice.xml", "练习", practice),
+        ("mock-exam.xml", "限时卷", mock),
+    ):
+        published = []
+        for page in ET.parse(MATH / filename).findall("page"):
+            number = None
+            for block in page:
+                if block.tag == "h2":
+                    number = int(re.match(r"第 (\d+) 题", block.text)[1])
+                elif block.tag == "h3" and block.text.startswith("完整解答"):
+                    answer = int(re.fullmatch(r"完整解答(?:与评分)? · (\d+) 种", block.text)[1])
+                    published.append((number, answer))
         assert published == list(enumerate(values, start=1)), (published, values)
-        print(f"{label or '限时卷'}{len(values)} 题：{values}")
+        print(f"{label} {len(values)} 题：{values}")
 
     quick_example_counts = [
         sum(

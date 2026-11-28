@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<handbook course="组合数学">
+  <page label="相对限制" keywords="捆绑、插空、交换对称" color="#1958a3">
+    <h1>组合数学开卷速查</h1>
+    <p>2026 秋 · 纸质开卷 · 适用范围为已掌握的课堂重点及相关方法</p>
+    <blockquote>
+      <p>
+        <strong>先确定计数口径。</strong> 对象是否有标号？座位是编号、直线还是圆桌？旋转是否视为同一种？题目说的是至少一次、恰好一次，还是完全避免？</p>
+    </blockquote>
+    <h2>按题面找方法</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>看到什么</th>
+          <th>先做什么</th>
+          <th align="center">翻到</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>不能坐某个位置、限制随对象而变</td>
+          <td>画「对象 × 位置」禁位表</td>
+          <td align="center"><pageref first="2"/></td>
+        </tr>
+        <tr>
+          <td>谁先谁后、相邻、不相邻</td>
+          <td>对称、捆绑、插空或补集</td>
+          <td align="center"><pageref first="1"/></td>
+        </tr>
+        <tr>
+          <td>不能回到原位、恰好有人回原位</td>
+          <td>错排、先选固定点</td>
+          <td align="center"><pageref first="2"/></td>
+        </tr>
+        <tr>
+          <td>禁格块互不占用行和列</td>
+          <td>分别算棋盘多项式，最后相乘</td>
+          <td align="center"><pageref first="3"/></td>
+        </tr>
+        <tr>
+          <td>禁格交叉、没有明显分块</td>
+          <td>选格，分别算不落子与落子</td>
+          <td align="center"><pageref first="3"/></td>
+        </tr>
+        <tr>
+          <td>男女交替、夫妻不能挨着</td>
+          <td>先排一侧，再用间隙做位置</td>
+          <td align="center"><pageref first="4"/></td>
+        </tr>
+        <tr>
+          <td>恰好踩中几个禁格</td>
+          <td>数命中分布，用带权容斥</td>
+          <td align="center"><pageref first="4"/></td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>相对限制的三个入口</h2>
+    <ul>
+      <li>
+        <strong>只规定 A 在 B 前。</strong> 若其他条件在交换 A、B 后保持不变，合格排列一分为二。多个先后限制可能相互重叠，先画偏序，再分情况。</li>
+      <li>
+        <strong>一整组必须相邻。</strong> 先把该组收缩成一个对象，再乘组内合法次序。两组共享对象时，需要先分析拼接结构。</li>
+      <li>
+        <strong>几个对象互不相邻。</strong> 先排其余对象，从间隙里选至多放一个。首尾通常也是间隙，圆桌按环上间隙计算。</li>
+    </ul>
+    <h3>例 1 · 先看对称是否仍成立</h3>
+    <p>A、B、C、D、E、F 六人排一列，C、D 相邻，A 在 B 前，E 不站第一。将 C、D 收作一块，共有五个对象。E 不在第一的排法有 <m>(5!-4!)\times2=192</m> 种。交换 A、B 保持其余约束，因此答案为 <strong>96</strong>。若再要求「A 不能站第二」，需要重新检查能否平分。</p>
+    <h3>交卷前十秒</h3>
+    <p>用无约束总数做上界，用 <m>n=2</m> 或 <m>n=3</m> 检查边界。开始前写明对象、位置和是否除以旋转。</p>
+  </page>
+  <page label="禁位错排" keywords="绝对禁位、容斥、固定点" color="#007569">
+    <h2>绝对限制 · 把题目写成一张表</h2>
+    <p>行是对象，列是位置。禁格 <m>(i,j)</m> 表示对象 <m>i</m> 不能去位置 <m>j</m>。任何排列在每行、每列各选一格。把「使用某个禁格」当成一个坏事件，就得到统一的容斥式。</p>
+    <p>设 <m>r_k</m> 为在禁格上放 <m>k</m> 个互不攻击的车的方案数，约定 <m>r_0=1</m>。选定这 <m>k</m> 个兼容禁格后，其余 <m>n-k</m> 个对象可任意排列，因此</p>
+    <eq>N_{\mathrm{合法}}=\sum_{k=0}^n(-1)^k r_k(n-k)!.</eq>
+    <p>任何两个格共享行或列时，都不能同时作为一次容斥交集的约束。禁格总数只等于 <m>r_1</m>。</p>
+    <h3>例 2 · 三格中只有一对兼容</h3>
+    <p>五人排五位，A 禁 1、2，B 禁 2。禁格为 <m>(A,1),(A,2),(B,2)</m>。两车只可用 <m>(A,1)</m> 和 <m>(B,2)</m>，所以 <m>R(x)=1+3x+x^2</m>。合法数为 <m>5!-3\cdot4!+3!=\mathbf{54}</m>。</p>
+    <h2>错排 · 禁格刚好落在主对角线上</h2>
+    <p>
+      <m>n</m> 个对象都不能回到原位时，任取 <m>k</m> 个对角禁格都互不攻击，所以 <m>r_k=\binom{n}{k}</m>。</p>
+    <eq>D_n=n!\sum_{k=0}^n\frac{(-1)^k}{k!}, \qquad D_n=(n-1)(D_{n-1}+D_{n-2})\quad(n\geq2).</eq>
+    <p>后一式先看对象 1 去哪个位置。若它与该位置的原主人互换，剩 <m>D_{n-2}</m>。若没有互换，删去对象 1 并接合相应的置换环，剩 <m>D_{n-1}</m>。目标位置有 <m>n-1</m> 种。</p>
+    <table>
+      <thead>
+        <tr>
+          <th align="left">
+            <m>n</m>
+          </th>
+          <th align="right">0</th>
+          <th align="right">1</th>
+          <th align="right">2</th>
+          <th align="right">3</th>
+          <th align="right">4</th>
+          <th align="right">5</th>
+          <th align="right">6</th>
+          <th align="right">7</th>
+          <th align="right">8</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td align="left">
+            <m>D_n</m>
+          </td>
+          <td align="right">1</td>
+          <td align="right">0</td>
+          <td align="right">1</td>
+          <td align="right">2</td>
+          <td align="right">9</td>
+          <td align="right">44</td>
+          <td align="right">265</td>
+          <td align="right">1854</td>
+          <td align="right">14833</td>
+        </tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>恰好 <m>j</m> 人归位，先选出这 <m>j</m> 人，再让其余错排，得 <m>\binom{n}{j}D_{n-j}</m>。</li>
+      <li>例如六人恰好两人归位且 A 必须归位，答案为 <m>\binom{5}{1}D_4=\mathbf{45}</m>。若另有限制，先检查删去固定点后是否仍是纯错排。</li>
+    </ul>
+  </page>
+  <page label="棋盘化简" keywords="棋盘多项式、分块、选格" color="#6643a5">
+    <h2>棋盘多项式 · 先分块，再考虑选格</h2>
+    <eq>R_B(x)=\sum_{k\geq0} r_k(B)x^k.</eq>
+    <h3>1. 容易认出独立块时</h3>
+    <p>若 <m>B_1</m> 和 <m>B_2</m> 使用的行集合、列集合都互不相交，则 <m>R_B=R_{B_1}R_{B_2}</m>。乘法相当于从两个块里独立选车。只看起来分开、实际共享行或列的块不能乘。完整 <m>p\times q</m> 禁格块的 <m>k</m> 车系数是 <m>\binom{p}{k}\binom{q}{k} k!</m>。</p>
+    <p>
+      <strong>例 3。</strong> 四人四位中，A、B 都禁 1、2，C 禁 3，D 无禁位。两块的 <m>R</m> 分别是 <m>1+4x+2x^2</m> 与 <m>1+x</m>，所以 <m>R_B=1+5x+6x^2+2x^3</m>。答案是 <m>24-5\cdot6+6\cdot2-2=\mathbf{4}</m>。</p>
+    <h3>2. 不好分块时</h3>
+    <p>在禁格中选 <m>s=(i,j)</m>，记 <m>B-s</m> 为只去掉该格，<m>B_{\widehat{i},\widehat{j}}</m> 为去掉该格所在整行和整列的棋盘。</p>
+    <eq>R_B(x)=R_{B-s}(x)+xR_{B_{\widehat{i},\widehat{j}}}(x).</eq>
+    <p>第一项不在 <m>s</m> 落车，第二项已经在 <m>s</m> 放一辆车。空棋盘的 <m>R=1</m>。优先选删去后能断开一块或让图形规则化的格。递推得到完整 <m>R_B</m> 后，容斥里的 <m>n</m> 仍用原问题的对象数。</p>
+    <p>
+      <strong>例 4。</strong> 禁格 <m>(1,1),(1,2),(2,2),(2,3)</m>。选 <m>(2,2)</m>。不落车时留下「第一行两格」与孤立格 <m>(2,3)</m>，得到 <m>(1+2x)(1+x)</m>。落车后只剩 <m>(1,1)</m>，得到 <m>x(1+x)</m>。相加为 <m>1+4x+3x^2</m>。若原问题有三个对象和三个位置，合法数为 <m>6-4\cdot2+3=\mathbf{1}</m>。</p>
+    <h3>算完检查两件事</h3>
+    <p>
+      <m>r_1</m> 应等于禁格数。<m>r_2</m> 可用「所有禁格对，减共享行的对，再减共享列的对」快速复算。</p>
+  </page>
+  <page label="圆桌命中" keywords="夫妻围坐、间隙、恰好命中" color="#9c4b0f">
+    <h2>圆桌 · 夫妻围坐和恰好命中</h2>
+    <h3>1. 男女交替且各人与配偶不相邻</h3>
+    <p>先写清是否把镜像视为同一种。通常只把旋转视为相同，固定一名女士，再安排其余女士。男士的列是女士之间的间隙。对每位男士，靠自己配偶两侧的间隙就是禁格。</p>
+    <p>
+      <strong>例 5。</strong> 三对夫妻，座位不编号，只认旋转相同。女士有 <m>2!</m> 种圆排列。对每位男士，三处间隙中只有一处合法，恰好各不相同。总数 <m>2!\times1=\mathbf{2}</m>。如果是六把编号椅且两种性别都能坐一号椅，同样条件下为 <m>2\times6=\mathbf{12}</m>。</p>
+    <h3>2. 从禁格数条件切换到命中恰好 <m>t</m> 格</h3>
+    <p>对满足一一分配的排列，设 <m>h_t</m> 为恰好命中 <m>t</m> 个标记格的排列数。先选 <m>k</m> 格，再把剩余对象排完，一次恰好命中 <m>t</m> 格的排列会被计 <m>\binom{t}{k}</m> 次。</p>
+    <eq>r_k(n-k)!=\sum_{t=k}^n \binom{t}{k} h_t,\qquad h_t=\sum_{k=t}^n(-1)^{k-t}\binom{k}{t} r_k(n-k)!.</eq>
+    <p>
+      <strong>例 6。</strong> 四个对象和四个位置，仅 <m>(1,1),(2,2)</m> 是标记格。<m>R=1+2x+x^2</m>。恰好命中一格为 <m>2\cdot3!-2\cdot2!=\mathbf{8}</m>。减项系数 2 来自同时命中两格的排列曾被选了两次。</p>
+    <h3>方法对照</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>题目改变</th>
+          <th>重新检查</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>圆桌换编号椅</td>
+          <td>旋转是否还是同一种，起始座是否规定性别</td>
+        </tr>
+        <tr>
+          <td>不相邻改相邻</td>
+          <td>禁位模型是否仍成立，是否更适合捆绑</td>
+        </tr>
+        <tr>
+          <td>没人回原位改恰好两人</td>
+          <td>固定的人能否任选，删行删列后剩余禁格是什么</td>
+        </tr>
+        <tr>
+          <td>只给关联矩阵</td>
+          <td>先确认 1 表示允许还是禁止，再画禁格</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>第 3 份校内 PPT 使用「禁位排列」，并列有例 6.2–6.4。配套解例见禁位专题附册，课件页码见<a href="../references/来源.md">组合数学资料来源</a>。</p>
+  </page>
+</handbook>
