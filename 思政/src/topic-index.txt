@@ -1,0 +1,98 @@
+# 参考版章节索引
+导论 · 指导思想与学习方法 | 教材 1 页起 · 伟大变革、两个结合、六个必须坚持 | chapters:1,subjective:1,objective:1
+第 1 章 · 中国特色社会主义进入新时代 | 教材 18 页起 · 主要矛盾、新发展阶段、总体布局 | chapters:1,subjective:2,objective:2
+第 2 章 · 新征程的使命任务 | 教材 51 页起 · 民族复兴、中国式现代化 | chapters:2,subjective:3,objective:3
+第 3 章 · 经济建设 | 教材 75 页起 · 高质量发展、双循环、教科人才 | chapters:2,subjective:4,objective:4
+第 4 章 · 政治建设 | 教材 119 页起 · 全过程人民民主、依法治国 | chapters:3,subjective:5,objective:5
+第 5 章 · 文化建设 | 教材 153 页起 · 意识形态、文化创新、文化自信 | chapters:3,subjective:6,objective:6
+第 6 章 · 社会建设 | 教材 187 页起 · 民生、共同富裕、社会治理 | chapters:4,subjective:7,objective:7
+第 7 章 · 生态文明建设 | 教材 216 页起 · 人与自然、绿色转型、环境治理 | chapters:4,subjective:8,objective:8
+第 8 章 · 重要保障 | 教材 244 页起 · 总体国家安全观、国防、一国两制 | chapters:5,subjective:9,objective:9
+第 9 章 · 大国外交与人类命运共同体 | 教材 271 页起 · 新型国际关系、全球伙伴关系 | chapters:5,subjective:10,objective:10
+第 10 章 · 全面领导与全面从严治党 | 教材 299 页起 · 党的领导、自我革命、长期执政 | chapters:6,subjective:11,objective:11
+跨章情境 | 社区协商、产业转型、跨境项目、巡视整改 | chapters:6
+
+# 关键词索引
+两个结合、六个必须坚持 | 导论条目三 · 教材 9 页 | chapters:1,subjective:1,textbook:9
+社会主要矛盾、新发展阶段 | 第 1 章第 2 节 · 教材 29、36 页 | chapters:1,subjective:2,textbook:29-36
+五位一体、四个全面 | 第 1 章第 3 节 · 教材 40、43 页 | chapters:1,subjective:2,textbook:40-43
+中国式现代化 | 第 2 章第 2、3 节 · 教材 59、66 页 | chapters:2,frameworks:2,textbook:59-66
+高质量发展、新发展理念 | 第 3 章第 2 节 · 教材 83、86 页 | chapters:2,frameworks:2,textbook:83-86
+新发展格局、实体经济 | 第 3 章第 3 节 · 教材 90、92 页 | chapters:2,frameworks:2,textbook:90-92
+市场经济体制、两个毫不动摇 | 第 3 章第 4 节 · 教材 97、98 页 | chapters:2,reform:10-11,textbook:97-98
+教育、科技、人才 | 第 3 章第 6 节 · 教材 110 页 | chapters:2,frameworks:2,textbook:110
+全过程人民民主、基层协商 | 第 4 章第 3 节 · 教材 133、137 页 | chapters:3,frameworks:3,textbook:133-137
+全面依法治国、依宪治国 | 第 4 章第 4 节 · 教材 143、147 页 | chapters:3,subjective:5,textbook:143-147
+核心价值观 | 第 5 章第 3 节 · 教材 167 页 | chapters:3,subjective:6,textbook:167
+文化创新、文化自信 | 第 5 章第 4、5 节 · 教材 174、180 页 | chapters:3,subjective:6,textbook:174-180
+民生、共同富裕 | 第 6 章第 2 节 · 教材 192、205 页 | chapters:4,frameworks:3,textbook:192-205
+社会治理、共建共治共享 | 第 6 章第 3 节 · 教材 207、210 页 | chapters:4,frameworks:3,textbook:207-210
+绿水青山、绿色低碳转型 | 第 7 章第 2、3 节 · 教材 226、229 页 | chapters:4,frameworks:3,textbook:226-229
+统筹发展和安全 | 第 8 章第 1 节 · 教材 245、250 页 | chapters:5,frameworks:2,textbook:245-250
+一国两制、祖国完全统一 | 第 8 章第 3 节 · 教材 262 页 | chapters:5,subjective:9,textbook:262
+新型国际关系、人类命运共同体 | 第 9 章第 2、3 节 · 教材 280、290 页 | chapters:5,subjective:10,textbook:280-290
+全面从严治党、自我革命 | 第 10 章第 2、3 节 · 教材 312、317 页 | chapters:6,subjective:11,textbook:312-317
+
+# 自编练习与原题号
+教师原题号 · 待取得 | 当前状态与题库到手后的登记规则 | status:1
+设问与写法 | 为什么、如何理解关系、如何推进、材料分析 | frameworks:1
+自编 A · 高质量发展与新发展格局 | 参考版第 3 章第 2、3 节 | frameworks:2,chapters:2
+自编 B · 教育科技人才与现代化 | 参考版第 2 章第 2 节、第 3 章第 6 节 | frameworks:2,chapters:2
+自编 C · 统筹发展和安全 | 参考版第 8 章第 1 节、第 3 章第 3 节 | frameworks:2,chapters:5,chapters:2
+自编 D · 民生与基层治理 | 参考版第 6 章第 2、3 节 | frameworks:3,chapters:4
+自编 E · 社区协商与全过程人民民主 | 参考版第 4 章第 3 节、第 6 章第 3 节 | frameworks:3,chapters:3,chapters:4
+自编 F · 绿色低碳转型 | 参考版第 7 章第 2、3 节、第 3 章第 2 节 | frameworks:3,chapters:4,chapters:2
+
+# 客观题号索引
+导论至第 3 章 · 概念对照 | 理论创新、两个布局、现代化和新发展格局 | facts:1
+第 4–7 章 · 概念对照 | 民主法治、核心价值观、民生和生态 | facts:2
+第 8–10 章 · 概念对照 | 国家安全、外交和党的建设 | facts:3
+客01–客06 · 导论 | 两个结合、六个必须坚持 | objective:1,subjective:1
+客07–客12 · 第 1 章 | 社会主要矛盾、两个布局、四个自信 | objective:2,subjective:2
+客13–客18 · 第 2 章 | 中国式现代化、两步走、特征与要求 | objective:3,subjective:3
+客19–客24 · 第 3 章 | 两个循环、实体经济、市场和政府 | objective:4,subjective:4
+客25–客30 · 第 4 章 | 根本政治制度、民主、依法治国 | objective:5,subjective:5
+客31–客36 · 第 5 章 | 核心价值观、两个创造、文化自信 | objective:6,subjective:6
+客37–客42 · 第 6 章 | 就业、分配、公共服务、基层治理 | objective:7,subjective:7
+客43–客48 · 第 7 章 | 碳达峰、碳中和、两山理念 | objective:8,subjective:8
+客49–客54 · 第 8 章 | 总体国家安全观、韧性、强军、统一 | objective:9,subjective:9
+客55–客60 · 第 9 章 | 国际合作、全球治理、命运共同体 | objective:10,subjective:10
+客61–客66 · 第 10 章 | 政治建设、全面领导、自我革命 | objective:11,subjective:11
+
+# 材料题案例索引
+案例 1 · 上海虹桥基层立法联系点 | 公开征询、意见采纳、全过程人民民主 | cases:1,subjective:5,reform:21-22
+案例 2 · 长三角一网通办 | 证照互认、跨省协作、服务可及 | cases:1,subjective:7,plan-social:102-103
+案例 3 · 浙江安吉余村 | 生态修复、绿色产业、共同富裕 | cases:2,subjective:8,reform:27-28
+案例 4 · 数字敦煌 | 数字保护、创新发展、文化传播 | cases:2,subjective:6,plan:77-80
+案例 5 · 福建三明医改 | 三医联动、医保支付、公共服务 | cases:3,subjective:7,reform:26-27
+案例 6 · 中老铁路跨境通关 | 一带一路、通关磋商、规则协调 | cases:3,subjective:10,plan:57-60
+
+# 教材原页索引
+导论 · 指导思想与学习方法 | 高教社 2024 年版 · 全段 | textbook:1-17
+第 1 章 · 新时代与主要矛盾 | 高教社 2024 年版 · 全段 | textbook:18-50
+第 2 章 · 使命任务与中国式现代化 | 高教社 2024 年版 · 全段 | textbook:51-74
+第 3 章 · 经济建设 | 高教社 2024 年版 · 全段 | textbook:75-118
+第 4 章 · 政治建设 | 高教社 2024 年版 · 全段 | textbook:119-152
+第 5 章 · 文化建设 | 高教社 2024 年版 · 全段 | textbook:153-186
+第 6 章 · 社会建设 | 高教社 2024 年版 · 全段 | textbook:187-215
+第 7 章 · 生态文明建设 | 高教社 2024 年版 · 全段 | textbook:216-243
+第 8 章 · 重要保障 | 高教社 2024 年版 · 全段 | textbook:244-270
+第 9 章 · 大国外交 | 高教社 2024 年版 · 全段 | textbook:271-298
+第 10 章 · 全面领导和全面从严治党 | 高教社 2024 年版 · 全段 | textbook:299-324
+参考文献与后记 | 高教社 2024 年版 · 全段 | textbook:325-329
+
+# 公开文件原页索引
+二十大报告 · 第一、二部分 | 伟大变革、主要矛盾、理论创新 | report:2-18
+中国式现代化和进一步全面深化改革 | 特征与要求、原则与总目标 | report:19-24,reform:7-9,plan:5-10
+高质量发展和全国统一大市场 | 新发展理念、市场体系、新发展格局 | report:25-29,reform:10-12,plan:44-45
+教育科技人才和新质生产力 | 科技创新、教育改革、人才发展 | report:29-32,reform:12-15,plan:26-33
+全过程人民民主与依法治国 | 政治制度、协商民主、法治体系 | report:32-37,reform:21-24,plan-last:126-127
+文化自信和文化体制改革 | 核心价值观、公共文化、国际传播 | report:37-40,reform:24-25,plan:77-80
+保障和改善民生 | 共同富裕、就业、收入分配、社保 | report:40-43,reform:25-27,plan-social:96-104
+人与自然和谐共生 | 美丽中国、绿色转型、污染防治 | report:43-46,reform:27-28,plan-social:106-113
+安全体系与社会治理 | 总体安全、公共安全、基层治理 | report:46-48,reform:28-29,plan-last:117-123
+强军与一国两制 | 国防军队现代化、港澳与祖国统一 | report:48-52,reform:29-30
+对外开放与人类命运共同体 | 一带一路、制度型开放、多边合作 | report:52-55,reform:20-21,plan:57-60
+党的领导、从严治党与自我革命 | 党建、纪律、监督与改革落实 | report:55-62,reform:30-32
+文化遗产地图和名录 | 纲要图表，整页排版 | plan-heritage:81-82
+自然保护地图与绿色生产 | 纲要地图整页排，生产与生活方式 | plan-map:114,plan-last:115-116
