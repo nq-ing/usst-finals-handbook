@@ -1,0 +1,837 @@
+{
+  "filename": "软件开发理论与技术期末备考资料.pdf",
+  "course_title": "软件开发理论与技术 · 12020024 · 2026 秋",
+  "contents_note": "课程群课件合订。目录与索引均使用本册连续页码。考试范围及可带材料以教师通知为准。",
+  "index_note": "按右侧页码翻查。电子版可点击页码跳转，同一条可列多个相关位置。",
+  "absolute_page_numbers": true,
+  "topic_tree": false,
+  "topic_index": "topic-index.txt",
+  "index_labels": {
+    "process": "过程模型",
+    "agile": "敏捷开发",
+    "elicit": "需求获取",
+    "analysis": "需求分析",
+    "design": "设计基础",
+    "arch": "体系结构",
+    "detail": "详细设计",
+    "atm-topic": "ATM 练习概述",
+    "atm": "完整类图",
+    "atm-business": "界面与控制",
+    "atm-entity": "实体与图例"
+  },
+  "groups": [
+    {
+      "label": "过程模型",
+      "title": "软件过程模型",
+      "color": "#28557a",
+      "sections": [
+        {
+          "id": "process",
+          "title": "软件过程模型",
+          "file": "references/原件/课程群课件/软件过程模型.pdf",
+          "page_count": 42,
+          "page_grid": [
+            2,
+            4
+          ],
+          "preserve_links": true,
+          "embed_pages": true,
+          "bookmarks": [
+            [
+              3,
+              "软件过程与过程模型"
+            ],
+            [
+              11,
+              "瀑布与回溯"
+            ],
+            [
+              20,
+              "增量与迭代"
+            ],
+            [
+              28,
+              "原型与螺旋"
+            ],
+            [
+              32,
+              "过程模型选择"
+            ]
+          ],
+          "page_grid_overrides": [
+            {
+              "pages": [
+                21,
+                31
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                40,
+                42
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "敏捷开发",
+      "title": "敏捷开发方法",
+      "color": "#6c486b",
+      "sections": [
+        {
+          "id": "agile",
+          "title": "敏捷开发方法",
+          "file": "references/原件/课程群课件/敏捷开发方法.pdf",
+          "page_count": 31,
+          "page_grid": [
+            2,
+            4
+          ],
+          "preserve_links": true,
+          "embed_pages": true,
+          "bookmarks": [
+            [
+              4,
+              "敏捷价值观、准则与技术"
+            ],
+            [
+              13,
+              "极限编程 XP"
+            ],
+            [
+              18,
+              "测试驱动开发 TDD"
+            ],
+            [
+              22,
+              "Scrum"
+            ],
+            [
+              24,
+              "DevOps 与持续交付"
+            ]
+          ],
+          "page_grid_overrides": [
+            {
+              "pages": [
+                14,
+                14
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                23,
+                31
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "需求获取",
+      "title": "获取软件需求",
+      "color": "#17675c",
+      "sections": [
+        {
+          "id": "elicit",
+          "title": "获取软件需求",
+          "file": "references/原件/课程群课件/获取软件需求.pdf",
+          "page_count": 66,
+          "page_grid": [
+            2,
+            4
+          ],
+          "preserve_links": true,
+          "embed_pages": true,
+          "bookmarks": [
+            [
+              5,
+              "需求获取的方法"
+            ],
+            [
+              19,
+              "问题、方案和边界"
+            ],
+            [
+              26,
+              "利益相关方与需求构思"
+            ],
+            [
+              46,
+              "描述初步需求与用例图"
+            ],
+            [
+              63,
+              "评审与可行性"
+            ]
+          ],
+          "page_grid_overrides": [
+            {
+              "pages": [
+                6,
+                6
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                22,
+                22
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                37,
+                44
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                59,
+                60
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "需求分析",
+      "title": "分析软件需求",
+      "color": "#395684",
+      "sections": [
+        {
+          "id": "analysis",
+          "title": "分析软件需求",
+          "file": "references/原件/课程群课件/分析软件需求.pdf",
+          "page_count": 122,
+          "page_grid": [
+            2,
+            4
+          ],
+          "preserve_links": true,
+          "embed_pages": true,
+          "bookmarks": [
+            [
+              9,
+              "结构化分析、DFD 与数据字典"
+            ],
+            [
+              29,
+              "UML 与需求视角"
+            ],
+            [
+              32,
+              "顺序图和通信图"
+            ],
+            [
+              42,
+              "类图和对象图"
+            ],
+            [
+              59,
+              "状态图"
+            ],
+            [
+              66,
+              "优先级和实现次序"
+            ],
+            [
+              77,
+              "交互模型与边界、控制、实体类"
+            ],
+            [
+              95,
+              "分析类模型与关系"
+            ],
+            [
+              110,
+              "状态模型"
+            ],
+            [
+              115,
+              "需求文档和评审"
+            ]
+          ],
+          "page_grid_overrides": [
+            {
+              "pages": [
+                4,
+                24
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                33,
+                56
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                61,
+                63
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                80,
+                94
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                98,
+                115
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "设计基础",
+      "title": "软件设计基础",
+      "color": "#87532d",
+      "sections": [
+        {
+          "id": "design",
+          "title": "软件设计基础",
+          "file": "references/原件/课程群课件/软件设计基础.pdf",
+          "page_count": 63,
+          "page_grid": [
+            2,
+            4
+          ],
+          "preserve_links": true,
+          "embed_pages": true,
+          "bookmarks": [
+            [
+              3,
+              "设计过程与质量"
+            ],
+            [
+              12,
+              "软件设计原则"
+            ],
+            [
+              27,
+              "结构化设计"
+            ],
+            [
+              31,
+              "变换流映射"
+            ],
+            [
+              41,
+              "事务流映射"
+            ],
+            [
+              51,
+              "面向对象设计"
+            ],
+            [
+              59,
+              "设计制品、评审与管理"
+            ]
+          ],
+          "page_grid_overrides": [
+            {
+              "pages": [
+                9,
+                10
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                16,
+                21
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                28,
+                33
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                35,
+                49
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                54,
+                55
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "体系结构",
+      "title": "软件体系结构（补充）",
+      "color": "#765078",
+      "sections": [
+        {
+          "id": "arch",
+          "title": "软件体系结构（补充）",
+          "file": "references/原件/课程群课件/补充 软件体系结构1.pdf",
+          "page_count": 75,
+          "page_grid": [
+            2,
+            4
+          ],
+          "preserve_links": true,
+          "embed_pages": true,
+          "bookmarks": [
+            [
+              6,
+              "体系结构概念及核心元模型"
+            ],
+            [
+              17,
+              "体系结构风格的分类"
+            ],
+            [
+              21,
+              "管道与过滤器"
+            ],
+            [
+              28,
+              "过程调用与对象风格"
+            ],
+            [
+              35,
+              "分层"
+            ],
+            [
+              40,
+              "虚拟机与 JVM"
+            ],
+            [
+              51,
+              "客户机／服务器"
+            ],
+            [
+              57,
+              "三层 C/S"
+            ],
+            [
+              64,
+              "浏览器／服务器"
+            ],
+            [
+              70,
+              "MVC"
+            ]
+          ],
+          "page_grid_overrides": [
+            {
+              "pages": [
+                1,
+                3
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                10,
+                10
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                11,
+                16
+              ],
+              "grid": [
+                2,
+                3
+              ]
+            },
+            {
+              "pages": [
+                17,
+                18
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                19,
+                23
+              ],
+              "grid": [
+                2,
+                3
+              ]
+            },
+            {
+              "pages": [
+                24,
+                25
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                28,
+                36
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                37,
+                40
+              ],
+              "grid": [
+                2,
+                3
+              ]
+            },
+            {
+              "pages": [
+                41,
+                67
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                68,
+                71
+              ],
+              "grid": [
+                2,
+                3
+              ]
+            },
+            {
+              "pages": [
+                72,
+                73
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "详细设计",
+      "title": "软件详细设计",
+      "color": "#315c63",
+      "sections": [
+        {
+          "id": "detail",
+          "title": "软件详细设计",
+          "file": "references/原件/课程群课件/软件详细设计.pdf",
+          "page_count": 129,
+          "page_grid": [
+            2,
+            4
+          ],
+          "preserve_links": true,
+          "embed_pages": true,
+          "bookmarks": [
+            [
+              3,
+              "详细设计的任务与过程"
+            ],
+            [
+              11,
+              "活动图与泳道"
+            ],
+            [
+              18,
+              "用例设计与顺序图"
+            ],
+            [
+              39,
+              "构造设计类图"
+            ],
+            [
+              50,
+              "类设计"
+            ],
+            [
+              63,
+              "精化属性与方法"
+            ],
+            [
+              75,
+              "对象状态图"
+            ],
+            [
+              81,
+              "数据设计与持久化"
+            ],
+            [
+              90,
+              "关联和继承映射"
+            ],
+            [
+              102,
+              "子系统与构件设计"
+            ],
+            [
+              122,
+              "整合、验证、文档与评审"
+            ]
+          ],
+          "page_grid_overrides": [
+            {
+              "pages": [
+                9,
+                11
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                15,
+                15
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                24,
+                38
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                42,
+                44
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                53,
+                53
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                57,
+                62
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                70,
+                72
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                76,
+                77
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                85,
+                98
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                104,
+                106
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                113,
+                117
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            },
+            {
+              "pages": [
+                126,
+                126
+              ],
+              "grid": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "附录",
+      "title": "ATM 课堂题与个人类图",
+      "color": "#385870",
+      "sections": [
+        {
+          "id": "atm-topic",
+          "title": "ATM 课堂题与类图自查",
+          "file": "src/handbook.xml"
+        },
+        {
+          "id": "atm",
+          "title": "ATM 完整类图",
+          "file": "references/原件/打印转换/ATM 类图原图.pdf",
+          "page_count": 1
+        },
+        {
+          "id": "atm-business",
+          "title": "界面与控制放大图",
+          "file": "references/原件/打印转换/ATM 界面与控制放大图.pdf",
+          "page_count": 1
+        },
+        {
+          "id": "atm-entity",
+          "title": "实体类与关系放大图",
+          "file": "references/原件/打印转换/ATM 实体类与关系放大图.pdf",
+          "page_count": 1
+        }
+      ]
+    }
+  ]
+}
