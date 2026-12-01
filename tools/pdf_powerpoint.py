@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import FloatObject, RectangleObject
 
+from pdf_slide_backgrounds import clear_course_slide_background
+
 
 PRINT_COLORS = {
     (1, 1, 1): (0, 0, 0),
@@ -20,8 +22,11 @@ PRINT_COLORS = {
 COLOR_OPERATORS = {b"sc", b"SC", b"scn", b"SCN", b"rg", b"RG"}
 
 
-def native_pdf(source, expected_count):
-    output = source.parent / "PowerPoint导出" / source.with_suffix(".pdf").name
+def native_pdf(source, expected_count, *, hide_master_from=0):
+    cache = source.parent / ("PowerPoint省墨导出" if hide_master_from else "PowerPoint导出")
+    if hide_master_from > 1:
+        cache /= f"从第{hide_master_from}张"
+    output = cache / source.with_suffix(".pdf").name
     if output.is_file() and output.stat().st_mtime >= source.stat().st_mtime:
         found = len(PdfReader(output).pages)
         if found == expected_count:
@@ -37,11 +42,14 @@ def native_pdf(source, expected_count):
         copy = directory / directory.with_suffix(source.suffix).name
         exported = directory / "export.pdf"
         shutil.copyfile(source, copy)
-        subprocess.run(["osascript", script, copy, exported, copy.name], check=True)
+        command = ["osascript", script, copy, exported, copy.name]
+        if hide_master_from:
+            command.append(str(hide_master_from))
+        subprocess.run(command, check=True)
         found = len(PdfReader(exported).pages)
         if found != expected_count:
             raise ValueError(f"{source.name}: 预期 {expected_count} 张，PowerPoint 导出 {found} 张")
-        output.parent.mkdir(exist_ok=True)
+        output.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=output.parent) as cache:
             pending = Path(cache) / output.name
             shutil.copyfile(exported, pending)
@@ -104,7 +112,7 @@ def _use_white_master(page):
     page.compress_content_streams()
 
 
-def print_slide_pdf(source, output, *, white_master=False, extra_margins=None):
+def print_slide_pdf(source, output, *, white_master=False, background=None, extra_margins=None):
     writer = PdfWriter(clone_from=source)
     if white_master:
         for ordinal, page in enumerate(writer.pages, 1):
@@ -112,6 +120,17 @@ def print_slide_pdf(source, output, *, white_master=False, extra_margins=None):
                 _use_white_master(page)
             except (ValueError, StopIteration) as error:
                 raise ValueError(f"{source.name} 第 {ordinal} 张: {error}") from error
+    if background:
+        for ordinal, page in enumerate(writer.pages, 1):
+            stream = page.get_contents()
+            operations = stream.operations
+            try:
+                clear_course_slide_background(page, operations, background, ordinal)
+            except ValueError as error:
+                raise ValueError(f"{source.name} 第 {ordinal} 张: {error}") from error
+            stream.operations = operations
+            page.replace_contents(stream)
+            page.compress_content_streams()
     for slide, (extra_left, extra_right) in (extra_margins or {}).items():
         page = writer.pages[int(slide) - 1]
         left, bottom, right, top = map(float, page.cropbox)

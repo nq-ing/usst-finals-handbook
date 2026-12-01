@@ -305,6 +305,7 @@ def build(source, target, *, page_offset=0):
     document = ET.parse(source).getroot()
     pages = document.findall("page")
     course = document.attrib["course"]
+    with_contents = document.get("contents", "true") == "true"
     canvas = HandbookCanvas(str(target), pagesize=A4, invariant=True)
     canvas.setTitle(pages[0].findtext("h1"))
     canvas.setAuthor("nq-ing")
@@ -317,7 +318,7 @@ def build(source, target, *, page_offset=0):
         layout.decoration(course)
         for index, block in enumerate(page):
             layout.content_block(block, index)
-            if number == 1 and index == 1:
+            if with_contents and number == 1 and index == 1:
                 layout.contents(pages)
         canvas.showPage()
     canvas.save()
@@ -335,7 +336,7 @@ def build(source, target, *, page_offset=0):
         dest[0] for annotation in pdf.pages[0].get("/Annots", [])
         if (dest := annotation.get_object().get("/Dest")) is not None
     ]
-    if index_links != [page.indirect_reference for page in pdf.pages]:
+    if index_links != ([page.indirect_reference for page in pdf.pages] if with_contents else []):
         raise ValueError(f"{source}: incomplete links in the contents")
 
 
