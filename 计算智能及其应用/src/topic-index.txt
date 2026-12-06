@@ -1,32 +1,71 @@
 # 题面与常用手算
-算法选择与答题顺序 | 光滑、离散、种群、约束和停止条件 | quick:1
-TSP 题型横向查找 | 城市排列、换位、逆转、信息素 | ts:15-21,ga:55-61,aco:37-42
-邻域与局部搜索 | 全邻域、随机搜索、2-Opt | quick:2,ts:3-13
-模拟退火接受概率 | SA、Metropolis、能量差、随机阈值 | quick:2,sa:15-20
-冷却进度与停止 | 初温、降温、内外循环、最佳解 | quick:2,sa:21-30
-禁忌搜索四城市原题 | TS、换位、禁忌表、更新期限 | quick:2,ts:15-21
-特赦与候选解 | 藐视、全局最好、当前解 | quick:2,ts:22-48
-遗传算法轮盘赌 | 适应度比例、累计区间、随机数 | quick:3,ga:45-49
-遗传算法逐代原题 | 二进制编码、最大化平方、交叉 | ga:41-44,ga:45-54
-粒子群一轮更新 | PSO、速度、位置、个体及全局最优 | quick:5,pso:7-16
-蚁群信息素原题 | ACO、GBAS、转移、挥发、沉积 | quick:5,aco:31-42
-最速下降与精确步长 | 负梯度、一维求极小、二次函数 | quick:8,line:2-5
+算法选择与答题顺序 | 光滑、离散、种群、约束和停止条件 | quick:1,supp:2,supp:21
+TSP 题型横向查找 | 城市排列、换位、逆转、信息素 | ts:15-21,ga:55-61,essay:9
+邻域与局部搜索 | 全邻域、随机搜索、2-Opt | quick:2,ts:3-13,supp:3
+模拟退火接受概率 | SA、Metropolis、能量差、随机阈值 | quick:2,sa:15-20,supp:3
+冷却进度与停止 | 初温、降温、内外循环、SA手算例 | quick:2,sa:21-30,supp:3
+禁忌搜索四城市原题 | TS、换位、禁忌表、更新期限 | quick:2,ts:15-21,supp:12
+特赦与候选解 | 藐视、三禁忌对象、三特赦、伪代码 | quick:2,ts:22-48,supp:12
+遗传算法轮盘赌 | 适应度比例、累计区间、随机数 | quick:3,ga:45-49,supp:4
+遗传算法逐代原题 | 二进制编码、最大化平方、表勘误 | ga:41-44,ga:45-54,supp:4
+粒子群一轮更新 | PSO、速度、位置、两代手算例 | quick:5,pso:7-16,supp:6
+蚁群信息素原题 | ACO、GBAS、蚁周更新手算、挥发 | quick:5,aco:31-42,supp:20
+最速下降与精确步长 | 负梯度、黄金分割0.618、锯齿定理 | quick:8,line:2-5,supp:16
 # 进化计算与经典优化
-编码、交叉与变异 | 二进制、格雷码、单点交叉、位翻转 | quick:3,ga:10-33
-遗传算法求 TSP | 排列、编码、合法子代 | quick:3,ga:55-63
-进化策略 ES | 高斯变异、加号与逗号选择 | quick:4,es:3-19
-进化规划 EP 与遗传规划 GP | 竞争选择、函数集、终止符、树 | quick:4,es:20-32,es:33-42
-差分进化 DE | 目标向量、差分扰动、交叉、贪婪 | quick:4,de:1-2,de:3-6
-牛顿与阻尼牛顿 | Hessian、解线性方程、步长 | quick:8,line:16-27,line:24-25
-共轭方向与 FR 算例 | 二次型、A 共轭、β、两步迭代 | quick:8,line:28-42,line:43-45
-拟牛顿与割线条件 | 变尺度、正定性、SR1 | quick:9,line:47-54
-DFP 和 BFGS | 逆 Hessian、秩二更新、数值算例 | quick:9,line:55-65,line:66-73
+编码、交叉与变异 | 二进制、格雷码互转、连续解码、PMX/OX | quick:3,ga:10-33,supp:20
+遗传算法求 TSP | 排列编码、PMX/OX手算、Grefenstette | quick:3,ga:55-63,supp:20
+人工生命 ALife | 自组织/自繁殖、信息模型法、细胞自动机 | ga:77-84,supp:1
+进化策略 ES | 高斯变异、自适配、1/5法则、混杂重组 | quick:4,es:3-19,supp:12
+进化规划 EP 与遗传规划 GP | Meta-EP顺序、q竞争、保护算子、树 | quick:4,es:20-42,supp:12
+差分进化 DE | 截断公式补全、策略族、F/CR、手算例 | quick:4,de:1-2,supp:5
+牛顿与阻尼牛顿 | Hessian、p19空框、G-P法、正定修正 | quick:8,line:16-27,supp:16
+共轭方向与 FR 算例 | 二次型、A共轭、二次终止、重启 | quick:8,line:28-45,supp:16
+拟牛顿与割线条件 | 变尺度、KKT、Wolfe、SR1、Broyden族 | quick:9,line:47-54,supp:16
+DFP 和 BFGS | 逆Hessian、对偶公式、BFGS手算例 | quick:9,line:55-73,supp:8
 # 群智能与其他仿生方法
-粒子群参数及变体 | 速度钳制、惯性权重、收缩因子 | quick:5,pso:12-24
-蚁群框架与变体 | GBAS、允许节点、收敛、MAX-MIN | quick:5,aco:31-58
-人工鱼群与智能组卷 | AFSA、觅食、聚群、追尾、公告板 | quick:6,afsa:8-18,afsa:19-27
-狼群三种动作 | WPA、头狼、游走、召唤、围攻 | quick:6,wpa:13-24,wpa-slides:13-19
-鸡群角色更新 | CSO、分组周期、公鸡母鸡小鸡 | quick:6,cso:4-8,cso:9-16
-万有引力搜索 | GSA、质量、合力、加速度、Kbest | quick:7,gsa:16-26
-人工免疫进化 | 疫苗、免疫检测、免疫选择 | quick:7,ia:18-31,ia:32-43
-烟花算法 | FWA、半径、火花数、变异、选优 | quick:7,fwa:1-6
+粒子群参数及变体 | 退化分析、LDW/CFM、模糊调权、BPSO | quick:5,pso:12-24,supp:6
+蚁群框架与变体 | 离线/在线、GBAS收敛、ACS、MMAS | quick:5,aco:31-58,supp:13
+人工鱼群与智能组卷 | AFSA公式、聚群三规则、组卷适应度 | quick:6,afsa:8-27,supp:13
+狼群三种动作 | WPA六式、4:2:1步长、R勘误、头狼 | quick:6,wpa:13-24,supp:14
+鸡群角色更新 | CSO/ICSO十式、缺失式8、边界变异 | quick:6,cso:4-16,supp:14
+万有引力搜索 | GSA公式、三种质量、PSO与CFO对比 | quick:7,gsa:12-33,supp:15
+人工免疫进化 | 疫苗、退火选择、IA/IP/IS架构、克隆 | quick:7,ia:18-43,supp:15
+烟花算法 | FWA全套公式、高斯火花、距离轮盘 | quick:7,fwa:1-6,supp:15
+# PPT 考纲补全与工程工具箱
+广义计算智能、粗糙集与人工生命 | 三大支柱、Rough Sets、ALife、盲目/启发式 | supp:1,essay:3
+跨算法全景对比矩阵 | 梯度法、单点、进化、群智能、五步选型 | supp:2,essay:6,essay:8
+SA 伪代码、退火准则与手算例 | 物理退火三阶段、初温勘误、内外循环、三步手算 | supp:3,quick:2,sa:15-30
+GA 模式定理、格雷码与表勘误 | 锦标赛/排序、Grefenstette、格雷码互转、表勘误 | supp:4,quick:3,ga:14-53
+DE 截断补全、伪代码与手算例 | rand/best/current-to-best、F/CR、三维手算 | supp:5,de:1-2,quick:4
+PSO 退化、LDW/CFM 与手算例 | c1/c2退化、模糊调权、BPSO、两代手算 | supp:6,pso:12-24
+新型仿生横评、CSO流程与AIS | 鱼狼鸡引力免疫烟花、鸡群补全、克隆选择 | supp:7,cso:15-16,ia:18-32
+最优化条件、KKT 与 BFGS 手算 | 凸/收敛阶、海塞判别、Wolfe、p19空框、BFGS手算 | supp:8,line:16-27,line:66-73
+工程建模·编码与越界 | 六大编码选型、码长、适应度变换、越界四法 | supp:9,quick:1,ga:12-20
+工程建模·约束与多目标 | 罚函数、Deb可行性规则、修复、Pareto、NSGA-II | supp:10,supp:20,essay:14
+改进招式、混合与公平实验 | 六类改进、GA-SA/PSO-TS、MaxFEs、Wilcoxon | supp:11,essay:10,essay:11
+TS 与 ES/EP/GP 核心公式伪代码 | 三禁忌对象、三特赦、ES自适配、Meta-EP顺序、GP | supp:12,ts:22-46,es:11-42
+ACO 与 AFSA 完整公式伪代码 | 离线/在线、蚁周量密、GBAS收敛、鱼群公式/组卷 | supp:13,aco:31-72,afsa:11-26
+WPA 与 CSO/ICSO 完整公式勘误 | 狼群六式/4:2:1/R勘误、鸡群十式与缺失式8 | supp:14,wpa:13-24,cso:4-15
+GSA、人工免疫与烟花完整公式 | 三质量/CFO、IA/IP/IS架构/退火选择、烟花公式 | supp:15,gsa:12-33,fwa:3-5
+经典优化定理、SR1与Broyden族 | 水平集/锯齿/加速梯度、G-P、SR1、BFGS对偶 | supp:16,line:6-27,line:52-73
+全册英文缩写中英全称总表 | GA/ES/EP/GP/DE/PSO/ACO/GSA/BFGS/AI4Opt等 | supp:17-19
+高危一词多义与课件拼写勘误 | GP/NP/SA二义、CFM/QAP/EP/EA/Goldfarb勘误 | supp:19,supp:4,supp:14
+五类高频手算模板补全 | PMX/OX、格雷码解码、ACO更新、0.618、NSGA-II | supp:20,supp:10
+考场防踩坑与易混概念快辨 | min/max反转、Bk/Hk、SA/TS、ES/EP、模糊/粗糙 | supp:21,quick:1
+全册完整详细目录 | 逐节覆盖速查、15份原件603页与补全范文 | toc:1-6
+# 开放性主观大题完整范文
+题1 AI/大模型时代的计算智能 | 不可替代性、AI4Opt、Opt4AI、LLM融合 | essay:1,supp:1
+题2 批判“动物园”仿生算法 | 隐喻过剩、原点偏置、数学本质、评价标准 | essay:2,supp:7
+题3 计算智能三大支柱与边界 | 神经/模糊/演化互补、符号AI、经典优化、融合 | essay:3,supp:1
+题4 没有免费午餐定理 NFL | 数学直觉、无万能算法、先验注入、算法定制 | essay:4,supp:2
+题5 真实复杂工程瓶颈与前沿 | 高维CC、昂贵代理SAEA、动态环境、多目标约束 | essay:5,supp:10-11
+题6 梯度优化 vs 智能优化 | 五维本质区别、适用边界、全局+局部混合协同 | essay:6,supp:2,supp:8
+题7 探索与开发的动态平衡 | Exploration/Exploitation、SA/PSO/DE/ACO/GSA | essay:7,supp:2,supp:11
+题8 单点搜索 vs 群体优化 | SA vs TS、GA vs PSO vs DE、范式对比与选型 | essay:8,supp:2,supp:3
+题9 TSP 四算法横向对比 | GA排列、ACO构造、SA 2-Opt、TS禁忌、混合 | essay:9,ts:15-21,aco:37-42
+题10 早熟诊断与混合算法设计 | 多样性崩溃、四层改进、GA-SA、PSO-TS、免疫GA | essay:10,supp:4,supp:11
+题11 科学公平对比实验方案 | 基准集、等FEs、30次统计、Wilcoxon检验 | essay:11,supp:11
+题12 场景·路径物流 VRPTW | 载重/时间窗、改进MMAS+2-Opt、动态罚函数 | essay:12,supp:9-10
+题13 场景·车间调度 FJSP/排班 | OS+MS双层编码、甘特图解码、POX、关键路径TS | essay:13,supp:9-10
+题14 场景·多约束组合分配/组卷 | 0-1编码、两阶段修复算子、NSGA-II、鱼群/免疫 | essay:14,supp:10,afsa:19-27
+题15 场景·ML超参与特征联合优化 | 混合编码、K折CV、代理模型SA-DE、防过拟合 | essay:15,supp:5,supp:11

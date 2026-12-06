@@ -1,0 +1,700 @@
+/* USST 组合数学 (12000431) — 16-Page Full-Color Infographic Quick-Reference Guide */
+
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.42;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ==================== Theme Palettes ==================== */
+.theme-overview {
+  --accent: #15325b;
+  --accent-dark: #0c1f3d;
+  --accent-soft: #eef3fa;
+  --accent-tint: #f6f9fd;
+  --accent-mid: #bfd0e8;
+  --accent-pill: #dce7f7;
+}
+
+.theme-m1 {
+  --accent: #1d4ed8;
+  --accent-dark: #1e3a8a;
+  --accent-soft: #eff6ff;
+  --accent-tint: #f8fbff;
+  --accent-mid: #bfdbfe;
+  --accent-pill: #dbeafe;
+}
+
+.theme-m2 {
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --accent-soft: #f0fdfa;
+  --accent-tint: #f7fefc;
+  --accent-mid: #99f6e4;
+  --accent-pill: #ccfbf1;
+}
+
+.theme-m3 {
+  --accent: #9f1239;
+  --accent-dark: #7f1030;
+  --accent-soft: #fff1f2;
+  --accent-tint: #fff8f9;
+  --accent-mid: #fecdd3;
+  --accent-pill: #ffe4e6;
+}
+
+.theme-m4 {
+  --accent: #b45309;
+  --accent-dark: #78350f;
+  --accent-soft: #fffbeb;
+  --accent-tint: #fffdf5;
+  --accent-mid: #fde68a;
+  --accent-pill: #fef3c7;
+}
+
+/* ==================== Exact A4 Sheet & Duplex Safe Area ==================== */
+.sheet {
+  width: 210mm;
+  height: 296.8mm;
+  padding: 17mm 10mm 22mm 15mm; /* Inner canvas: 185mm × 257.8mm */
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4mm;
+  page-break-after: always;
+  break-after: page;
+}
+
+.sheet.sheet-odd {
+  padding: 17mm 8mm 22mm 17mm;
+}
+
+.sheet.sheet-even {
+  padding: 17mm 17mm 22mm 8mm;
+}
+
+.sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* ==================== Module Header Banner ==================== */
+.page-banner {
+  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+  color: #ffffff;
+  border-radius: 2.6mm;
+  padding: 2.6mm 3.8mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3mm;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+}
+
+.banner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+  min-width: 0;
+}
+
+.banner-kicker {
+  display: flex;
+  align-items: center;
+  gap: 1.8mm;
+  flex-wrap: wrap;
+}
+
+.mod-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  border: 0.6px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 7.2pt;
+  font-weight: 700;
+  padding: 0.3mm 1.8mm;
+  border-radius: 1.2mm;
+  letter-spacing: 0.03em;
+}
+
+.hot-tag {
+  display: inline-block;
+  background: #fef08a;
+  color: #7c2d12;
+  font-size: 7.2pt;
+  font-weight: 800;
+  padding: 0.3mm 1.8mm;
+  border-radius: 1.2mm;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 13.5pt;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.banner-sub {
+  margin: 0;
+  font-size: 7.8pt;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.3;
+}
+
+.banner-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1mm;
+  flex-shrink: 0;
+}
+
+.page-tag {
+  background: rgba(255, 255, 255, 0.16);
+  border: 0.8px solid rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 0.7mm 2.2mm;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.banner-refs {
+  display: flex;
+  gap: 1mm;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.banner-refs .ref-pill {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--accent-dark);
+  border-color: transparent;
+}
+
+/* ==================== Layout Containers ==================== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4mm;
+}
+
+.grid-2-wide {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 2.4mm;
+}
+
+.grid-2-narrow {
+  display: grid;
+  grid-template-columns: 1fr 1.28fr;
+  gap: 2.4mm;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2mm;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2mm;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+}
+
+.grow {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ==================== 5-Part Atomic Card ==================== */
+.atomic-card {
+  border: 0.9px solid var(--accent-mid);
+  border-radius: 2.4mm;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-head {
+  background: var(--accent-soft);
+  border-bottom: 0.8px solid var(--accent-mid);
+  padding: 1.4mm 2.8mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 800;
+  color: var(--accent-dark);
+  line-height: 1.25;
+}
+
+.card-badge {
+  font-size: 7pt;
+  font-weight: 700;
+  padding: 0.3mm 1.6mm;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.card-body {
+  padding: 1.8mm 2.6mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+}
+
+/* The 5 Semantic Bands */
+.band {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.8mm;
+}
+
+.band-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 6.8pt;
+  font-weight: 800;
+  padding: 0.35mm 1.5mm;
+  border-radius: 1.1mm;
+  line-height: 1.2;
+  margin-top: 0.3mm;
+  white-space: nowrap;
+}
+
+.band-tag.b1 { background: var(--accent); color: #ffffff; }
+.band-tag.b2 { background: #e0e7ff; color: #312e81; }
+.band-tag.b3 { background: #0f172a; color: #f8fafc; }
+.band-tag.b4 { background: #dcfce7; color: #14532d; }
+.band-tag.b5 { background: #fee2e2; color: #991b1b; }
+
+.band-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.band-essence {
+  background: var(--accent-tint);
+  border-left: 2.6px solid var(--accent);
+  border-radius: 0 1.4mm 1.4mm 0;
+  padding: 1.1mm 2mm;
+}
+
+.band-essence strong {
+  color: var(--accent-dark);
+}
+
+.band-signal {
+  display: flex;
+  align-items: center;
+  gap: 1.4mm;
+  flex-wrap: wrap;
+}
+
+.sig-chip {
+  display: inline-block;
+  background: #f1f5f9;
+  border: 0.6px solid #cbd5e1;
+  color: #1e293b;
+  font-size: 7.5pt;
+  font-weight: 600;
+  padding: 0.25mm 1.6mm;
+  border-radius: 99px;
+}
+
+.formula-box {
+  background: #f8fafc;
+  border: 0.7px solid #cbd5e1;
+  border-left: 2.6px solid #0f172a;
+  border-radius: 1.4mm;
+  padding: 1.2mm 2.2mm;
+}
+
+.formula-main {
+  text-align: center;
+  padding: 0.4mm 0;
+  font-size: 9.2pt;
+}
+
+.formula-expand {
+  text-align: center;
+  font-size: 7.7pt;
+  color: #334155;
+  margin-top: 0.2mm;
+  line-height: 1.35;
+}
+
+.formula-expand .exp-tag {
+  display: inline-block;
+  background: var(--accent-pill);
+  color: var(--accent-dark);
+  font-size: 6.5pt;
+  font-weight: 800;
+  padding: 0.1mm 1.1mm;
+  border-radius: 0.9mm;
+  margin-right: 0.9mm;
+  vertical-align: 0.4px;
+}
+
+.sym-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8mm 2.6mm;
+  font-size: 7.6pt;
+  color: #334155;
+  margin-top: 0.8mm;
+  padding-top: 0.8mm;
+  border-top: 0.5px dashed #cbd5e1;
+}
+
+.demo-box {
+  background: #f7fef9;
+  border: 0.7px solid #bbf7d0;
+  border-radius: 1.5mm;
+  padding: 1.3mm 2.2mm;
+}
+
+.demo-split {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.2mm;
+  align-items: center;
+}
+
+.demo-split-even {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2mm;
+  align-items: center;
+}
+
+.pitfall-bar {
+  background: #fff7ed;
+  border: 0.7px solid #fdba74;
+  border-left: 2.8px solid #dc2626;
+  border-radius: 1.4mm;
+  padding: 1.1mm 2mm;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2mm;
+}
+
+.pitfall-text {
+  font-size: 7.8pt;
+  color: #7c2d12;
+  line-height: 1.38;
+  flex: 1 1 auto;
+}
+
+.pitfall-text strong {
+  color: #b91c1c;
+}
+
+/* ==================== General Infographic Cards ==================== */
+.card {
+  border: 0.85px solid #cbd5e1;
+  border-radius: 2.2mm;
+  background: #ffffff;
+  padding: 2mm 2.6mm;
+}
+
+.card-accent {
+  border-color: var(--accent-mid);
+  background: var(--accent-tint);
+}
+
+.card-soft {
+  border-color: var(--accent-mid);
+  background: var(--accent-soft);
+}
+
+.card-warn {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.card-amber {
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.card-dark {
+  border-color: #1e293b;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.card-title {
+  margin: 0 0 1.2mm 0;
+  font-size: 9.2pt;
+  font-weight: 800;
+  color: var(--accent-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5mm;
+}
+
+.card-warn .card-title { color: #991b1b; }
+.card-amber .card-title { color: #92400e; }
+.card-dark .card-title { color: #f8fafc; }
+
+/* ==================== Reference Page Pills ==================== */
+.ref-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm;
+  align-items: center;
+}
+
+.ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6mm;
+  font-size: 7pt;
+  font-weight: 700;
+  padding: 0.3mm 1.6mm;
+  border-radius: 99px;
+  background: var(--accent-pill);
+  color: var(--accent-dark);
+  border: 0.6px solid var(--accent-mid);
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+.ref-pill.ref-ppt {
+  background: #e0f2fe;
+  color: #075985;
+  border-color: #bae6fd;
+}
+
+.ref-pill.ref-worked {
+  background: #fce7f3;
+  color: #9d174d;
+  border-color: #fbcfe8;
+}
+
+.ref-pill.ref-book {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.ref-pill.ref-quick {
+  background: #ede9fe;
+  color: #5b21b6;
+  border-color: #ddd6fe;
+}
+
+/* ==================== Infographic Tables ==================== */
+.compact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.7pt;
+  line-height: 1.32;
+}
+
+.compact-table th {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 1.1mm 1.6mm;
+  border: 0.5px solid var(--accent);
+}
+
+.compact-table td {
+  padding: 0.95mm 1.6mm;
+  border: 0.5px solid #cbd5e1;
+  vertical-align: middle;
+}
+
+.compact-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.compact-table .num, .compact-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.compact-table .ctr, .compact-table th.ctr {
+  text-align: center;
+}
+
+.compact-table tr.row-hl td {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+/* ==================== Lists & Flow Steps ==================== */
+.tight-list {
+  margin: 0;
+  padding-left: 3.6mm;
+}
+
+.tight-list li {
+  margin-bottom: 0.7mm;
+}
+
+.tight-list li:last-child {
+  margin-bottom: 0;
+}
+
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.8mm;
+}
+
+.flow-step {
+  background: var(--accent-tint);
+  border: 0.75px solid var(--accent-mid);
+  border-radius: 1.8mm;
+  padding: 1.4mm 1.8mm;
+  position: relative;
+}
+
+.flow-step-num {
+  display: inline-block;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 7pt;
+  font-weight: 800;
+  padding: 0.2mm 1.5mm;
+  border-radius: 99px;
+  margin-bottom: 0.6mm;
+}
+
+.flow-step-title {
+  font-size: 8.3pt;
+  font-weight: 800;
+  color: var(--accent-dark);
+  margin-bottom: 0.4mm;
+}
+
+.flow-step-desc {
+  font-size: 7.4pt;
+  color: #334155;
+  line-height: 1.32;
+}
+
+/* ==================== SVG Container ==================== */
+.svg-box {
+  background: #ffffff;
+  border: 0.7px solid #dbe4ef;
+  border-radius: 1.8mm;
+  padding: 1.4mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg-box svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.svg-cap {
+  font-size: 7.2pt;
+  color: #475569;
+  margin-top: 0.8mm;
+  text-align: center;
+}
+
+/* ==================== KaTeX Tightening ==================== */
+.katex {
+  font-size: 0.98em;
+}
+
+.katex-display {
+  margin: 1mm 0 !important;
+}
+
+.katex-display > .katex {
+  font-size: 1.02em;
+}
+
+/* ==================== Utility Classes ==================== */
+p { margin: 0; }
+.p-gap p + p { margin-top: 0.9mm; }
+.dense { font-size: 8pt; line-height: 1.35; }
+.small { font-size: 7.5pt; line-height: 1.34; }
+.tiny { font-size: 7pt; line-height: 1.3; }
+.muted { color: #475569; }
+.bold { font-weight: 700; }
+.hl {
+  background: #fef08a;
+  color: #713f12;
+  padding: 0 0.9mm;
+  border-radius: 0.8mm;
+  font-weight: 700;
+}
+.hl-accent {
+  background: var(--accent-pill);
+  color: var(--accent-dark);
+  padding: 0 1mm;
+  border-radius: 0.8mm;
+  font-weight: 700;
+}
+.kbd {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 7.6pt;
+  background: #f1f5f9;
+  border: 0.6px solid #cbd5e1;
+  border-radius: 1mm;
+  padding: 0.1mm 1.1mm;
+  color: #0f172a;
+}
+.mt-1 { margin-top: 1mm; }
+.mt-2 { margin-top: 1.8mm; }
+.mb-1 { margin-bottom: 1mm; }
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+}

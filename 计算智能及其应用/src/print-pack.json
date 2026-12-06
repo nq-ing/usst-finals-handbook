@@ -1,17 +1,20 @@
 {
   "filename": "计算智能及其应用期末开卷资料.pdf",
+  "duplex": true,
   "topic_tree": false,
   "topic_index": "topic-index.txt",
   "index_labels": {
     "quick": "速查", "sa": "退火", "ts": "禁忌", "ga": "遗传", "es": "进化",
     "de": "差分", "pso": "粒子群", "aco": "蚁群", "afsa": "鱼群",
     "wpa": "狼群讲义", "wpa-slides": "狼群PPT", "cso": "鸡群",
-    "gsa": "引力", "ia": "免疫", "fwa": "烟花", "line": "最优化"
+    "gsa": "引力", "ia": "免疫", "fwa": "烟花", "line": "最优化",
+    "supp": "考纲补全", "essay": "主观范文", "toc": "详细目录"
   },
   "groups": [
     {
-      "label": "速查", "title": "按题面查方法与手算", "color": "#1958a3",
+      "label": "目录速查", "title": "全册详细目录与开卷速查", "color": "#1958a3",
       "sections": [
+        {"id": "toc", "title": "全册完整详细目录", "file": "src/detailed-toc.json"},
         {"id": "quick", "title": "智能优化开卷速查", "file": "src/handbook.xml"}
       ]
     },
@@ -100,6 +103,13 @@
       "label": "经典优化", "title": "一维搜索与下降算法", "color": "#285881", "page_grid": [2, 3], "trim_white_margins": true,
       "sections": [
         {"id": "line", "page_grid": [1, 3], "title": "最优化方法第二章", "file": "references/原件/最优化方法第二章-线搜索算法-最速下降法.pdf", "page_count": 73, "bookmarks": [[2, "最速下降法"], [4, "最速下降法原题"], [16, "牛顿法"], [24, "阻尼牛顿法原题"], [28, "共轭梯度法"], [43, "FR 共轭梯度法原题"], [47, "变尺度法"], [60, "DFP 原题"], [66, "BFGS"]]}
+      ]
+    },
+    {
+      "label": "增补主观", "title": "PPT 考纲补全与主观大题完整范文", "color": "#7b3556",
+      "sections": [
+        {"id": "supp", "title": "PPT 考纲补全与工程工具箱", "file": "src/supplement.xml"},
+        {"id": "essay", "title": "开放性主观大题完整参考答案", "file": "src/essays.xml"}
       ]
     }
   ]

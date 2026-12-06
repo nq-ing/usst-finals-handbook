@@ -9,6 +9,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import FloatObject, RectangleObject
 
 from pdf_slide_backgrounds import clear_course_slide_background
+from pdf_slide_fixes import apply_slide_fixes
 
 
 PRINT_COLORS = {
@@ -112,7 +113,7 @@ def _use_white_master(page):
     page.compress_content_streams()
 
 
-def print_slide_pdf(source, output, *, white_master=False, background=None, extra_margins=None):
+def print_slide_pdf(source, output, *, white_master=False, background=None, extra_margins=None, slide_fixes=None):
     writer = PdfWriter(clone_from=source)
     if white_master:
         for ordinal, page in enumerate(writer.pages, 1):
@@ -126,6 +127,17 @@ def print_slide_pdf(source, output, *, white_master=False, background=None, extr
             operations = stream.operations
             try:
                 clear_course_slide_background(page, operations, background, ordinal)
+            except ValueError as error:
+                raise ValueError(f"{source.name} 第 {ordinal} 张: {error}") from error
+            stream.operations = operations
+            page.replace_contents(stream)
+            page.compress_content_streams()
+    if slide_fixes:
+        for ordinal, page in enumerate(writer.pages, 1):
+            stream = page.get_contents()
+            operations = list(stream.operations)
+            try:
+                apply_slide_fixes(operations, slide_fixes, ordinal)
             except ValueError as error:
                 raise ValueError(f"{source.name} 第 {ordinal} 张: {error}") from error
             stream.operations = operations

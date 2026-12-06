@@ -27,17 +27,14 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph, Table, TableStyle
 
 from pdf_formulas import Formula, equation
-from pdf_print_pack import DIVIDER_COLOR, DIVIDER_WEIGHT, build_print_pack
+from pdf_print_pack import DIVIDER_COLOR, DIVIDER_WEIGHT, FOOTER_Y, LEFT, RIGHT, build_print_pack, draw_tab, duplex_body_shift
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_URL = "https://github.com/nq-ing/usst-finals-handbook/blob/main/"
 WIDTH, HEIGHT = A4
-LEFT = 17 * mm
-RIGHT = WIDTH - 16 * mm
 TOP = HEIGHT - 17 * mm
-BOTTOM = 17 * mm
+BOTTOM = 21 * mm
 CONTENT = RIGHT - LEFT
-TAB_WIDTH = 7.5 * mm
 INK = colors.HexColor("#181c22")
 MUTED = colors.HexColor("#41464e")
 ALIGN = {"left": TA_LEFT, "center": TA_CENTER, "right": TA_RIGHT}
@@ -77,18 +74,19 @@ class HandbookCanvas(Canvas):
 
 
 class PageLayout:
-    def __init__(self, canvas, source, page, number, total, page_offset):
+    def __init__(self, canvas, source, page, number, total, page_offset, *, sections=None):
         self.canvas = canvas
         self.source = source
         self.page = page
         self.number = number
         self.total = total
         self.page_offset = page_offset
+        self.sections = sections
         self.y = TOP - 10
         self.accent = colors.HexColor(page.attrib["color"])
         self.base_url = REPO_URL + source.parent.relative_to(ROOT).as_posix() + "/"
 
-    def decoration(self, course):
+    def decoration(self, course, *, duplex=False):
         canvas = self.canvas
         canvas.setFillColor(MUTED)
         canvas.setFont("Handbook", 9)
@@ -97,26 +95,15 @@ class PageLayout:
         canvas.setLineWidth(1.4)
         canvas.line(LEFT, TOP, RIGHT, TOP)
 
-        if self.page_offset:
+        if self.page_offset or duplex:
             return
         canvas.setFillColor(MUTED)
         canvas.setFont("Handbook", 8.5)
-        canvas.drawString(LEFT, BOTTOM - 16, "nq-ing / usst-finals-handbook  ·  CC BY 4.0")
-        canvas.drawRightString(WIDTH - 8 * mm, BOTTOM - 16, f"{self.number} / {self.total}")
+        canvas.drawString(LEFT, FOOTER_Y, "nq-ing / usst-finals-handbook  ·  CC BY 4.0")
+        canvas.drawRightString(WIDTH - 8 * mm, FOOTER_Y, f"{self.number} / {self.total}")
 
         label = self.page.attrib["label"]
-        x = WIDTH - 13.5 * mm
-        y = TOP - (16 + 26 * (self.number - 1)) * mm
-        tab_height = 20 + 10.5 * len(label)
-        canvas.setFillColor(tint(self.accent, 0.10))
-        canvas.setLineWidth(0.5)
-        canvas.roundRect(x, y - tab_height, TAB_WIDTH, tab_height, 3, fill=1)
-        canvas.setFillColor(self.accent)
-        canvas.rect(x + TAB_WIDTH - 3.2, y - tab_height, 3.2, tab_height, fill=1, stroke=0)
-        canvas.setFont("Handbook-Bold", 8.5)
-        canvas.drawCentredString(x + 9.5, y - 10, f"{self.number:02}")
-        for index, char in enumerate(label):
-            canvas.drawCentredString(x + 9.5, y - 22 - index * 10.5, char)
+        draw_tab(canvas, self.number - 1, self.total, self.number, label, self.accent, fill_tint=0.10)
 
     def paragraph(self, element, size=11, *, leading=16.2, color=INK, bold=False, align=TA_LEFT):
         formulas = []
@@ -143,6 +130,30 @@ class PageLayout:
                     markup += str(first + self.page_offset)
                     if first != last:
                         markup += f"–{last + self.page_offset}"
+                elif child.tag == "xref":
+                    sec_id = child.attrib["section"]
+                    first = int(child.attrib["page"])
+                    last = int(child.get("last", first))
+                    if last < first:
+                        raise ValueError(f"{self.source}: invalid xref range {sec_id}:{first}–{last}")
+                    if self.sections is not None:
+                        if sec_id not in self.sections:
+                            raise ValueError(f"{self.source}: unknown xref section '{sec_id}'")
+                        sec = self.sections[sec_id]
+                        p1 = sec.page(first) + 1
+                        p2 = sec.page(last) + 1
+                        num_str = str(p1) if p1 == p2 else f"{p1}–{p2}"
+                    else:
+                        num_str = str(first) if first == last else f"{first}–{last}"
+                    label = child.get("label")
+                    inner = inline(child)
+                    if label is not None:
+                        text = html.escape(label.replace("{p}", num_str))
+                    elif inner:
+                        text = f"{inner}（第 {num_str} 页）"
+                    else:
+                        text = f"第 {num_str} 页"
+                    markup += f'<font color="{self.accent.hexval()}"><b>{text}</b></font>'
                 else:
                     raise ValueError(f"{self.source}: unsupported inline <{child.tag}>")
                 markup += html.escape(re.sub(r"\s+", " ", child.tail or ""))
@@ -301,7 +312,7 @@ class PageLayout:
             raise ValueError(f"{self.source}: unsupported block <{tag}>")
 
 
-def build(source, target, *, page_offset=0):
+def build(source, target, *, page_offset=0, duplex=False, sections=None):
     document = ET.parse(source).getroot()
     pages = document.findall("page")
     course = document.attrib["course"]
@@ -314,8 +325,10 @@ def build(source, target, *, page_offset=0):
         key = f"page-{number}"
         canvas.bookmarkPage(key)
         canvas.addOutlineEntry(f'{page.attrib["label"]} · 第 {number + page_offset} 页', key)
-        layout = PageLayout(canvas, source, page, number, len(pages), page_offset)
-        layout.decoration(course)
+        if duplex:
+            canvas.translate(duplex_body_shift(number + page_offset), 0)
+        layout = PageLayout(canvas, source, page, number, len(pages), page_offset, sections=sections)
+        layout.decoration(course, duplex=duplex)
         for index, block in enumerate(page):
             layout.content_block(block, index)
             if with_contents and number == 1 and index == 1:
