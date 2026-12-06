@@ -1,5 +1,6 @@
 {
   "filename": "组合数学期末开卷资料.pdf",
+  "duplex": true,
   "topic_index": "topic-index.txt",
   "index_labels": {
     "ppt-1": "PPT 1",
@@ -25,7 +26,19 @@
       "title": "考场速查",
       "color": "#1958a3",
       "sections": [
-        {"id": "quick", "title": "组合数学开卷速查", "file": "src/quick-reference.xml"}
+        {
+          "id": "quick",
+          "title": "组合数学开卷速查",
+          "file": "src/quick-guide/manifest.json",
+          "html_guide": true,
+          "contents_entries": [
+            [[1, 2], "考场全景总览 · 知识网络导图与 30 秒速判树"],
+            [[3, 5], "模块一 · 基础计数、格路反射、Prüfer 树与字典序"],
+            [[6, 8], "模块二 · 普通母函数、系数提取与递推三大解法"],
+            [[9, 13], "模块三 · 容斥、错排、棋盘多项式与夫妻围坐（保底 3+ 题）"],
+            [[14, 16], "模块四 · 鸽巢构箱套路与 Ramsey 数全景"]
+          ]
+        }
       ]
     },
     {
@@ -41,6 +54,7 @@
           "file": "references/原件/上理一网畅学-组合数学-第1章.ppt",
           "slide_count": 71,
           "print_white": true,
+          "slide_fixes": "combinatorics-ppt1",
           "bookmarks": [[19, "排列与组合"], [26, "九人六入口"], [40, "一一对应与格路"], [49, "模型转换与树"], [58, "全排列生成与字典序"]]
         },
         {
@@ -56,6 +70,7 @@
           "title": "本班 PPT 第 3 份 · 容斥、禁位与围坐",
           "file": "references/原件/上理一网畅学-组合数学-第3章.ppt",
           "slide_count": 72,
+          "slide_fixes": "combinatorics-ppt3",
           "bookmarks": [[7, "容斥原理"], [15, "一般夫妻围坐"], [19, "错排"], [24, "例 6.2 与相对禁位"], [36, "棋盘多项式"], [48, "删格递推 · 式 (6.2)、(6.3)"], [53, "行列独立分块 · 式 (6.4)"], [59, "禁位排列"], [65, "四对夫妻围坐"], [67, "红绿骰的禁配棋盘"]]
         },
         {

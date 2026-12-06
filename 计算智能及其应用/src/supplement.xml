@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<handbook course="计算智能及其应用" contents="false">
+  <page label="计算智能总论" keywords="三大支柱、粗糙集、人工生命、盲目与启发式" color="#1f5c6b">
+    <h1>PPT 考纲补全与工程工具箱</h1>
+    <p>集中补全 15 份课件讲得较薄、原稿截断/出错的公式伪代码、概念定义、手算例及全册中英缩写总表。</p>
+    <h2>一、广义计算智能总论、粗糙集、人工生命与搜索基础</h2>
+    <p><strong>计算智能（Computational Intelligence, CI）</strong>是以生物进化、群体协作、人脑连接与模糊认知为灵感，主要依赖数值数据与自适应搜索/学习求解复杂优化与决策问题的智能方法体系。</p>
+    <table>
+      <thead><tr><th>分支支柱</th><th>核心机理</th><th>核心优势与短板</th></tr></thead>
+      <tbody>
+        <tr><td><strong>神经计算</strong><br/>人工神经网络（Artificial Neural Network, ANN）/ 深度学习（Deep Learning, DL）</td><td>多层非线性连接映射与反向传播，从样本中自动学习隐式规律。</td><td>强泛化与表征能力；可解释性差、依赖海量标注数据与算力。</td></tr>
+        <tr><td><strong>模糊计算（Fuzzy Logic）</strong></td><td>用隶属度函数和 IF-THEN 模糊规则处理不确定语言推理。</td><td>可解释性强、易嵌入专家经验；缺自动学习能力、高维规则爆炸。</td></tr>
+        <tr><td><strong>演化与群智能</strong><br/>进化计算（Evolutionary Computation, EC）/ 群智能（Swarm Intelligence, SI）</td><td>种群迭代、竞争选择与自组织协作进行无梯度全局黑盒寻优。</td><td>不需可微与凸性，擅非凸/离散/多目标；评价代价高、无有限步精确保证。</td></tr>
+        <tr><td><strong>粗糙集（Rough Sets）</strong><br/>（遗传 PPT §4.3 提及）</td><td>Pawlak 提出；借等价关系的<strong>下近似</strong>（必属）与<strong>上近似</strong>（可能属）刻画不确定边界。</td><td><strong>无需先验隶属度函数</strong>，擅属性约简与规则提取；对连续噪声敏感。</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">人工生命、搜索范式与混合智能</h3>
+    <ul>
+      <li><strong>人工生命（Artificial Life, ALife / AL，遗传 PPT p.77–84）：</strong> Langton 提出，研究能演示自然生命特征行为的人造系统；含两方面——用计算技术研究生物现象、用生物机制解决计算问题；具自繁殖/自进化/自组织/自适应等六大特征，分信息模型法与工作原理法（实例：细胞自动机、人工脑、计算机病毒）。</li>
+      <li><strong>盲目搜索 vs 启发式搜索 vs 元启发式（模拟退火 PPT p.4–12）：</strong> <strong>盲目搜索</strong>（深搜/广搜/代价优先）不利用中间信息改进控制策略；<strong>启发式搜索</strong>利用中间信息指导搜索（加速找较优近似解但不保证最优）；<strong>元启发式（Metaheuristic）</strong>是独立于具体问题的高层通用搜索框架。贪心法单步采 1 个邻居，爬山法采多个邻居择优，均对初值敏感、遇<strong>平台</strong>无所适从。</li>
+      <li><strong>与符号人工智能（Symbolic AI）及经典优化边界：</strong> 符号 AI 靠精确逻辑规则，容错弱；经典优化靠解析导数与凸性；CI 靠自适应数值计算。典型混合智能：<strong>自适应神经模糊推理系统（Adaptive Neuro-Fuzzy Inference System, ANFIS）</strong>、<strong>神经网络架构搜索（Neural Architecture Search, NAS）</strong>与模糊自适应调参。</li>
+    </ul>
+  </page>
+
+  <page label="跨算法全景矩阵" keywords="算法对比、选型决策、探索开发、跳出局部" color="#1f5c6b">
+    <h2>二、跨算法全景对比矩阵与选型决策</h2>
+    <table>
+      <thead><tr><th>算法类别</th><th>典型代表（中英文缩写）</th><th>表示与核心机理</th><th>跳出局部最优机制</th><th>适用场景与优缺点</th></tr></thead>
+      <tbody>
+        <tr><td>经典梯度法</td><td>最速下降、牛顿、FR 共轭梯度、DFP、BFGS 拟牛顿法</td><td>单点实向量；沿一阶梯度或二阶曲率方向线搜索。</td><td>无全局跳出机制，易停在初值附近局部极小。</td><td>光滑凸问题收敛极快、精度极高；不适用离散/不可微/强多峰。</td></tr>
+        <tr><td>单点元启发式</td><td>模拟退火（Simulated Annealing, SA）、禁忌搜索（Tabu Search, TS）</td><td>单解邻域移动；SA 靠温度控概率，TS 靠禁忌表防循环。</td><td>SA 以 <m>e^{-\Delta/T}</m> 接受劣解；TS 禁回头并靠特赦破禁。</td><td>实现简、内存省，擅旅行商问题（TSP）与调度；缺并行性。</td></tr>
+        <tr><td>进化计算（EC）</td><td>遗传（Genetic Algorithm, GA）、进化策略（ES）、进化规划（EP）、遗传规划（GP）、差分进化（DE）</td><td>群体竞争；选择、交叉/重组、变异迭代演化。</td><td>变异引入新基因，交叉重组积木块，DE 用个体差自适应扰动。</td><td>GA 擅离散混合；DE 连续多峰极强；ES 擅步长自适配；GP 擅语法树。</td></tr>
+        <tr><td>经典群智能（SI）</td><td>粒子群优化（Particle Swarm Optimization, PSO）、蚁群优化（Ant Colony Optimization, ACO）</td><td>PSO 按个体/群体极值飞行；ACO 靠信息素正反馈建路径。</td><td>PSO 靠惯性权重与随机因子；ACO 靠信息素挥发与概率转移。</td><td>PSO 连续收敛快易早熟；ACO 契合图路径/路由但构图耗时高。</td></tr>
+        <tr><td>新型仿生与物理</td><td>鱼群（AFSA）、狼群（WPA）、鸡群（CSO）、引力（GSA）、免疫（IA）、烟花（FWA）</td><td>多角色分工（游走/围攻/等级）或物理场/爆炸/疫苗机制。</td><td>拥挤度排斥、弱者淘汰重初始化、高斯火花、免疫浓度抑制。</td><td>各有特定多峰或先验利用优势；超参偏多，理论收敛分析较弱。</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">考场五步选型决策法（见到陌生工程题怎么选算法）</h3>
+    <ol>
+      <li><strong>看目标是否光滑可微且近似凸：</strong> 是则首选 <strong>BFGS / FR 共轭梯度 / 阻尼牛顿法</strong>；否则转元启发式。</li>
+      <li><strong>看解空间是连续还是离散组合：</strong> 连续实数多峰首选 <strong>DE / PSO / ES / FWA</strong>；路径图构造首选 <strong>ACO / TS / SA</strong>；混合变量（连续+整数+0-1）首选 <strong>GA / 改进 DE</strong>。</li>
+      <li><strong>看单次目标评价代价与算力预算：</strong> 仿真/模型训练极耗时时，优先用单点 SA/TS 或小种群 DE + 代理模型，避免大种群暴力评估。</li>
+      <li><strong>看是否存在明确领域先验知识：</strong> 若能提取优质子结构（如 TSP 短边、排班硬规则），优先引入 <strong>人工免疫（疫苗接种）</strong> 或 <strong>修复算子 + 混合局部搜索</strong>。</li>
+      <li><strong>看是否要求高精度与稳定收敛：</strong> 采用<strong>两阶段混合架构</strong>——前期用 GA/DE/PSO 全局探索锁定优质盆地，后期用 TS/SA 或梯度法精细局部开发。</li>
+    </ol>
+  </page>
+
+  <page label="局部搜索与SA算例" keywords="物理退火、SA伪代码、冷却进度、SA手算" color="#1f5c6b">
+    <h2>三、模拟退火（SA）考纲补漏、标准伪代码与手算例</h2>
+    <h3>1. 物理退火三阶段、类比对应与内外循环准则（原 PPT p.15–32）</h3>
+    <ul>
+      <li><strong>物理退火三阶段与六项对应：</strong> ① <strong>加温（熔解）</strong>↔设定初温 <m>T_0</m>；② <strong>等温（热平衡）</strong>↔Metropolis 重要性采样过程（替代传统 Monte Carlo 显著降开销）；③ <strong>冷却（退火）</strong>↔控制参数 <m>T</m> 下降。其余对应：粒子状态↔解、能量↔目标函数、能量最低态↔最优解。</li>
+      <li><strong>初温三法与勘误再核：</strong> ① 均匀抽样取目标方差；② 按最大目标差 <m>\Delta_{\max}&gt;0</m> 与期望接受率 <m>0&lt;p_r&lt;1</m> 得 <m>T_0=-\Delta_{\max}/\ln p_r</m>（原 p.28/33 漏 <m>\ln</m>）；③ 经验值。<strong>内循环终止准则（抽样稳定）</strong>：目标均值稳定 / 连续若干步变化极小 / 固定马氏链长 <m>L</m>。<strong>外循环终止准则</strong>：达 <m>T_{\min}</m> / 达最大外循环 / 最优值连续不变 / 系统熵稳定。<strong>典型改进</strong>：重升温激活、记忆历史最优、退火后局部细搜。</li>
+    </ul>
+    <table>
+      <thead><tr><th>冷却方式</th><th>降温公式</th><th>理论与工程特点</th></tr></thead>
+      <tbody>
+        <tr><td>指数降温（最常用）</td><td><m>T_{k+1}=\alpha T_k</m>，<m>\alpha\in[0.85,0.99]</m></td><td>速度快、实现简，工程默认选择，但不保证严格渐近收敛。</td></tr>
+        <tr><td>经典对数降温</td><td><m>T_k=T_0/\ln(1+k)</m></td><td>Geman-Geman 定理保证依概率 1 渐近收敛全局最优，但极慢。</td></tr>
+        <tr><td>快速退火（Cauchy）</td><td><m>T_k=T_0/(1+k)</m></td><td>配合柯西分布大步跳跃，兼顾收敛速度与跳出局部最优。</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">2. 标准 SA 双变量伪代码（修复原件 p.18 单变量覆盖最优与漏降温 Bug）</h3>
+    <ol>
+      <li>初始化当前解 <m>x_{\mathrm{cur}}=x_0</m>、历史最优 <m>x_{\mathrm{best}}=x_0</m>、初温 <m>T=T_0</m>、外循环计数 <m>k=0</m>。</li>
+      <li><strong>外循环</strong>（未满足停止条件）：<strong>内循环 <m>L</m> 次</strong>——由邻域产生候选 <m>x'</m>，算 <m>\Delta=f(x')-f(x_{\mathrm{cur}})</m>；若 <m>\Delta\leq 0</m> 或 <m>\mathrm{rand}(0,1)&lt;e^{-\Delta/T}</m>，则 <m>x_{\mathrm{cur}}\leftarrow x'</m>，且仅当 <m>f(x_{\mathrm{cur}})&lt;f(x_{\mathrm{best}})</m> 时更新 <m>x_{\mathrm{best}}\leftarrow x_{\mathrm{cur}}</m>；内循环结束后降温 <m>T\leftarrow\alpha T</m>、<m>k\leftarrow k+1</m>。输出 <m>x_{\mathrm{best}}</m>。</li>
+    </ol>
+    <h3 divider="true">3. 补手算例 · SA 求解一维最小化三步演算</h3>
+    <p>最小化 <m>f(x)=(x-3)^2+1</m>，<m>x_0=1</m>（<m>f=5</m>），<m>x_{\mathrm{best}}=1</m>，<m>T_0=4</m>，<m>T_{k+1}=0.5T_k</m>（每温 1 步），候选依次为 0、2、5，随机数 <m>u_1=0.20,\ u_3=0.35</m>：</p>
+    <table>
+      <thead><tr><th>步</th><th><m>T</m></th><th>当前 <m>x/f</m></th><th>候选 <m>x'/f'</m></th><th><m>\Delta</m></th><th>判定与状态更新</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>4</td><td>1 / 5</td><td>0 / 10</td><td>+5 &gt; 0</td><td><m>p=e^{-5/4}\approx 0.2865 &gt; 0.20</m>，<strong>接受劣解</strong>；<m>x_{\mathrm{cur}}=0</m>，<m>x_{\mathrm{best}}</m> 仍为 1（5）。</td></tr>
+        <tr><td>2</td><td>2</td><td>0 / 10</td><td>2 / 2</td><td>-8 ≤ 0</td><td>直接<strong>接受</strong>；<m>x_{\mathrm{cur}}=2</m>，优于历史最好，更新 <m>x_{\mathrm{best}}=2</m>（2）。</td></tr>
+        <tr><td>3</td><td>1</td><td>2 / 2</td><td>5 / 5</td><td>+3 &gt; 0</td><td><m>p=e^{-3}\approx 0.0498 &lt; 0.35</m>，<strong>拒绝</strong>；当前与历史最优维持 <m>x^*=2</m>（<m>f=2</m>）。</td></tr>
+      </tbody>
+    </table>
+  </page>
+
+  <page label="GA与进化计算补漏" keywords="模式定理、格雷码、锦标赛、Grefenstette、表勘误" color="#1f5c6b">
+    <h2>四、遗传算法（GA）与进化计算核心概念补漏</h2>
+    <h3>1. GA 选择算子对比（原 PPT 仅详讲轮盘赌）</h3>
+    <table>
+      <thead><tr><th>选择方法</th><th>核心操作</th><th>特点与防早熟能力</th></tr></thead>
+      <tbody>
+        <tr><td>轮盘赌（比例）</td><td><m>p_i=f_i/\sum_{j=1}^N f_j</m>，按累计区间抽样。</td><td>需 <m>f_i\geq 0</m>；早期易被超级个体垄断早熟，后期差距小趋近随机。</td></tr>
+        <tr><td>锦标赛选择</td><td>随机抽 <m>k</m> 个个体（常 <m>k=2</m>）比拼，胜者入选。</td><td>不需非负适应度与全局求和、易并行；调 <m>k</m> 精确控制选择压力。</td></tr>
+        <tr><td>线性排序选择</td><td>按排名赋概率，不依赖绝对数值差。</td><td>彻底消除超级个体尺度垄断，保持后期稳健选择压力。</td></tr>
+        <tr><td>精英保留策略</td><td>每代将最优 <m>e</m> 个个体无损复制到下一代。</td><td>防止交叉变异破坏已得最优，是保证 GA 渐近全局收敛的必要条件。</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">2. 模式定理（Schema Theorem）与积木块假设</h3>
+    <p>模式 <m>H</m> 由 <m>\{0,1,*\}</m> 组成，阶 <m>o(H)</m> 为确定位个数，定义距 <m>\delta(H)</m> 为首尾确定位间距，串长 <m>L</m>：</p>
+    <eq>m(H,t+1) \geq m(H,t)\,\frac{f(H)}{\bar{f}}\left[1 - p_c\frac{\delta(H)}{L-1} - o(H)p_m\right]</eq>
+    <p><strong>含义：</strong> 低阶、短定义距且平均适应度高于种群均值的<strong>积木块</strong>在进化中呈指数级增长并重组为更优解。<strong>早熟对策：</strong> 自适应交叉/变异率、小生境/适应度共享或部分重启。</p>
+    <h3 divider="true">3. 遗传算法 PPT 独有概念、格雷码互转公式与原表勘误</h3>
+    <ul>
+      <li><strong>基础术语与编码：</strong> 等位基因（基因取值）、基因特征值（二进制整数编码该位位权 <m>2^k</m>）、串结构空间（String Space, SS）；<strong>二进制 <m>b_1\cdots b_n</m> ↔ 格雷码 <m>a_1\cdots a_n</m> 精确互转</strong>（修复原 p.14 乱码，消除汉明悬崖）：<m>a_1=b_1,\ a_i=b_{i-1}\oplus b_i</m>；逆转 <m>b_1=a_1,\ b_i=b_{i-1}\oplus a_i</m>（<m>\oplus</m> 为模 2 异或）。</li>
+      <li><strong>Grefenstette 编码（TSP 序数编码，原 p.56–59）：</strong> 依次记录各城在剩余未访有序城市表中的位置序号；可直接单点交叉恒保合法，但前部改动会剧烈扭曲后部性状。</li>
+      <li><strong>标准适应度与加速变换（原 p.18–20）：</strong> 极小化 <m>f_{\mathrm{norm}}=\max(f_{\max}-f,0)</m>；后期差距微小时用线性（<m>\alpha f+\beta</m>）、幂次（<m>f^k</m>）或指数（<m>e^{-\beta f}</m>）加速拉伸区分度。GA 延伸方向含分布并行 GA、分类系统（LCS）及遗传神经网络（演化权重/拓扑/学习规则）。</li>
+      <li><strong>进化计算三分支定位辨析：</strong> 遗传算法（GA）侧重染色体基因型与交叉；进化策略（ES）侧重个体表现型、实数步长自适配与确定性选择；进化规划（EP）侧重种群行为、<strong>无交叉</strong>、纯变异加随机竞争选择。</li>
+      <li><strong>原稿例 5.15 表格勘误（原 p.50/51/53）：</strong> 表 5-7 中 10001 应解码为 17（非 27）；表 5-8 中 11010（<m>x=26</m>）适应值应为 676（非 675）；表 5-10 总适应度 2474，四项占比应为 13.10%/25.26%/25.26%/36.38%。</li>
+    </ul>
+  </page>
+
+  <page label="DE补全与手算例" keywords="差分进化、截断伪代码、变异策略、F/CR、DE手算" color="#1f5c6b">
+    <h2>五、差分进化（DE）原稿截断补全、标准伪代码与手算例</h2>
+    <p><strong>原稿修复说明：</strong> 原始《标准差分进化算法（DE）.pdf》p.1 公式下缘与 p.2–6 伪代码/C++ 代码被截断，且 p.1 交叉误写 <m>i=j</m>（应为 <m>j=j_{\mathrm{rand}}</m>），p.5 C++ 代码 <m>\mathrm{DE::Cross}</m> 遗漏强制维 <m>j=j_{\mathrm{rand}}</m>。</p>
+    <h3>1. 标准差分进化（Differential Evolution, DE/rand/1/bin）完整伪代码</h3>
+    <ol>
+      <li><strong>初始化：</strong> 设定种群规模（Number of Population, NP）、缩放因子 <m>F</m>、交叉概率（Crossover Rate, CR）；随机生成 <m>NP</m> 个 <m>D</m> 维个体 <m>x_{i,j}^0=L_j+\mathrm{rand}(0,1)(U_j-L_j)</m>，评价 <m>f(x_i^0)</m>，记录全局最优 <m>x_{\mathrm{best}}</m>，置 <m>g=0</m>。</li>
+      <li><strong>主循环（当 <m>g&lt;G_{\max}</m>）：</strong> 对每个目标向量 <m>x_i^g\ (i=1,\dots,NP)</m>：
+        <br/>① <strong>差分变异：</strong> 抽互异且不等于 <m>i</m> 的 <m>r_1,r_2,r_3</m>，算 <m>v_i^{g+1}=x_{r_1}^g+F(x_{r_2}^g-x_{r_3}^g)</m> 并做越界处理；
+        <br/>② <strong>二项式交叉（bin）：</strong> 随机取强制维 <m>j_{\mathrm{rand}}\in\{1,\dots,D\}</m>；对每维 <m>j</m>，若 <m>\mathrm{rand}_j\leq CR</m> 或 <m>j=j_{\mathrm{rand}}</m> 取 <m>u_{i,j}^{g+1}=v_{i,j}^{g+1}</m>，否则保留 <m>x_{i,j}^g</m>（另有一种<strong>指数交叉 exp</strong>：从随机维起连续取变异分量直至随机数 <m>&gt;CR</m>）；
+        <br/>③ <strong>一对一贪婪选择（最小化）：</strong> 若 <m>f(u_i^{g+1})\leq f(x_i^g)</m> 则 <m>x_i^{g+1}=u_i^{g+1}</m>，否则保留 <m>x_i^g</m>。</li>
+      <li>更新 <m>x_{\mathrm{best}}</m>，<m>g\leftarrow g+1</m>；达停止条件后输出 <m>x_{\mathrm{best}}</m>。</li>
+    </ol>
+    <h3 divider="true">2. 变异策略家族与参数 <m>NP,\ F,\ CR</m> 调节规律</h3>
+    <table>
+      <thead><tr><th>策略记号</th><th>变异公式</th><th>探索/开发特点</th></tr></thead>
+      <tbody>
+        <tr><td>DE/rand/1/bin</td><td><m>x_{r_1} + F(x_{r_2}-x_{r_3})</m></td><td>全局探索最强，基准稳健，收敛稍慢。</td></tr>
+        <tr><td>DE/best/1/bin</td><td><m>x_{\mathrm{best}} + F(x_{r_1}-x_{r_2})</m></td><td>收敛极快，但多峰函数易早熟陷入局部最优。</td></tr>
+        <tr><td>DE/current-to-best/1</td><td><m>x_i + F(x_{\mathrm{best}}-x_i) + F(x_{r_1}-x_{r_2})</m></td><td>兼顾开发与探索，工程中综合表现最均衡。</td></tr>
+        <tr><td>DE/rand/2/bin</td><td><m>x_{r_1} + F(x_{r_2}-x_{r_3}) + F(x_{r_4}-x_{r_5})</m></td><td>双差分扰动多样性更高，适合强多峰复杂地形。</td></tr>
+      </tbody>
+    </table>
+    <p><strong>参数经验：</strong> <m>NP\in[5D,10D]</m>（不少于 4）；<m>F\in[0.4,1.0]</m>（常用 0.5，<m>F</m> 过小早熟、过大震荡）；<m>CR\in[0,1]</m>（变量可分离取 0.1–0.3，强耦合取 0.7–0.9）。</p>
+    <h3 divider="true">3. 补手算例 · DE/rand/1/bin 三维最小化一轮演算</h3>
+    <p>最小化 <m>f(x)=x_1^2+x_2^2+x_3^2</m>。目标 <m>x_i=(2,-1,3)</m>（<m>f=14</m>），<m>x_{r_1}=(1,2,0),\ x_{r_2}=(3,0,2),\ x_{r_3}=(1,4,-2)</m>，<m>F=0.5,\ CR=0.6,\ j_{\mathrm{rand}}=2</m>，各维随机数 <m>r=(0.4,\ 0.8,\ 0.7)</m>：</p>
+    <ol>
+      <li><strong>变异：</strong> 差向量 <m>x_{r_2}-x_{r_3}=(2,-4,4)</m>，得 <m>v_i=(1,2,0)+0.5(2,-4,4)=(2,0,2)</m>。</li>
+      <li><strong>交叉：</strong> 维 1 因 <m>0.4\leq 0.6</m> 取 2；维 2 命中强制维 <m>j_{\mathrm{rand}}=2</m> 必须取 0；维 3 因 <m>0.7&gt;0.6</m> 保留 3。得 <m>u_i=(2,0,3)</m>。</li>
+      <li><strong>选择：</strong> <m>f(u_i)=13 &lt; f(x_i)=14</m>，试验向量胜出，更新 <m>x_i'=(2,0,3)</m>。</li>
+    </ol>
+  </page>
+
+  <page label="PSO与ACO补漏" keywords="PSO退化、LDW与CFM、BPSO、PSO手算、ACO变体" color="#1f5c6b">
+    <h2>六、粒子群（PSO）与蚁群（ACO）考纲补漏及 PSO 手算例</h2>
+    <h3>1. 粒子群优化（Particle Swarm Optimization, PSO）易漏核心理论</h3>
+    <ul>
+      <li><strong>速度三项分工与参数退化（高频简答）：</strong> 惯性动量项负责多样化探索，个体认知项与社会认知项负责集中化开发。<strong><m>c_1=0</m></strong>（无个体经验）收敛快但极易早熟；<strong><m>c_2=0</m></strong>（无群体共享）等价于 <m>M</m> 个独立粒子极难寻优；<strong><m>\omega=0</m></strong> 搜索空间单调收缩丧失探索。通常设 <m>v_{d,\max}=k x_{d,\max}\ (0.1\leq k\leq 1)</m>。</li>
+      <li><strong>拓扑与信息流：</strong> 全局拓扑（Global Best, gbest）收敛快易早熟；局部拓扑（Local Best, lbest，如环形邻域）保多样性强。与 GA 双向互换基因不同，PSO 属<strong>单向信息流动</strong>（仅由个体最优 pbest 与群体最优 gbest 引导其余粒子）。</li>
+      <li><strong>惯性权重线性下降（LDW）vs 收缩因子模型（CFM）vs 模糊调权：</strong> LDW 让 <m>\omega(t)=\omega_{\max}-(\omega_{\max}-\omega_{\min})t/T_{\max}</m>（0.9→0.4），<strong>擅多峰函数</strong>；CFM（Clerc 提出，原 p.24 误印 CEM）要求 <m>\phi=c_1+c_2&gt;4</m>、<m>\chi=2/|2-\phi-\sqrt{\phi^2-4\phi}|</m>（取 <m>c_1=c_2=2.05</m> 得 <m>\chi\approx 0.7298</m>），<strong>单峰优于 LDW</strong>；模糊调权以当前 <m>\omega</m> 与规范化当前最好性能评价值（NCBPE）为输入动态输出 <m>\Delta\omega</m>。</li>
+      <li><strong>二进制离散粒子群（Binary PSO, BPSO）：</strong> 速度经 Sigmoid 映射为取 1 概率 <m>S(v)=1/(1+e^{-v})</m>，若随机数 <m>&lt;S(v)</m> 则置 1 否则置 0。</li>
+    </ul>
+    <h3 divider="true">2. 补手算例 · PSO 两粒子两代同步更新</h3>
+    <p>最小化 <m>f(x)=x^2</m>，<m>\omega=0.5,\ c_1=1.5,\ c_2=2.0</m>，速度钳制 <m>[-3,3]</m>。初始 <m>t=0</m>：<m>x_1=4,\ v_1=-1,\ p_1=4</m>（16）；<m>x_2=-2,\ v_2=1,\ p_2=-2</m>（4）；全局最优 <m>g=-2</m>。</p>
+    <table>
+      <thead><tr><th>迭代</th><th>随机数</th><th>速度计算与钳制</th><th>新位置与目标</th><th>同步更新 <m>p_i,\ g</m></th></tr></thead>
+      <tbody>
+        <tr><td><m>t=1</m></td><td><m>r_1=0.5</m><br/><m>r_2=0.5</m></td><td><m>v_1'=0.5(-1)+0+2(0.5)(-6)=-6.5\to -3</m><br/><m>v_2'=0.5(1)+0+0=0.5</m></td><td><m>x_1'=4-3=1,\ f=1</m><br/><m>x_2'=-2+0.5=-1.5,\ f=2.25</m></td><td><m>p_1=1,\ p_2=-1.5</m><br/><strong><m>g=1</m></strong>（<m>f=1</m>）</td></tr>
+        <tr><td><m>t=2</m></td><td><m>r_1=0.4</m><br/><m>r_2=0.6</m></td><td><m>v_1'=0.5(-3)+0+0=-1.5</m><br/><m>v_2'=0.5(0.5)+0+2(0.6)(2.5)=3.25\to 3</m></td><td><m>x_1'=1-1.5=-0.5,\ f=0.25</m><br/><m>x_2'=-1.5+3=1.5,\ f=2.25</m></td><td><m>p_1=-0.5,\ p_2=-1.5</m><br/><strong><m>g=-0.5</m></strong>（<m>f=0.25</m>）</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">3. 蚁群优化（ACO）核心变体速览（完整公式与伪代码见总册第 <pageref first="13"/> 页）</h3>
+    <ul>
+      <li><strong>蚂蚁系统（Ant System, AS）：</strong> 含蚁周（Ant-Cycle，全局最优）、蚁量（Ant-Quantity）、蚁密（Ant-Density）三沉积模型；另有精英策略 AS 与排序蚁群（Rank-based AS）。</li>
+      <li><strong>蚁群系统（Ant Colony System, ACS）与最大最小蚁群（Max–Min Ant System, MMAS）：</strong> ACS 采用伪随机比例转移（<m>q_0</m>）+ 在线局部挥发 + 仅全局最优离线更新；MMAS 初始信息素设为上限 <m>\tau_{\max}</m>，仅最优蚁更新并钳制在 <m>[\tau_{\min},\tau_{\max}]</m>。经验参数 <m>\alpha\in[1,2],\ \beta\in[2,5],\ \rho\in[0.1,0.5]</m>。</li>
+    </ul>
+  </page>
+
+  <page label="新型仿生算法横评" keywords="AFSA、WPA、CSO、GSA、IA、FWA、鸡群流程" color="#1f5c6b">
+    <h2>七、六种新型仿生与物理算法统一横评及流程补全</h2>
+    <h3>1. 六种算法统一抽象对比（完整数学公式见总册第 <pageref first="13" last="15"/> 页）</h3>
+    <table>
+      <thead><tr><th>算法（中英文缩写）</th><th>角色与隐喻</th><th>核心自适应与平衡机理</th><th>优势与典型缺陷</th></tr></thead>
+      <tbody>
+        <tr><td>人工鱼群<br/>（AFSA）</td><td>个体鱼 + 公告板</td><td>觅食（探索）、聚群（向中心）、追尾（向局部最优）；拥挤度因子 <m>\delta</m> 阻过度扎堆。</td><td>初值不敏感、收敛快；后期极值附近震荡，精度受固定步长视野限制。</td></tr>
+        <tr><td>人工狼群<br/>（WPA）</td><td>头狼/探狼/猛狼</td><td>游走多向试探 → 召唤奔袭向头狼靠拢 → 围攻精搜；“强者生存”淘汰最差 <m>R</m> 匹重初始化。</td><td>分工明确、多峰能力好；步长与比例参数偏多，高维下游走评价开销大。</td></tr>
+        <tr><td>鸡群 / 改进鸡群<br/>（CSO / ICSO）</td><td>公鸡/母鸡/小鸡</td><td>按适应度分层分组，每 <m>G</m> 代重排等级与母子支配；公鸡全局高斯搜，母鸡/小鸡分层跟随。</td><td>层次化并行开发强；易越界停滞，ICSO 靠动态权重、小鸡兼学公鸡与边界变异改善。</td></tr>
+        <tr><td>万有引力搜索<br/>（GSA）</td><td>质点 + 引力场</td><td>优解质量大、吸引他解且移动慢；引力常数 <m>G(t)</m> 衰减，<m>K_{\mathrm{best}}</m> 线性减至 1 实现前探索后开发。</td><td>无记忆仅用当前态、全局交互强；后期质量趋同减速，两两距离开销 <m>O(N^2)</m>。</td></tr>
+        <tr><td>人工免疫<br/>（IA / IP / IS）</td><td>抗原/抗体/疫苗</td><td>从先验或精英抽取疫苗、接种与免疫检测（退化即撤回），结合退火选择或截断保留。</td><td>利用先验提速并抑退化；疫苗提取依赖领域经验，坏疫苗会影响收敛效率。</td></tr>
+        <tr><td>烟花算法<br/>（FWA）</td><td>烟花 + 两类火花</td><td><strong>优烟花小半径多火花</strong>（局部精搜）、<strong>差烟花大半径少火花</strong>（全局广搜）+ 乘性高斯火花 + 距离轮盘。</td><td>探索开发分工直观；基础版距离矩阵 <m>O(K^2)</m> 开销大，乘性变异具原点偏置。</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">2. 补全鸡群算法（CSO / ICSO）原稿第 16 页截断流程与勘误</h3>
+    <ol>
+      <li>初始化种群规模 <m>N</m>、公鸡 <m>N_R</m>（约 20%）、母鸡 <m>N_H</m>（约 60%，含母鸡妈妈 <m>N_M</m>）、小鸡 <m>N_B</m>（约 20%）、等级周期 <m>G</m>、最大迭代 <m>T_{\max}</m>，随机生成初始位置并评价适应度，<strong>置 <m>t=0</m></strong>。</li>
+      <li>若 <m>t\,\mathrm{mod}\,G = 0</m>：按适应度排序重划公鸡、母鸡、小鸡，建立子群及母鸡–小鸡支配配对（期间保持不变）。</li>
+      <li>按角色分别更新位置（ICSO 对母鸡引入动态惯性权重 <m>\omega</m>、小鸡兼学同群公鸡），对越界分量执行边界变异。</li>
+      <li>评价新位置并贪婪保留（新解更优才替换），更新全局最优；若 <m>t&lt;T_{\max}</m> 则 <m>t\leftarrow t+1</m> <strong>转步骤 2</strong>（勘误：原讲义 p.15 从 <m>k=1</m> 起用 <m>k\,\mathrm{mod}\,G=1</m>，且步骤 6 误印“转到 2)”会重置 <m>k=1</m> 造成死循环，正确应转步骤 3），否则输出最优解。</li>
+    </ol>
+    <h3 divider="true">3. 人工免疫系统（Artificial Immune System, AIS）亲和度与克隆选择</h3>
+    <ul>
+      <li><strong>两类亲和度与浓度抑制：</strong> 抗体–抗原亲和度对应目标适应度；抗体–抗体亲和度衡量解的相似度。某抗体周围相似个体比例即<strong>抗体浓度</strong>，选择概率与亲和度成正比、与浓度成反比，自动抑制高度同质化个体繁殖。</li>
+      <li><strong>克隆选择算法（Clonal Selection Algorithm, CLONALG）：</strong> 高亲和度抗体获更多克隆副本并施低变异率精修，低亲和度个体施高变异或被随机新解替换。</li>
+    </ul>
+  </page>
+
+  <page label="经典优化与BFGS" keywords="最优性条件、KKT、Wolfe、BFGS手算、p19勘误" color="#1f5c6b">
+    <h2>八、经典最优化前置补漏与 BFGS 完整手算例</h2>
+    <h3>1. 原第二章前置考点、收敛阶与 p.19 空框勘误（定理详表见总册第 <pageref first="16"/> 页）</h3>
+    <ul>
+      <li><strong>凸函数与收敛阶：</strong> 二阶可微凸函数满足海塞阵半正定（<m>\nabla^2 f(x)\succeq 0</m>），任一局部极小即全局极小。收敛阶定义：线性 <m>\lim\|e_{k+1}\|/\|e_k\|=c\in(0,1)</m>；超线性 <m>\lim\|e_{k+1}\|/\|e_k\|=0</m>；二阶 <m>\lim\|e_{k+1}\|/\|e_k\|^2=c&lt;\infty</m>。</li>
+      <li><strong>无约束最优性条件与海塞正定判别（Sylvester 准则）：</strong> 一阶必要条件 <m>\nabla f(x^*)=0</m>；<strong>二阶充分条件</strong>为 <m>\nabla f(x^*)=0</m> 且海塞矩阵 <m>G(x^*)=\nabla^2 f(x^*)</m> 严格正定（所有顺序主子式 &gt; 0，二维即 <m>G_{11}&gt;0,\ \det(G)&gt;0</m>，或特征值全正）。非正定时牛顿方向可能非下降方向，需加莱文贝格–马夸特（Levenberg–Marquardt, LM）阻尼修正 <m>G+\mu I</m>。<strong>原 p.19 空框勘误：</strong> 牛顿法收敛定理两处空方框均为海塞阵 <m>G(x)=\nabla^2 f(x)</m>（满足 Lipschitz 条件 <m>|G_{ij}(x)-G_{ij}(y)|\leq\beta\|x-y\|</m>）。</li>
+      <li><strong>卡鲁什–库恩–塔克（Karush–Kuhn–Tucker, KKT）条件：</strong> 对 <m>\min f(x)</m> 受约束于（subject to, s.t.）<m>g_i(x)\leq 0,\ h_j(x)=0</m>，构造 <m>L=f+\sum\mu_i g_i+\sum\lambda_j h_j</m>，极小点满足：① 平稳性 <m>\nabla_x L=0</m>；② 原始可行 <m>g_i\leq 0,\ h_j=0</m>；③ 对偶可行 <m>\mu_i\geq 0</m>；④ 互补松弛 <m>\mu_i g_i(x^*)=0</m>。</li>
+      <li><strong>线搜索准则：</strong> 精确线搜索（如黄金分割 0.618 法、令 <m>\phi'(\alpha)=0</m>）代价高；工程常用非精确线搜索——<strong>Armijo 充分下降条件</strong> <m>f(x_k+\alpha p_k)\leq f(x_k)+c_1\alpha g_k^\mathsf{T}p_k</m> 配 <strong>Wolfe 曲率条件</strong> <m>\nabla f(x_k+\alpha p_k)^\mathsf{T}p_k\geq c_2 g_k^\mathsf{T}p_k</m>（<m>0&lt;c_1&lt;c_2&lt;1</m>，同时保证 BFGS 曲率条件 <m>y_k^\mathsf{T}s_k&gt;0</m>）。</li>
+    </ul>
+    <h3 divider="true">2. 补手算例 · BFGS 两步精确求解原讲义二次函数</h3>
+    <p>用 BFGS 求 <m>f(x_1,x_2)=x_1^2+2x_2^2-2x_1x_2-4x_1</m> 极小点，初值 <m>x_0=(1,1)^\mathsf{T},\ H_0=I</m>（精确线搜索）。梯度 <m>g(x)=(2x_1-2x_2-4,\ 4x_2-2x_1)^\mathsf{T}</m>。</p>
+    <ol>
+      <li><strong>第 1 步（<m>k=0</m>）：</strong> <m>g_0=(-4,2)^\mathsf{T},\ p_0=-H_0 g_0=(4,-2)^\mathsf{T}</m>。沿 <m>x_0+\alpha p_0=(1+4\alpha,1-2\alpha)^\mathsf{T}</m> 极小化 <m>\phi(\alpha)=40\alpha^2-20\alpha-3</m>，得 <m>\alpha_0=1/4</m>，<m>x_1=(2,1/2)^\mathsf{T},\ g_1=(-1,-2)^\mathsf{T}\neq 0</m>。</li>
+      <li><strong>位移与梯度差：</strong> <m>s_0=x_1-x_0=(1,-1/2)^\mathsf{T},\ y_0=g_1-g_0=(3,-4)^\mathsf{T}</m>。检验 <m>y_0^\mathsf{T}s_0=5&gt;0</m>（保正定），<m>\rho_0=1/5</m>。</li>
+      <li><strong>更新逆海塞 <m>H_1</m>：</strong> 代入 <m>H_1=(I-\rho_0 s_0 y_0^\mathsf{T})H_0(I-\rho_0 y_0 s_0^\mathsf{T})+\rho_0 s_0 s_0^\mathsf{T}</m>：先算 <m>I-\rho_0 s_0 y_0^\mathsf{T}=[[2/5,4/5],[3/10,3/5]]</m>，乘其转置得 <m>[[4/5,3/5],[3/5,9/20]]</m>，加 <m>\rho_0 s_0 s_0^\mathsf{T}=[[1/5,-1/10],[-1/10,1/20]]</m>，恰得 <m>H_1=[[1,1/2],[1/2,1/2]]=A^{-1}</m>。</li>
+      <li><strong>第 2 步（<m>k=1</m>）：</strong> <m>p_1=-H_1 g_1=(2,3/2)^\mathsf{T}</m>，精确线搜索得 <m>\alpha_1=1</m>，<m>x_2=x_1+p_1=(4,2)^\mathsf{T}</m>，<m>g_2=(0,0)^\mathsf{T}</m>，<strong>两步终止</strong>（二次终止性），最优值 <m>f^*=-8</m>。</li>
+    </ol>
+  </page>
+
+  <page label="建模工具箱上" keywords="编码选型、码长、适应度变换、越界处理" color="#1f5c6b">
+    <h2>九、工程建模工具箱（上）：编码、适应度与越界处理</h2>
+    <h3>1. 六大编码方案选型对照表</h3>
+    <table>
+      <thead><tr><th>问题类型</th><th>推荐编码</th><th>解码与合法性要点</th></tr></thead>
+      <tbody>
+        <tr><td>连续函数/参数辨识</td><td>实数向量编码</td><td>直接对应物理变量 <m>x\in[L,U]</m>，精度高、无汉明悬崖；配 DE/PSO/ES/模拟二进制交叉（Simulated Binary Crossover, SBX）。</td></tr>
+        <tr><td>需二进制算子连续题</td><td>二进制 / 格雷码</td><td>精度 <m>\epsilon</m> 需码长 <m>l=\lceil\log_2((U-L)/\epsilon+1)\rceil</m>；格雷码相邻整数仅差 1 位，消除汉明悬崖。</td></tr>
+        <tr><td>选址/背包/特征/组卷</td><td>0-1 二进制位串</td><td>每位表示选或不选；配罚函数或启发式修复算子处理容量/数量上限约束。</td></tr>
+        <tr><td>TSP / 路径排序</td><td>排列编码（整数置换）</td><td>每城仅现一次；须用部分映射交叉（Partially Mapped Crossover, PMX）、顺序交叉（Order Crossover, OX）或循环交叉（Cycle Crossover, CX）及交换/逆转/插入变异。</td></tr>
+        <tr><td>车辆路径（Vehicle Routing Problem, VRP）/ 柔性作业车间调度（Flexible Job-Shop Scheduling Problem, FJSP）</td><td>双层编码或带分隔排列</td><td>如 FJSP 用“工序排序（Operation Sequence, OS）+ 机器分配（Machine Selection, MS）”双段染色体；VRP 可按载重切分大排列为子路径。</td></tr>
+        <tr><td>公式发现 / 规则树</td><td>语法树编码（GP）</td><td>内部节点取函数集、叶节点取终止符；限制最大树深防代码膨胀（Bloat）。</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">2. 适应度函数构造与尺度变换</h3>
+    <ul>
+      <li><strong>最小化转最大化：</strong> 若 <m>f(x)\geq 0</m> 取 <m>F=1/(1+f(x))</m> 或 <m>F=C_{\max}-f(x)</m>；若 <m>f(x)</m> 可负则用 <m>F=\exp(-\beta f(x))</m> 或动态平移 <m>F=f_{\max}-f(x)+\epsilon</m>。</li>
+      <li><strong>尺度变换防早熟：</strong> 早期超级个体垄断时用<strong>排序映射</strong>或幂/对数压缩；后期全体趋近最优时用<strong>线性加速拉伸</strong>放大微小差异。</li>
+    </ul>
+    <h3 divider="true">3. 连续变量越界（Bound Handling）四大策略</h3>
+    <table>
+      <thead><tr><th>策略</th><th>处理规则（设超上界 <m>x&gt;U</m>）</th><th>优缺点与适用情境</th></tr></thead>
+      <tbody>
+        <tr><td>截断钳制（Clamping）</td><td>置为 <m>U</m>（PSO 常同时置速度为 0 或反向）。</td><td>最简单，但易在边界堆积粒子导致边界早熟。</td></tr>
+        <tr><td>镜像反射（Reflection）</td><td>置为 <m>2U-x</m>（越界多少弹回多少）。</td><td>保持搜索动量不粘墙，适合连续多峰问题。</td></tr>
+        <tr><td>随机重置（Re-initialization）</td><td>在 <m>[L,U]</m> 内重新均匀随机采样。</td><td>注入多样性防停滞，但会丢失原搜索方向信息。</td></tr>
+        <tr><td>折半回拉（Halving）</td><td>取父代与边界中点 <m>(x_{\mathrm{old}}+U)/2</m>。</td><td>自适应差分进化（JADE）常用，逼近边界且保留方向连续性。</td></tr>
+      </tbody>
+    </table>
+  </page>
+
+  <page label="建模工具箱下" keywords="约束处理、罚函数、可行性规则、Pareto、NSGA-II" color="#1f5c6b">
+    <h2>十、工程建模工具箱（下）：约束处理与多目标优化</h2>
+    <h3>1. 带约束优化的四大处理方法（大题必写得分点）</h3>
+    <p>设不等式约束 <m>g_j(x)\leq 0</m>、等式约束 <m>h_k(x)=0</m>，定义总违约度 <m>V(x)=\sum\max(0,g_j(x))+\sum\max(0,|h_k(x)|-\delta)</m>（<m>\delta</m> 为微小容差）。</p>
+    <table>
+      <thead><tr><th>方法类别</th><th>核心机理</th><th>优缺点与选用建议</th></tr></thead>
+      <tbody>
+        <tr><td><strong>罚函数法</strong>（最通用）</td><td>构造增广目标 <m>\tilde{f}(x)=f(x)+M(t)\cdot V(x)^p</m>；动态罚因子 <m>M(t)</m> 随迭代递增（先松后严）。</td><td>实现极简、兼容所有算法；难点在罚系数 <m>M</m> 难调（过小得不可行解，过大失探索）。</td></tr>
+        <tr><td><strong>可行性优先规则</strong>（Deb's Rules）</td><td>比较两解：① 可行解恒优于不可行解；② 两可行解比原目标；③ 两不可行解比违约度 <m>V</m> 小者。</td><td><strong>无需调罚系数</strong>，极适合锦标赛选择、DE 一对一选择和 PSO 极值更新。</td></tr>
+        <tr><td><strong>修复算子（Repair）</strong></td><td>对违约个体按贪心/启发式规则就地修正为可行解（如背包超重按性价比由低到高剔除）。</td><td>收敛极快且保证可行；强依赖具体问题结构，可能引入搜索偏置。</td></tr>
+        <tr><td><strong>专用解码映射</strong></td><td>通过设计编码与解码器使任意染色体自动映射为合法解（如 FJSP 工序序列解码）。</td><td>从根源消灭不可行解，工程效果最优，但仅适用结构清晰的组合/分配题。</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">2. 多目标优化问题（Multi-Objective Optimization Problem, MOP）与 NSGA-II</h3>
+    <p>实际工程常同时优化相互冲突的多个目标（如成本最低与响应最快），通常不存在单一绝对最优解，而是一组折中解集合。</p>
+    <ul>
+      <li><strong>Pareto 支配（以最小化为例）：</strong> 称 <m>x</m> 支配 <m>y</m>（<m>x\prec y</m>），当且仅当 <m>x</m> 在所有目标上不劣于 <m>y</m>（<m>\forall m,\ f_m(x)\leq f_m(y)</m>），且至少在一个目标上严格更优（<m>\exists m,\ f_m(x)&lt;f_m(y)</m>）。</li>
+      <li><strong>Pareto 最优解集与前沿（Front）：</strong> 不被任何可行解支配的解称非支配解（Pareto 最优解），其在目标空间的像构成 <strong>Pareto 前沿</strong>。</li>
+      <li><strong>加权求和法的局限：</strong> 将多目标合成 <m>\sum w_m f_m(x)</m> 虽可套用单目标算法，但权重主观敏感、一次仅得一解，且<strong>无法搜索到非凸 Pareto 前沿的凹部解</strong>。</li>
+      <li><strong>第二代非支配排序遗传算法（Non-dominated Sorting Genetic Algorithm II, NSGA-II）三大核心：</strong> ① <strong>快速非支配排序</strong>将种群分层（Rank 1 为当前最优前沿，推动收敛）；② 同层计算<strong>拥挤度距离</strong>（优先保留稀疏邻居个体，保障分布均匀）；③ <strong>父子合并精英保留</strong>（<m>2N\to N</m>），确保优质前沿不丢失。</li>
+    </ul>
+  </page>
+
+  <page label="改进混合与实验规范" keywords="早熟改进、混合算法、MaxFEs、CEC、Wilcoxon" color="#1f5c6b">
+    <h2>十一、算法改进招式、混合架构与公平实验评估</h2>
+    <h3>1. 解决早熟、慢收敛与高维退化的六大通用改进招式</h3>
+    <ol>
+      <li><strong>高质量初始化：</strong> 用混沌映射（Logistic/Tent）、拉丁超立方采样（Latin Hypercube Sampling, LHS）或反向学习（Opposition-Based Learning, OBL）替代纯随机初始化，提升初始空间覆盖度。</li>
+      <li><strong>参数自适应化：</strong> 按迭代进程或种群多样性动态调参（如线性衰减惯性权重、JADE / 基于成功历史的自适应差分进化 SHADE 依历史成功分布自适应更新 <m>F, CR</m>）。</li>
+      <li><strong>引入重尾/长步扰动：</strong> 停滞时施加<strong>柯西变异</strong>或<strong>莱维飞行（Lévy Flight）</strong>，借偶发大步长跃迁逃离局部最优盆地。</li>
+      <li><strong>种群结构与多态协作：</strong> 引入多种群分治与周期迁移、局部邻域拓扑或小生境共享，减缓超级个体对全局信息的瞬间垄断。</li>
+      <li><strong>嵌入局部精细搜索（Memetic 思想）：</strong> 对精英个体执行小步局部精搜（2-Opt / 3-Opt 换边算子、Nelder-Mead、BFGS），补足群算法后期精度短板。</li>
+      <li><strong>代理模型辅助进化算法（Surrogate-Assisted Evolutionary Algorithm, SAEA）：</strong> 对昂贵黑盒问题，用克里金/高斯过程（Kriging / Gaussian Process, GP）或径向基函数网络（Radial Basis Function, RBF）拟合目标替代大部分真实评价。</li>
+    </ol>
+    <h3 divider="true">2. 四种高分混合算法架构模板</h3>
+    <table>
+      <thead><tr><th>混合组合</th><th>融合时机与分工</th><th>互补收益</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GA + SA（遗传退火）</strong></td><td>GA 交叉变异后用 SA 的 Metropolis 准则决定接受，或对精英做短程退火。</td><td>保留 GA 群体并行探索，借 SA 概率接受缓和早熟并强局部爬坡。</td></tr>
+        <tr><td><strong>PSO + TS / 局部搜索</strong></td><td>PSO 速锁优质盆地，连续停滞时切换 TS 禁忌邻域细搜并回写 <m>g_{\mathrm{best}}</m>。</td><td>克服 PSO 后期震荡精度低，避免 TS 对初始解敏感。</td></tr>
+        <tr><td><strong>免疫 + GA / DE</strong></td><td>抽取优秀模式作疫苗接种，并引入抗体浓度抑制替换高重复个体。</td><td>借先验知识显著加速收敛，借浓度调节维持长期多样性。</td></tr>
+        <tr><td><strong>ACO + 2-Opt / 3-Opt</strong></td><td>每轮蚂蚁构造出完整 TSP/VRP 路径后先做 2-Opt 消除交叉边，再沉积信息素。</td><td>大幅提升信息素沉积质量，使收敛速度与路径精度成倍提高。</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">3. 科学、公平对比智能优化算法的五条硬规范</h3>
+    <ul>
+      <li><strong>统一最大函数评价次数（Maximum Function Evaluations, MaxFEs）：</strong> 禁止仅按“相同迭代次数”比拼（各算法每代函数评价次数 FEs 迥异），必须统一总 FEs。</li>
+      <li><strong>全面基准函数集：</strong> 覆盖单峰、多峰、混合/复合及旋转平移函数（防原点/坐标轴偏置），如国际进化计算大会（IEEE Congress on Evolutionary Computation, CEC）标准测试套件。</li>
+      <li><strong>多次独立统计：</strong> 每函数至少独立运行 30 次，报告均值、标准差（Std）、最优、中位数及收敛曲线。</li>
+      <li><strong>非参数检验与消融分析：</strong> 两两对比用 <strong>Wilcoxon 秩和检验</strong>，多算法排名用 <strong>Friedman 检验</strong>（<m>p&lt;0.05</m>）；逐一剔除改进模块做消融实验并报告 <m>O(\cdot)</m> 时间复杂度。</li>
+    </ul>
+  </page>
+
+  <page label="TS与ES/EP/GP公式" keywords="TS伪代码、三禁忌对象、ES自适配、Meta-EP顺序、GP流程" color="#1f5c6b">
+    <h2>十二、TS、ES、EP、GP 核心公式、伪代码与课件概念补全</h2>
+    <h3>1. 禁忌搜索（TS）完整伪代码与核心概念（修复原 p.23 乱码与 p.40 错位）</h3>
+    <ol>
+      <li>初始化当前解 <m>x_{\mathrm{cur}}=x_0</m>、历史最优 <m>x_{\mathrm{best}}=x_0</m>、空禁忌表 <m>TL=\emptyset</m> 及禁忌长度 <m>t\in[t_{\min},t_{\max}]</m>（原 p.40 错位修复）。</li>
+      <li>循环至达终止规则（确定步数 / 频率控制 / 连续步最优不变）：在当前邻域 <m>N(x_{\mathrm{cur}})</m> 构造候选集 <m>C</m>（解的简单变化 <m>x\in X,\ x\to x'</m>，原 p.23 乱码修复）；优先选满足特赦规则的最优候选，否则选非禁忌最优者 <m>x^*</m>（允许劣于 <m>x_{\mathrm{cur}}</m>）；更新 <m>x_{\mathrm{cur}}\leftarrow x^*</m>（若更优同时更新 <m>x_{\mathrm{best}}</m>），将对应移动入 <m>TL</m> 并递减其余期限。输出 <m>x_{\mathrm{best}}</m>。</li>
+    </ol>
+    <ul>
+      <li><strong>三种禁忌对象对比：</strong> ① <strong>解的简单变化</strong>（整解入表）：受禁范围最小、搜索面宽但耗时；② <strong>分量变化</strong>（如对换城市对）：受禁适中；③ <strong>目标值变化</strong>：受禁范围最大、省算力但易过度封锁陷局部最优。</li>
+      <li><strong>特赦三原则：</strong> ① <strong>基于评价值</strong>（优于历史最优）；② <strong>基于最小错误</strong>（全候选被禁时放行最优防死锁）；③ <strong>基于影响力</strong>（特赦对目标影响最大者）。<strong>频率记忆</strong>分<strong>静态频率</strong>（高频重复加长禁忌期）与<strong>动态频率</strong>（状态转移趋势）。禁忌长度过短易循环，过长易封死搜索。</li>
+    </ul>
+    <h3 divider="true">2. 进化策略（ES）核心公式、重组与 1/5 成功率法则（原 Deck 04 p.11–19）</h3>
+    <ul>
+      <li><strong>二元与三元个体表达：</strong> 二元组 <m>(x,\sigma)</m>；三元组 <m>(x,\sigma,\alpha)</m> 引入坐标旋转角 <m>\alpha</m>（个数 <m>m=n(n-1)/2</m>，原 p.13 末项误印 <m>\sigma_m</m>），实质刻画分量间<strong>协方差</strong>以加速相关性地形收敛。</li>
+      <li><strong>Schwefel 步长自适配变异公式：</strong> <m>\sigma'_i=\sigma_i\exp(\tau' N(0,1)+\tau N_i(0,1)),\ x'_i=x_i+\sigma'_i N_i(0,1)</m>，其中 <m>\tau'=(\sqrt{2n})^{-1},\ \tau=(\sqrt{2\sqrt{n}})^{-1}</m>。<strong>1/5 成功率法则（Rechenberg）：</strong> 每 <m>k</m> 代统计变异成功比 <m>p_s</m>，<m>p_s&gt;1/5</m> 放大 <m>\sigma\leftarrow\sigma/c</m>，<m>p_s&lt;1/5</m> 缩小 <m>\sigma\leftarrow c\sigma</m>（<m>c\in[0.817,0.85]</m>）。</li>
+      <li><strong>三种重组与选择：</strong> 离散重组（分量随机取双亲之一）、中值重组（取双亲均值）、<strong>混杂重组（Panmictic）</strong>（固定父 1，每维独立从全群重选父 2）；原则：目标 <m>x</m> 用离散重组，策略参数 <m>\sigma,\alpha</m> 用中值/混杂中值。<m>(\mu+\lambda)</m> 保留旧解与旧步长阻碍自适配，故工程多用 <m>(\mu,\lambda)</m> 且经验比 <m>\mu/\lambda\approx 1/7</m>。</li>
+    </ul>
+    <h3 divider="true">3. 进化规划（EP）与遗传规划（GP）核心公式与流程（原 Deck 04 p.20–42）</h3>
+    <ul>
+      <li><strong>三类 EP 与方差变异公式（无交叉）：</strong> ① <strong>标准 EP</strong>：<m>x'_i=x_i+\sigma_i N_i(0,1),\ \sigma_i=\sqrt{\beta_i\Phi(x)+\gamma_i}</m>；② <strong>元进化规划（Meta-EP）</strong>携带方差 <m>v_i</m>：<m>x'_i=x_i+\sqrt{v_i}N_i(0,1),\ v'_i=\max(v_i+\sqrt{\alpha v_i}N_i(0,1),\ \varepsilon)</m>（修正原 p.24 误称方差为标准差并漏截断）；③ <strong>旋转元进化规划（Rmeta-EP）</strong>引入三元组 <m>(x,\sigma,\rho)</m>（相关系数）。</li>
+      <li><strong>Meta-EP vs ES 核心辨析（高频考题）：</strong> Meta-EP <strong>先</strong>用旧 <m>\sigma</m> 变异 <m>x</m>，<strong>再</strong>更新 <m>\sigma</m> 留待下代；ES <strong>先</strong>更新 <m>\sigma'</m>，<strong>再</strong>用新 <m>\sigma'</m> 变异 <m>x</m>。</li>
+      <li><strong>EP 的 <m>q</m>-锦标赛随机竞争选择：</strong> 父子合并 <m>2\mu</m> 个体，每体随机抽 <m>q</m> 个对手（常 <m>q\geq 10</m>）比较计胜场 <m>W_i=\sum_{r=1}^q w_r</m>（胜记 1 否则 0），按 <m>W_i</m> 从高到低留前 <m>\mu</m> 个。</li>
+      <li><strong>GP 四步树演化流程（补原 p.42 中断）：</strong> ① 定义函数集 <m>F</m>（含保护除法 % 与保护对数 Rlog）与 0 元终止符集 <m>T</m>，生成初始语法树群；② 求值算适应度（加节点数/树深简约惩罚防膨胀）；③ 选择 + 子树交叉 + 子树变异；④ 达标输出最优表达式树。</li>
+    </ul>
+  </page>
+
+  <page label="ACO与AFSA完整公式" keywords="蚁周蚁量蚁密、GBAS收敛、ACS、AFSA公式、组卷" color="#1f5c6b">
+    <h2>十三、蚁群（ACO）与人工鱼群（AFSA）完整公式及伪代码</h2>
+    <h3>1. 蚁群算法（ACO / GBAS / ACS / MMAS）完整公式与伪代码（修复原 p.68/72 &amp; GA p.102 重叠）</h3>
+    <ul>
+      <li><strong>信息素更新分类与三沉积模型：</strong> <strong>离线更新</strong>（走完完整解后更新）分<strong>蚁群离线</strong>（全 <m>m</m> 只走完统一更新，效果最优）与<strong>单蚂蚁离线</strong>（单只走完即回溯更新，省内存）；<strong>在线更新</strong>（每走一步即时更新，仅用局部信息）。基本 AS 离线更新 <m>\tau_{ij}(t+n)=(1-\rho)\tau_{ij}(t)+\sum_{k=1}^m\Delta\tau_{ij}^k</m>，若蚂蚁 <m>k</m> 经过边 <m>(i,j)</m>：<strong>蚁周（Ant-Cycle）</strong> <m>\Delta\tau_{ij}^k=Q/L_k</m>；<strong>蚁量（Ant-Quantity）</strong> <m>Q/d_{ij}</m>；<strong>蚁密（Ant-Density）</strong> <m>Q</m>（修复原 p.72 重叠）。</li>
+      <li><strong>基于图的蚁群系统（GBAS）归一化更新与马氏收敛直觉：</strong> 设 <m>W</m> 为最优路径（含 <m>n</m> 边），对 <m>(i,j)\in W</m> 有 <m>\tau_{ij}(k+1)=(1-\rho)\tau_{ij}(k)+\rho/n</m>，其余边仅挥发 <m>(1-\rho)\tau_{ij}(k)</m>（恒保 <m>\sum\tau_{ij}=1</m>）。<strong>收敛直觉：</strong> 各弧信息素下界为正保证依概率 1 有限步首次到达最优 <m>W^*</m>；到达后仅增强 <m>W^*</m>、他弧挥发趋 0，转移概率趋 1，依概率 1 收敛全局最优。</li>
+      <li><strong>ACS 与 MMAS 公式：</strong> ACS 若 <m>q\leq q_0</m> 则贪心选 <m>j=\arg\max_{\ell\in A_i}[\tau_{i\ell}\eta_{i\ell}^\beta]</m> 否则轮盘赌；每步<strong>局部挥发</strong> <m>\tau_{ij}\leftarrow(1-\xi)\tau_{ij}+\xi\tau_0</m>；全局仅最优路径 <m>T^{\mathrm{gb}}</m> 更新 <m>\tau_{ij}\leftarrow(1-\rho)\tau_{ij}+\rho/L^{\mathrm{gb}}</m>。MMAS 仅最优路径更新并强制钳制 <m>\tau_{ij}\in[\tau_{\min},\tau_{\max}]</m>。</li>
+      <li><strong>标准 ACO-TSP 伪代码（替换 GA p.102 重叠）：</strong> ① 初始 <m>\tau_{ij}=\tau_0,\ nc=0</m>；② 置 <m>m</m> 只蚂蚁入起点并记禁忌表 <m>\mathrm{tabu}_k</m>；③ 每蚁按转移概率依次走完 <m>n-1</m> 城并回起点；④ 算各路径长 <m>L_k</m> 更新全局最优；⑤ 按选定模型挥发沉积，清 <m>\Delta\tau,\ \mathrm{tabu}_k,\ nc\leftarrow nc+1</m>；⑥ 达 <m>nc_{\max}</m> 输出（经验 <m>m\approx n</m>，复杂度 <m>O(nc\cdot m n^2)</m>）。<strong>典型应用：</strong> 自动交换光网络（ASON）选路与波长分配（RWA）、蚁群路由（ACR）、Lumer-Faieta 蚁卵无监督聚类。</li>
+    </ul>
+    <h3 divider="true">2. 人工鱼群（AFSA）核心公式、修正伪代码与智能组卷（修复原 p.11/15/23）</h3>
+    <p>记 <m>d_{ij}=\|X_i-X_j\|_2</m>，视野 <m>\mathrm{Visual}</m>、步长 <m>\mathrm{Step}</m>、拥挤因子 <m>\delta</m>、最大试探 <m>\mathrm{try\_number}</m>（最大化食物浓度 <m>Y=f(X)</m>；极小化改 <m>&lt;</m> 且拥挤条件改 <m>Y_c n_f&lt;\delta Y_i</m>）。聚群遵守 Boids <strong>三规则</strong>：分隔（防过挤）、对准（与邻平均方向一致）、内聚（向邻域中心靠拢）。</p>
+    <ul>
+      <li><strong>觅食行为（AF_prey，修原 p.11 缺 break 与随机移入循环 Bug）：</strong> 最多试探 <m>\mathrm{try\_number}</m> 次取 <m>X_j=X_i+\mathrm{Visual}\cdot\mathrm{rand}(-1,1)</m>；一旦 <m>Y_j&gt;Y_i</m> 立即沿 <m>X_i^{\mathrm{next}}=X_i+\frac{X_j-X_i}{\|X_j-X_i\|}\mathrm{Step}\cdot\mathrm{rand}(0,1)</m> 移动并<strong>退出试探</strong>；全失败则随机移动 <m>X_i+\mathrm{Visual}\cdot\mathrm{rand}(-1,1)</m>。</li>
+      <li><strong>聚群行为（AF_swarm）：</strong> 统计视野内 <m>n_f</m> 条伙伴中心 <m>X_c=\frac{1}{n_f}\sum X_j</m>；若 <m>n_f&gt;0</m> 且 <m>Y_c/n_f&gt;\delta Y_i</m>（且 <m>Y_c&gt;Y_i</m>），按 <m>X_i^{\mathrm{next}}=X_i+\frac{X_c-X_i}{\|X_c-X_i\|}\mathrm{Step}\cdot\mathrm{rand}(0,1)</m> 移动，否则转觅食。</li>
+      <li><strong>追尾行为（AF_follow，修原 p.15 <m>X_{\max}</m> 断裂重叠）：</strong> 找视野最优伙伴 <m>X_{\max}</m> 及其视野内伙伴数 <m>n_f</m>；若 <m>Y_{\max}/n_f&gt;\delta Y_i</m>（且 <m>Y_{\max}&gt;Y_i</m>），按 <m>X_i^{\mathrm{next}}=X_i+\frac{X_{\max}-X_i}{\|X_{\max}-X_i\|}\mathrm{Step}\cdot\mathrm{rand}(0,1)</m> 移动，否则转觅食。每代比较行为结果择优执行并更新公告板。</li>
+      <li><strong>智能组卷精确适应度（修原 p.23 漏绝对值）：</strong> 0-1 位串与海明距离，最小化 <m>F=\frac{UC}{NC}W_1+\frac{\sum_{k=1}^5|L_k-NL_k|}{NL}W_2+\frac{|L-NL|}{NL}W_3</m>（未覆盖叶子知识点比 + 5 档难度偏差 + 总分偏差）；聚群中心各位多数表决，追尾→聚群→觅食依次执行。</li>
+    </ul>
+  </page>
+
+  <page label="WPA与CSO完整公式" keywords="狼群六式、4:2:1步长、鸡群十式、缺失式8" color="#1f5c6b">
+    <h2>十四、狼群（WPA）与鸡群（CSO / ICSO）完整公式及勘误</h2>
+    <h3>1. 人工狼群算法（WPA）完整六式与原稿勘误（原 Deck 09/10）</h3>
+    <ul>
+      <li><strong>准则与角色划分：</strong> <strong>“胜者为王”</strong>选头狼（头狼不参与游走/召唤/围攻，直接进下代）；曼哈顿距离 <m>L(p,q)=\sum_{d=1}^D |x_{pd}-x_{qd}|</m>；探狼数 <m>S_{\mathrm{num}}\in[\frac{n}{\alpha+1},\frac{n}{\alpha}]</m>，猛狼数 <m>M_{\mathrm{num}}=n-S_{\mathrm{num}}-1</m>。</li>
+      <li><strong>① 游走行为（探狼向 <m>h</m> 方向试探，择最优前进直至超头狼或达 <m>T_{\max}</m>）：</strong></li>
+    </ul>
+    <eq>x_{id}^p = x_{id} + \sin\!\left(\frac{2\pi p}{h}\right)\cdot\mathrm{step}_a^d,\qquad p=1,2,\dots,h</eq>
+    <ul>
+      <li><strong>② 召唤奔袭（猛狼向头狼 <m>g_d^k</m> 靠拢）与判定距离 <m>d_{\mathrm{near}}</m>：</strong></li>
+    </ul>
+    <eq>x_{id}^{k+1}=x_{id}^k+\mathrm{step}_b^d\cdot\frac{g_d^k-x_{id}^k}{|g_d^k-x_{id}^k|},\qquad d_{\mathrm{near}}=\frac{1}{D\cdot\omega}\sum_{d=1}^D |\max_d-\min_d|</eq>
+    <p>奔袭中若 <m>Y_i&gt;Y_{\mathrm{lead}}</m> 则令 <m>Y_{\mathrm{lead}}=Y_i</m> 并取代头狼（修复 09 讲义 p.23 赋值写反）；距离 <m>&lt;d_{\mathrm{near}}</m> 转围攻。</p>
+    <ul>
+      <li><strong>③ 围攻行为、④ 三类步长 4:2:1 比例与 ⑤“强者生存”更新（<m>\lambda\in[-1,1]</m>）：</strong></li>
+    </ul>
+    <eq>x_{id}^{k+1}=x_{id}^k+\lambda\cdot\mathrm{step}_c^d\cdot|G_d^k-x_{id}^k|,\qquad \mathrm{step}_a^d=\frac{\mathrm{step}_b^d}{2}=2\,\mathrm{step}_c^d=\frac{|\max_d-\min_d|}{S}</eq>
+    <p>每代淘汰最差 <m>R</m> 匹狼并随机重生，<strong><m>R\in\left[\frac{n}{2\beta},\ \frac{n}{\beta}\right]</m></strong>（<strong>勘误：</strong> 10 PPT p.17 误印为 <m>\frac{n}{2}\times\beta</m>；10 p.18 配图误用了灰狼优化 GWO 的 <m>\alpha,\beta,\delta,\omega</m>）。</p>
+    <h3 divider="true">2. 鸡群（CSO）与改进鸡群（ICSO）完整式 (1)–(10)（补全原 p.10 空白式 8）</h3>
+    <ul>
+      <li><strong>公鸡更新（式 1–2，最小化）：</strong> <m>x_{i,j}(t+1)=x_{i,j}(t)\cdot(1+N(0,\sigma^2))</m>，当 <m>f_i\leq f_k</m> 时方差 <m>\sigma^2=1</m>，否则 <m>\sigma^2=\exp(\frac{f_k-f_i}{|f_i|+\varepsilon})</m>（<m>k\in[1,N_R],\ k\neq i</m>；勘误：原 p.6 误称 <m>\sigma^2</m> 为标准差）。</li>
+      <li><strong>基本母鸡（式 3–5）与基本小鸡（式 6）：</strong> <m>x_{i,j}(t+1)=x_{i,j}(t)+C_1 r_1(x_{r_1,j}-x_{i,j})+C_2 r_2(x_{r_2,j}-x_{i,j})</m>，其中 <m>C_1=\exp(\frac{f_i-f_{r_1}}{|f_i|+\varepsilon}),\ C_2=\exp(f_{r_2}-f_i)</m>（<m>r_1</m> 为同群公鸡，<m>r_2\neq r_1</m> 为随机公鸡/母鸡）；小鸡 <m>x_{i,j}(t+1)=x_{i,j}(t)+F(x_{m,j}-x_{i,j}),\ F\in[0,2]</m>（<m>m</m> 为母鸡妈妈）。</li>
+      <li><strong>ICSO 改进母鸡（式 7）与原稿 p.10 缺失之动态权重（式 8）：</strong></li>
+    </ul>
+    <eq>x_{i,j}(t+1)=\omega\,x_{i,j}(t)+C_1 r_1(x_{r,j}-x_{i,j})+C_2 r_2(x_{b,j}-x_{i,j}),\quad \omega=\mu_{\min}+(\mu_{\max}-\mu_{\min})\,\mathrm{rand}()+\delta\,\mathrm{randn}()</eq>
+    <ul>
+      <li><strong>ICSO 改进小鸡（式 9）与边界变异（式 10）：</strong> <m>x_{i,j}(t+1)=\omega\,x_{i,j}(t)+F r(x_{m,j}-x_{i,j})+C r(x_{r,j}-x_{i,j})</m>，其中学习因子 <m>C=0.4+0.5(t_{\max}-t)/t_{\max}</m>（兼学公鸡 <m>x_r</m>）。越界变异：<m>x_{id}&lt;x_{\min}</m> 置 <m>x_{\min}(1-c\cdot\mathrm{rand})</m>，<m>x_{id}&gt;x_{\max}</m> 置 <m>x_{\max}(1-c\cdot\mathrm{rand})</m>（<m>c=0.01</m>，默认对称域 <m>x_{\min}&lt;0&lt;x_{\max}</m>；若 <m>x_{\min}\geq 0</m> 改用 <m>x_{\min}+c\cdot\mathrm{rand}(x_{\max}-x_{\min})</m>）。</li>
+    </ul>
+  </page>
+
+  <page label="GSA/IA/FWA完整公式" keywords="三种质量、CFO、IA/IP/IS、退火选择、烟花公式" color="#1f5c6b">
+    <h2>十五、引力（GSA）、人工免疫（IA/IP/IS）与烟花（FWA）公式</h2>
+    <h3>1. 万有引力搜索算法（GSA）全套公式、物理原理及与 PSO / CFO 对比</h3>
+    <ul>
+      <li><strong>三种质量与等价原理（原 p.12–15）：</strong> 主动引力质量 <m>M_a</m>（施引力）、被动引力质量 <m>M_p</m>（受引力）、惯性质量 <m>M_i</m>（抵抗加速；<strong>优解 <m>M_i</m> 大故移动慢，天然在优质区精细开发</strong>）。弱等价原理 <m>M_i=M_p</m>，强等价原理 <m>M_i=M_a</m>，GSA 令三者相等。</li>
+      <li><strong>全套更新公式（最小化，<m>\mathrm{best}=\min\mathrm{fit},\ \mathrm{worst}=\max\mathrm{fit}</m>）：</strong></li>
+    </ul>
+    <eq>m_i(t)=\frac{\mathrm{fit}_i(t)-\mathrm{worst}(t)}{\mathrm{best}(t)-\mathrm{worst}(t)},\quad M_i(t)=\frac{m_i(t)}{\sum_j m_j(t)},\quad G(t)=G_0 e^{-\alpha t/T}</eq>
+    <eq>F_{ij}^d(t)=G(t)\frac{M_{pi}M_{aj}}{R_{ij}(t)+\varepsilon}(x_j^d-x_i^d),\quad F_i^d(t)=\sum_{j\in K_{\mathrm{best}},j\neq i}\mathrm{rand}_j F_{ij}^d(t),\quad a_i^d(t)=\frac{F_i^d(t)}{M_{ii}(t)}</eq>
+    <p>速度与位置更新：<m>v_i^d(t+1)=\mathrm{rand}_i\,v_i^d(t)+a_i^d(t),\ x_i^d(t+1)=x_i^d(t)+v_i^d(t+1)</m>（注意距离是一次幂 <m>R_{ij}=\|X_i-X_j\|_2</m> 而非平方；<m>K_{\mathrm{best}}</m> 从 <m>N</m> 线性减至 1）。<strong>GSA vs PSO：</strong> GSA 由前 <m>K_{\mathrm{best}}</m> 合力驱动、<strong>无历史记忆</strong>、对距离敏感；PSO 仅记 <m>p_{\mathrm{best}},g_{\mathrm{best}}</m>、无关距离。<strong>中心引力优化（Central Force Optimization, CFO）</strong>是确定性无随机探针算法（<m>G</m> 为常数、按轴均匀初始化），对初值与高维规模极敏感。</p>
+    <h3 divider="true">2. 人工免疫（IA / IP / IS）架构辨析、退火选择公式与伪代码（原 Deck 13）</h3>
+    <ul>
+      <li><strong>免疫基础与算子映射：</strong> 免疫三大功能（免疫防御、免疫自稳、免疫监视）；非特异性免疫↔<strong>全免疫</strong>（全环节作用），特异性免疫↔<strong>目标免疫</strong>（定向作用）；抗原＝非最优基因，疫苗＝先验最佳基因估计，抗体＝接种后个体。</li>
+      <li><strong>退火选择概率（原 p.22）与三架构区别：</strong> <m>P(x_i)=e^{f(x_i)/T_k}/\sum_{j=1}^N e^{f(x_j)/T_k}</m>。<strong>免疫算法（IA）</strong>＝GA + 接种 + 免疫检测 + 退火选择；<strong>免疫规划（IP）</strong>＝EP（无交叉）+ 接种 + 免疫检测 + 退火选择；<strong>免疫策略（IS）</strong>＝ES + 接种 + 仅免疫检测（<strong>无退火选择</strong>，确定性择优）。</li>
+      <li><strong>免疫算子 4 步伪代码（替换原 p.31 低对比度页）与扩散定理：</strong> ① 按先验/精英统计抽取疫苗 <m>H</m>；② 以概率 <m>p_v</m> 接种疫苗得 <m>x'_i</m>；③ <strong>免疫检测</strong>（若 <m>f(x'_i)&lt;f(x_i)</m> 则由父代撤回防退化）；④ 按 <m>P(x_i)</m> 执行退火选择（IA/IP）并降温。<strong>模式扩散定理：</strong> 使适应度提高且高于均值的疫苗模式呈指数扩散，坏疫苗呈指数衰减。</li>
+    </ul>
+    <h3 divider="true">3. 烟花算法（FWA）完整公式（最小化，<m>Y_{\min}=\min f,\ Y_{\max}=\max f</m>）</h3>
+    <eq>A_i=\hat{A}\frac{f(x_i)-Y_{\min}+\varepsilon}{\sum(f(x_j)-Y_{\min})+\varepsilon},\qquad S_i=m\frac{Y_{\max}-f(x_i)+\varepsilon}{\sum(Y_{\max}-f(x_j))+\varepsilon}</eq>
+    <p>火花数裁剪 <m>\hat{S}_i</m> 至 <m>[\mathrm{round}(am),\ \mathrm{round}(bm)]</m>（<m>0&lt;a&lt;b&lt;1</m>）。爆炸火花随机选 <m>z</m> 维加 <m>A_i U(-1,1)</m>；高斯火花乘 <m>e\sim N(1,1)</m>；越界取模映射 <m>x_{LB}+|\hat{x}|\,\mathrm{mod}\,(x_{UB}-x_{LB})</m>。合并候选集 <m>K</m> 保留最优，余下 <m>N-1</m> 个按距离和 <m>R(x_i)=\sum_{j\in K}\|x_i-x_j\|_2</m> 比例 <m>p(x_i)=R(x_i)/\sum R(x_j)</m> 轮盘赌选取。</p>
+  </page>
+
+  <page label="经典优化定理与族公式" keywords="锯齿现象、加速梯度、SR1、BFGS对偶、Broyden族" color="#1f5c6b">
+    <h2>十六、经典最优化定理、SR1、BFGS 对偶与 Broyden 族</h2>
+    <h3>1. 最速下降、牛顿法与共轭梯度核心定理及改进（原 Deck 15 p.6–42）</h3>
+    <ul>
+      <li><strong>最速下降法水平集定理与锯齿现象（Zig-zag）：</strong> 若 <m>f</m> 连续可微且水平集 <m>L=\{x\mid f(x)\leq f(x_0)\}</m> 有界，则最速下降有限步终止或聚点皆驻点。精确线搜索使相邻方向正交（<m>d_{k+1}^\mathsf{T}d_k=0</m>）产生锯齿；对正定二次型呈线性收敛，速率上界 <m>(\frac{\lambda_{\max}-\lambda_{\min}}{\lambda_{\max}+\lambda_{\min}})^2</m>（条件数越大、等值线越扁椭圆则锯齿越慢，奇偶点列分别共线过最优点）。<strong>三改进：</strong> 优初值、非精确线搜索、<strong>加速梯度法</strong>（负梯度与跨步方向 <m>d_k=x_k-x_{k-2}</m> 交替）。</li>
+      <li><strong>牛顿法收敛性与四大改进：</strong> 正定二次型一步收敛；光滑函数在 <m>G(x^*)</m> 正定、满足 Lipschitz 条件且初值邻近时<strong>局部二阶收敛</strong>。四大改进：① <strong>阻尼牛顿法</strong>（加精确线搜索实现全局收敛）；② 固定海塞法（每 <m>m</m> 步算一次 <m>G</m>）；③ <strong>Goldstein–Price（G-P）法</strong>（<m>G_k</m> 非正定则切负梯度）；④ <strong>海塞正定修正三法</strong>：加阻尼 <m>G+\mu I</m>、谱分解改负特征值为小正数、修正 Cholesky 分解 <m>G_k+E_k=L_k D_k L_k^\mathsf{T}</m>。</li>
+      <li><strong>共轭方向性质、二次终止性与重启：</strong> 正定阵 <m>A</m> 下 <m>p_i^\mathsf{T}Ap_j=0\ (i\neq j)</m> 必线性无关，至多 <m>n</m> 个；精确线搜索下 <m>g_{k+1}</m> 与先前全部方向正交，保证 <m>n</m> 元正定二次型至多 <m>n</m> 步终止（<strong>二次终止性</strong>）。非二次或误差下须每 <m>n</m> 步（或 <m>g_k^\mathsf{T}p_k\geq 0</m>）<strong>重启</strong> <m>p_k=-g_k</m>。</li>
+    </ul>
+    <h3 divider="true">2. 拟牛顿构造三原则、SR1、BFGS 对偶展开与 Broyden 族（原 Deck 15 p.48–73）</h3>
+    <p>记 <m>s_k=x_{k+1}-x_k,\ y_k=g_{k+1}-g_k</m>。逆海塞近似矩阵 <m>H_k\approx G^{-1}</m> 构造须满足<strong>三原则</strong>：① 拟牛顿方程（割线条件 <m>H_{k+1}y_k=s_k</m>）；② 对称正定性（保下降方向）；③ 易计算性（低秩递推，<m>H_0=I</m>）。</p>
+    <ul>
+      <li><strong>对称秩一校正（Symmetric Rank-One, SR1）：</strong></li>
+    </ul>
+    <eq>H_{k+1}^{\mathrm{SR1}}=H_k+\frac{(s_k-H_k y_k)(s_k-H_k y_k)^\mathsf{T}}{(s_k-H_k y_k)^\mathsf{T} y_k}</eq>
+    <p><strong>特点：</strong> 缺点是正定性<strong>不具遗传性</strong>（分母可 <m>\leq 0</m> 导致不稳定，分母过小须跳过更新）；优点是逼近 <m>G^{-1}</m> 精度常高于 BFGS，分母非零且步长线性无关时仍具 <m>n</m> 步二次终止性。</p>
+    <ul>
+      <li><strong>BFGS 关于 <m>B_k\approx G</m> 的对偶公式与原件 p.68 逆近似展开式（与速查紧凑式等价）：</strong></li>
+    </ul>
+    <eq>B_{k+1}^{\mathrm{BFGS}}=B_k+\frac{y_k y_k^\mathsf{T}}{y_k^\mathsf{T}s_k}-\frac{B_k s_k s_k^\mathsf{T}B_k}{s_k^\mathsf{T}B_k s_k},\quad H_{k+1}^{\mathrm{BFGS}}=H_k+\left(1+\frac{y_k^\mathsf{T}H_k y_k}{s_k^\mathsf{T}y_k}\right)\frac{s_k s_k^\mathsf{T}}{s_k^\mathsf{T}y_k}-\frac{s_k y_k^\mathsf{T}H_k+H_k y_k s_k^\mathsf{T}}{s_k^\mathsf{T}y_k}</eq>
+    <p>互换 DFP 逆公式中的 <m>(s_k\leftrightarrow y_k,\ H\leftrightarrow B)</m> 即得 BFGS 对偶式 <m>B_{k+1}</m>；<strong>BFGS 数值稳定性远优于 DFP</strong>，在非精确 Wolfe 线搜索下仍具全局超线性收敛。</p>
+    <ul>
+      <li><strong>Broyden 族统一公式（<m>\phi=0\Rightarrow\mathrm{DFP},\ \phi=1\Rightarrow\mathrm{BFGS}</m>）：</strong></li>
+    </ul>
+    <eq>H_{k+1}^\phi=(1-\phi)H_{k+1}^{\mathrm{DFP}}+\phi H_{k+1}^{\mathrm{BFGS}}=H_{k+1}^{\mathrm{DFP}}+\phi\,v_k v_k^\mathsf{T},\quad v_k=(y_k^\mathsf{T}H_k y_k)^{1/2}\!\left(\frac{s_k}{s_k^\mathsf{T}y_k}-\frac{H_k y_k}{y_k^\mathsf{T}H_k y_k}\right)</eq>
+    <p><strong>工程选型（原 p.73）：</strong> 拟牛顿法无需每 <m>n</m> 步重启、不苛求精确线搜索，但每步矩阵存储与运算开销 <m>O(n^2)</m>；FR 共轭梯度仅需 <m>O(n)</m>。当目标与梯度自身计算量 <m>\geq O(n^2)</m> 时选拟牛顿，否则超大规模问题选共轭梯度或 L-BFGS。</p>
+  </page>
+
+  <page label="缩写总表一" keywords="缩写全称、GA/ES/EP/GP/DE、PSO/ACO" color="#1f5c6b">
+    <h2>十七、全册英文缩写中英全称速查总表（一）</h2>
+    <h3>一、局部搜索与进化计算</h3>
+    <table>
+      <thead><tr><th>缩写</th><th>英文全称</th><th>中文全称</th></tr></thead>
+      <tbody>
+        <tr><td>LS / SA / TS</td><td>Local Search / Simulated Annealing / Tabu Search</td><td>局部搜索 / 模拟退火 / 禁忌搜索</td></tr>
+        <tr><td>2-Opt / 3-Opt</td><td>2-Optimal / 3-Optimal Local Move</td><td>2-Opt / 3-Opt 换边局部搜索算子</td></tr>
+        <tr><td>EC / EA</td><td>Evolutionary Computation / Evolutionary Algorithm</td><td>进化（演化）计算 / 进化算法</td></tr>
+        <tr><td>GA / SGA / RGA</td><td>Genetic / Simple GA / Real-coded GA</td><td>遗传算法 / 简单遗传 / 实数编码遗传算法</td></tr>
+        <tr><td>ES / EP / GP</td><td>Evolution Strategies / Evolutionary Programming / Genetic Programming</td><td>进化策略 / 进化规划 / 遗传规划（另见高斯过程）</td></tr>
+        <tr><td>Meta / Rmeta EP</td><td>Meta- / Rotated Meta-Evolutionary Programming</td><td>元进化规划 / 旋转元进化规划</td></tr>
+        <tr><td>DE</td><td>Differential Evolution</td><td>差分进化（rand随机/best最优/bin二项/exp指数）</td></tr>
+        <tr><td>JADE / SHADE / L-SHADE</td><td>Adaptive DE w/ Archive / Success-History Adaptive DE / Linear Pop. Reduction</td><td>外部存档自适应 DE / 成功历史自适应 DE / 线性缩种群版</td></tr>
+        <tr><td>CC</td><td>Cooperative Coevolution</td><td>合作协同进化（高维分组分治）</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">二、经典群智能（SI、PSO 与 ACO 系列）</h3>
+    <table>
+      <thead><tr><th>缩写</th><th>英文全称</th><th>中文全称</th></tr></thead>
+      <tbody>
+        <tr><td>SI / PSO / BPSO</td><td>Swarm Intelligence / (Binary) Particle Swarm Optimization</td><td>群智能 / （二进制离散）粒子群优化算法</td></tr>
+        <tr><td>LDW / CFM</td><td>Linearly Decreasing Inertia Weight / Constriction Factor Model</td><td>惯性权重线性下降 / 收缩因子模型（收敛因子法）</td></tr>
+        <tr><td>CLPSO</td><td>Comprehensive Learning Particle Swarm Optimizer</td><td>综合学习粒子群算法</td></tr>
+        <tr><td>CBPE / NCBPE</td><td>(Normalized) Current Best Performance Evaluation</td><td>（规范化）当前最好性能评价值（模糊调权指标）</td></tr>
+        <tr><td>pbest / gbest / lbest</td><td>Personal Best / Global Best / Local Best</td><td>个体历史最优 / 全局历史最优 / 局部邻域最优</td></tr>
+        <tr><td>ACO / AS / ACS</td><td>Ant Colony Optimization / Ant System / Ant Colony System</td><td>蚁群优化算法 / 蚂蚁系统 / 蚁群系统</td></tr>
+        <tr><td>MMAS / GBAS / ACR</td><td>Max–Min AS / Graph-Based AS / Ant Colony Routing</td><td>最大最小蚁群 / 基于图的蚁群系统 / 蚁群路由</td></tr>
+      </tbody>
+    </table>
+  </page>
+
+  <page label="缩写总表二" keywords="新型仿生缩写、经典优化缩写、建模算子" color="#1f5c6b">
+    <h2>十八、全册英文缩写中英全称速查总表（二）</h2>
+    <h3>三、新型仿生与物理算法</h3>
+    <table>
+      <thead><tr><th>缩写</th><th>英文全称</th><th>中文全称</th></tr></thead>
+      <tbody>
+        <tr><td>AFSA / WPA</td><td>Artificial Fish Swarm Algorithm / Wolf Pack Algorithm</td><td>人工鱼群算法 / 人工狼群算法</td></tr>
+        <tr><td>CSO / ICSO / BFA</td><td>(Improved) Chicken Swarm Optimization / Bacterial Foraging Algorithm</td><td>（改进）鸡群优化算法 / 细菌觅食算法</td></tr>
+        <tr><td>GSA / CFO / FWA</td><td>Gravitational Search / Central Force Optimization / Fireworks Algorithm</td><td>万有引力搜索 / 中心引力优化 / 烟花算法</td></tr>
+        <tr><td>AIS / IA / IP / IS / IE</td><td>Artificial Immune System / Immune Algorithm / Programming / Strategy / Evolution</td><td>人工免疫系统 / 免疫算法 / 免疫规划 / 免疫策略 / 免疫进化</td></tr>
+        <tr><td>CLONALG / IGA</td><td>Clonal Selection Algorithm / Immune Genetic Algorithm</td><td>克隆选择算法 / 免疫遗传算法</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">四、经典最优化与数学基础</h3>
+    <table>
+      <thead><tr><th>缩写</th><th>英文全称</th><th>中文全称</th></tr></thead>
+      <tbody>
+        <tr><td>FR / G-P / LM</td><td>Fletcher–Reeves / Goldstein–Price / Levenberg–Marquardt</td><td>FR 共轭梯度 / G-P 修正牛顿 / LM 阻尼修正</td></tr>
+        <tr><td>SR1 / DFP</td><td>Symmetric Rank-One / Davidon–Fletcher–Powell</td><td>对称秩一校正 / DFP 拟牛顿法</td></tr>
+        <tr><td>BFGS / L-BFGS</td><td>Broyden–Fletcher–Goldfarb–Shanno / Limited-memory BFGS</td><td>BFGS 拟牛顿法 / 有限内存 BFGS</td></tr>
+        <tr><td>KKT / s.t.</td><td>Karush–Kuhn–Tucker Conditions / subject to</td><td>KKT 最优性条件 / 受约束于</td></tr>
+        <tr><td>NP（二义） / CR / SS</td><td>Nondeterministic Polynomial time 或 Population Size / Crossover Rate / String Space</td><td>非确定性多项式时间（NP难）或 DE 种群规模 / 交叉率 / 串空间</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">五、建模编码、算子、多目标与实验评估（上）</h3>
+    <table>
+      <thead><tr><th>缩写</th><th>英文全称</th><th>中文全称</th></tr></thead>
+      <tbody>
+        <tr><td>OS / MS</td><td>Operation Sequence / Machine Selection</td><td>工序排序编码段 / 机器分配编码段（FJSP 双层编码）</td></tr>
+        <tr><td>SBX / PMX / OX / CX / POX</td><td>Simulated Binary / Partially Mapped / Order / Cycle / Precedence Operation Crossover</td><td>模拟二进制 / 部分映射 / 顺序 / 循环 / 优先工序保留交叉</td></tr>
+        <tr><td>LHS / OBL</td><td>Latin Hypercube Sampling / Opposition-Based Learning</td><td>拉丁超立方采样 / 反向学习</td></tr>
+        <tr><td>MOP / NSGA-II / III / MOEA/D</td><td>Multi-Objective Optimization / Non-dominated Sorting GA II/III / MOEA based on Decomposition</td><td>多目标优化 / 第二・三代非支配排序 GA / 基于分解多目标进化</td></tr>
+      </tbody>
+    </table>
+  </page>
+
+  <page label="缩写总表三" keywords="代理模型、AI融合、工程场景、一词多义勘误" color="#1f5c6b">
+    <h2>十九、全册英文缩写中英全称速查总表（三）与勘误</h2>
+    <h3>五（续）、代理模型与实验评估</h3>
+    <table>
+      <thead><tr><th>缩写</th><th>英文全称</th><th>中文全称</th></tr></thead>
+      <tbody>
+        <tr><td>SAEA / SA-DE</td><td>Surrogate-Assisted EA / Surrogate-Assisted DE</td><td>代理模型辅助进化 / 代理辅助差分进化</td></tr>
+        <tr><td>GP（二义） / RBF</td><td>Gaussian Process / Radial Basis Function</td><td>高斯过程（克里金） / 径向基函数网络</td></tr>
+        <tr><td>EI / TPE</td><td>Expected Improvement / Tree-structured Parzen Estimator</td><td>期望改进准则 / 树结构帕尔森估计器</td></tr>
+        <tr><td>FEs / MaxFEs / Std / CV</td><td>(Max) Function Evaluations / Standard Deviation / Cross-Validation</td><td>（最大）函数评价次数 / 标准差 / 交叉验证</td></tr>
+        <tr><td>IEEE / CEC / SMC</td><td>Inst. Electrical &amp; Electronics Eng. / Congress on EC / Systems, Man &amp; Cybernetics</td><td>电气电子工程师协会 / 进化计算大会基准 / 系统人与控制论学会</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">六、广义计算智能、AI 融合与典型工程场景</h3>
+    <table>
+      <thead><tr><th>缩写</th><th>英文全称</th><th>中文全称</th></tr></thead>
+      <tbody>
+        <tr><td>CI / AI / ML / ANN / DL</td><td>Computational / Artificial Intelligence / Machine Learning / Neural Net / Deep Learning</td><td>计算智能 / 人工智能 / 机器学习 / 人工神经网络 / 深度学习</td></tr>
+        <tr><td>ANFIS / NAS / LLM / GNN</td><td>Adaptive Neuro-Fuzzy Inference / Neural Arch. Search / Large Language Model / Graph NN</td><td>自适应神经模糊推理 / 神经架构搜索 / 大语言模型 / 图神经网络</td></tr>
+        <tr><td>AI4Opt / Opt4AI / FunSearch / EoH</td><td>AI for Opt. / Opt. for AI / Function Search / Evolution of Heuristics</td><td>AI 赋能优化 / 优化赋能 AI / 演化函数搜索 / 启发式演化</td></tr>
+        <tr><td>XGBoost / SVM / ALife / LCS</td><td>eXtreme Gradient Boosting / Support Vector Machine / Artificial Life / Classifier System</td><td>极端梯度提升树 / 支持向量机 / 人工生命 / 学习分类器</td></tr>
+        <tr><td>TSP / VRP / CVRP / VRPTW</td><td>Traveling Salesman / Vehicle Routing / Capacitated VRP / VRP w/ Time Windows</td><td>旅行商 / 车辆路径 / 带载重 VRP / 带时间窗车辆路径</td></tr>
+        <tr><td>FJSP / QAP / QoS / RWA / ASON / CFD</td><td>Flexible Job-Shop / Quadratic Assignment / Quality of Service / Routing &amp; Wavelength / Auto Switched Optical Net / Comp. Fluid Dynamics</td><td>柔性作业车间调度 / 二次指派 / 服务质量 / 选路波长分配 / 自动交换光网络 / 计算流体力学</td></tr>
+      </tbody>
+    </table>
+    <blockquote><p><strong>一词多义与课件拼写勘误：</strong> ① <strong>GP</strong>＝遗传规划或高斯过程；<strong>NP</strong>＝复杂度类（NP-hard）或 DE 种群规模；<strong>SA</strong>＝模拟退火，<strong>SA-DE</strong>＝代理辅助 DE。② <strong>课件笔误：</strong> 粒子群 p.24 误将 CFM 印作 CEM；蚁群 p.20 将 QAP 译作二次规划且误拼 PAQ；遗传 p.72 将 EP 误写 Planning（应为 Programming）；差分 p.1 误称遗传算法为 EA；最优化 p.69 将 Goldfarb 误拼 Goldfard。</p></blockquote>
+  </page>
+
+  <page label="高频手算盲区补全" keywords="PMX、OX、格雷码、ACO手算、黄金分割、NSGA-II" color="#1f5c6b">
+    <h2>二十、最后五类高频手算模板补全（零基础照抄即可算）</h2>
+    <h3>1. TSP 排列交叉手算：PMX（部分映射）与 OX（顺序交叉）</h3>
+    <p>设两父代 <m>P_1=(1,2\mid 3,4,5\mid 6,7,8)</m>、<m>P_2=(3,7\mid 5,1,6\mid 8,2,4)</m>，切点在第 2 与第 5 位后（中段为第 3–5 位）：</p>
+    <ul>
+      <li><strong>PMX（部分映射交叉）求子代 <m>C_1</m>：</strong> ① 照抄 <m>P_2</m> 中段得 (_, _, 5, 1, 6, _, _, _)，建立中段双向映射 3↔5、4↔1、5↔6（连写 3↔5↔6, 4↔1）；② 填 <m>P_1</m> 其余位：第 1 位 1 冲突→查映射 1→4；第 2 位 2 无冲突保留；第 6 位 6 冲突→6→5→3；第 7 位 7、第 8 位 8 无冲突保留。得合法子代 <strong><m>C_1=(4,2,5,1,6,3,7,8)</m></strong>（同理交换角色得 <m>C_2</m>）。</li>
+      <li><strong>OX（顺序交叉）求子代 <m>C_1</m>：</strong> ① 照抄 <m>P_1</m> 中段 (_, _, 3, 4, 5, _, _, _)；② 从第 2 切点后（第 6 位）起循环遍历 <m>P_2</m> 序列 8, 2, 4, 3, 7, 5, 1, 6，剔除已选 {3, 4, 5} 剩 8, 2, 7, 1, 6；③ 从第 6 位起循环填入空位（位 6→7→8→1→2），得合法子代 <strong><m>C_1=(1,6,3,4,5,8,2,7)</m></strong>。</li>
+    </ul>
+    <h3 divider="true">2. 二进制↔格雷码互转与连续区间解码手算</h3>
+    <ul>
+      <li><strong>互转例：</strong> 二进制 1011 转格雷码：<m>a_1=1,\ a_2=1\oplus 0=1,\ a_3=0\oplus 1=1,\ a_4=1\oplus 1=0</m>→1110。格雷码 1110 转回二进制：<m>b_1=1,\ b_2=1\oplus 1=0,\ b_3=0\oplus 1=1,\ b_4=1\oplus 0=1</m>→1011。</li>
+      <li><strong>连续变量解码公式：</strong> 设 <m>x\in[L,U]</m>、二进制串长 <m>l</m>、无符号十进制值为 <m>D</m>，则 <m>x=L+\frac{D}{2^l-1}(U-L)</m>。例：<m>x\in[-1,2]</m>、<m>l=4</m>、串 1010（<m>D=10</m>），得 <m>x=-1+\frac{10}{15}\times 3=1.0</m>。</li>
+    </ul>
+    <h3 divider="true">3. 蚁群（ACO）蚁周模型信息素更新手算</h3>
+    <p>设初值 <m>\tau_{ij}(0)=1</m>、挥发率 <m>\rho=0.2</m>、<m>Q=10</m>。本轮 2 只蚂蚁走完回路：蚁 1 经边 (A, B) 总长 <m>L_1=10</m>，蚁 2 也经边 (A, B) 总长 <m>L_2=20</m>；边 (A, C) 无人走过。则本轮结束后：</p>
+    <ul>
+      <li>边 (A, B)：<m>\Delta\tau_{AB}=10/10+10/20=1.5</m>，新信息素 <m>\tau'_{AB}=(1-0.2)\times 1+1.5=2.3</m>；</li>
+      <li>边 (A, C)：<m>\Delta\tau_{AC}=0</m>，仅挥发得 <m>\tau'_{AC}=(1-0.2)\times 1=0.8</m>。</li>
+    </ul>
+    <h3 divider="true">4. 一维精确线搜索·黄金分割（0.618）法一轮缩区间手算</h3>
+    <p>极小化单峰函数 <m>f(x)=x^2-4x+5</m>，初始区间 <m>[a,b]=[0,4]</m>。取两内试探点：<m>x_1=a+0.382(b-a)=1.528</m>，<m>x_2=a+0.618(b-a)=2.472</m>。若算得 <m>f(x_1)&lt;f(x_2)</m> 则舍右段保留 <m>[a,x_2]</m>（令新 <m>x_2\leftarrow x_1</m>），反之舍左段保留 <m>[x_1,b]</m>（令新 <m>x_1\leftarrow x_2</m>）；每步区间缩为 0.618 倍且复用旧点，每轮仅需新算 1 次函数值。</p>
+    <h3 divider="true">5. 多目标 NSGA-II 非支配排序与拥挤度距离手算</h3>
+    <p>最小化双目标 <m>(f_1,f_2)</m>，五解为 A(1,5)、B(2,3)、C(4,2)、D(3,4)、E(5,5)。</p>
+    <ul>
+      <li><strong>非支配分层：</strong> A、B、C 互不支配且无解支配它们→<strong>Rank 1</strong>；D 被 B 支配（<m>2\leq 3,\ 3\leq 4</m>）→<strong>Rank 2</strong>；E 被 C、D 支配→<strong>Rank 3</strong>。</li>
+      <li><strong>Rank 1 拥挤度：</strong> 按 <m>f_1</m> 排 A(1,5)–B(2,3)–C(4,2)，两端点 <m>d_A=d_C=\infty</m>；中间点 B 的拥挤度 <m>d_B=\frac{f_1(C)-f_1(A)}{f_1^{\max}-f_1^{\min}}+\frac{f_2(A)-f_2(C)}{f_2^{\max}-f_2^{\min}}=\frac{4-1}{4-1}+\frac{5-2}{5-2}=2.0</m>（越大越稀疏越优先保留）。</li>
+    </ul>
+  </page>
+
+  <page label="考场防踩坑与快辨" keywords="极小极大反转、防踩坑、易混概念快辨、答题检查" color="#1f5c6b">
+    <h2>二十一、考场零基础应急防踩坑清单与易混概念快辨</h2>
+    <h3>1. 计算题最容易丢分的六大坑（落笔前必核 10 秒）</h3>
+    <table>
+      <thead><tr><th>易错点</th><th>必查规则（避坑要点）</th></tr></thead>
+      <tbody>
+        <tr><td>① 极小化 vs 极大化反转</td><td><strong>min</strong>：SA <m>\Delta=f'-f\leq 0</m> 必接、GSA <m>\mathrm{best}=\min</m>、FWA <m>Y_{\min}</m> 半径小、GA 转非负极大适应度；<strong>max</strong>：SA <m>\Delta\geq 0</m> 必接（劣解 <m>e^{\Delta/T}</m>）、DE <m>f(u)\geq f(x)</m> 胜、GSA <m>\mathrm{best}=\max</m>。</td></tr>
+        <tr><td>② 当前解 vs 历史最优</td><td>SA 接受劣解、TS 选较差非禁忌邻居时，<strong>只更新当前解 <m>x_{\mathrm{cur}}</m>，绝不覆盖历史最好解 <m>x_{\mathrm{best}}</m></strong>！最终答案一律报 <m>x_{\mathrm{best}}</m>。</td></tr>
+        <tr><td>③ 同步 vs 异步更新</td><td>PSO、DE、GA 轮盘赌手算题默认<strong>同步更新</strong>：同一轮内所有个体都用上一代旧状态（旧 <m>g</m>、旧种群）算完，再统一进入下一代。</td></tr>
+        <tr><td>④ <m>B_k</m> vs <m>H_k</m></td><td>拟牛顿看清矩阵含义：<m>H_k\approx G^{-1}</m> 时直接 <m>p_k=-H_k g_k</m>（割线 <m>H_{k+1}y_k=s_k</m>）；<m>B_k\approx G</m> 时须解 <m>B_k p_k=-g_k</m>（割线 <m>B_{k+1}s_k=y_k</m>）。</td></tr>
+        <tr><td>⑤ TSP 闭合边与对称性</td><td>算总路径长务必补上<strong>最后一座城返回起点城</strong>的边权；<strong>非对称 TSP</strong>（禁忌四城原题）改变访问方向后，反向边权须按原矩阵另查。</td></tr>
+        <tr><td>⑥ DE 强制维与 PSO 钳制</td><td>DE 交叉即使随机数 <m>&gt;CR</m>，命中 <m>j=j_{\mathrm{rand}}</m> 也<strong>必须</strong>取变异分量；PSO 先对新速度做 <m>[-v_{\max},v_{\max}]</m> 钳制，再用钳制后速度更新位置。</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">2. 简答与辨析题高频易混概念一表快辨</h3>
+    <table>
+      <thead><tr><th>易混概念对</th><th>一句话抓住核心区别（直接写进简答题）</th></tr></thead>
+      <tbody>
+        <tr><td>模拟退火 SA vs 禁忌搜索 TS</td><td>均属单点局部搜索；SA 靠温度与 Metropolis <strong>无记忆随机</strong>接受劣解，TS 靠<strong>短期禁忌表+特赦+长期频率记忆</strong>有记忆定向跳出。</td></tr>
+        <tr><td>进化策略 ES vs 进化规划 EP</td><td>均用实数与高斯变异；ES 有重组、确定性 <m>(\mu,\lambda)</m> 选择且<strong>先更新步长 <m>\sigma'</m> 再变异 <m>x</m></strong>；EP <strong>无交叉</strong>、用 <m>q</m>-随机竞争且<strong>先变异 <m>x</m> 再更新方差</strong>。</td></tr>
+        <tr><td>蚁群 AS vs ACS vs MMAS</td><td>AS 全蚁离线更新；ACS 加伪随机比例转移（<m>q_0</m>）+ 每步局部挥发 + 仅全局最优更新；MMAS 仅最优蚁更新且强制钳制 <m>[\tau_{\min},\tau_{\max}]</m> 防停滞。</td></tr>
+        <tr><td>牛顿 vs 阻尼牛顿 vs 拟牛顿</td><td>纯牛顿步长恒 1 仅局部二阶收敛；阻尼牛顿加线搜索获全局收敛但仍求海塞逆；拟牛顿（DFP/BFGS）只用一阶梯度构造秩二近似矩阵实现超线性收敛。</td></tr>
+        <tr><td>模糊集 vs 粗糙集</td><td>模糊集需专家预先给定<strong>隶属度函数</strong>刻画渐变归属；粗糙集<strong>无需先验隶属度</strong>，仅靠等价关系的上/下近似从数据本身做属性约简。</td></tr>
+        <tr><td>加权求和法 vs Pareto 多目标</td><td>加权法主观敏感、一次只得 1 解且<strong>搜不到非凸前沿凹部</strong>；Pareto（如 NSGA-II）一次产出整条非支配权衡前沿。</td></tr>
+      </tbody>
+    </table>
+    <h3 divider="true">3. 考场主观大题满分三步收口法</h3>
+    <p>① <strong>先亮总观点/算法选型</strong>（第一句直切题眼，顺手写中英文全称）；② <strong>分条带加粗小标题展开</strong>（工程设计题固定按“模型与约束→选型理由→编码解码→适应度与约束处理→核心算子与改进→参数终止与验证”六段式写）；③ <strong>末段回扣题干场景与评价边界</strong>。</p>
+  </page>
+</handbook>

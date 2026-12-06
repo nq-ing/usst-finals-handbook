@@ -1,0 +1,9 @@
+{
+  "title": "组合数学开卷速查",
+  "stylesheet": "style.css",
+  "parts": [
+    "part1.html",
+    "part2.html"
+  ],
+  "expected_pages": 16
+}

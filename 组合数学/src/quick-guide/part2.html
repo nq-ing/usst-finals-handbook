@@ -1,0 +1,1779 @@
+<!-- ==================== PAGE 9: 模块三(1/5) 容斥原理全景 ==================== -->
+<section class="sheet theme-m3" data-bookmark="09 容斥原理、满射与欧拉函数">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块三 · 容斥与禁位 (1/5)</span>
+        <span class="hot-tag">★ 纪要点名保底 3+ 题模块</span>
+      </div>
+      <h1 class="page-title">容斥原理全景：基本容斥、满射与欧拉函数</h1>
+      <p class="banner-sub">整章总发动机——把“至少 / 全不 / 互素 / 非空满射”统统拆成可算的交集，按奇加偶减一次清零重复</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 09 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT3 {{ref:ppt-3:7-14}}</span>
+        <span class="ref-pill">PPT3 {{ref:ppt-3:31-35}}</span>
+        <span class="ref-pill">A9–A10 {{ref:worked-a:13-14}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片一：基本容斥与余集（逐步淘汰原理） -->
+  <div class="atomic-card">
+    <div class="card-head">
+      <h2>一、基本容斥与余集（逐步淘汰原理）</h2>
+      <span class="card-badge">万法之源</span>
+    </div>
+    <div class="card-body">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence">
+          先假设全部都能选（$|U|$），把坏条件设成集合 $A_1,\dots,A_m$：<strong>单重坏的全扣掉，两重同时坏的扣重了加回来，三重又加多了再扣掉</strong>——按交集层数“$+,-,+,-$”交替校正，就能精确数出“至少踩 1 条”或“1 条都不踩”。
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b2">② 信号</span>
+        <div class="band-content band-signal">
+          <span class="sig-chip">至少满足其一</span>
+          <span class="sig-chip">全都不满足 / 不被整除</span>
+          <span class="sig-chip">恰好满足 1 种</span>
+          <span class="sig-chip">多个坏条件同时出现容易算</span>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b3">③ 公式</span>
+        <div class="band-content formula-box">
+          <div style="display:flex; flex-direction:column; gap:0.8mm;">
+            <div>
+              <span class="bold tiny" style="color:#9f1239;">并集（至少满足 1 个坏条件）：</span>
+              <span style="font-size:8.3pt;">$\Bigl|\bigcup_{i=1}^{m} A_i\Bigr| = |A_1\cup A_2\cup\cdots\cup A_m| = \sum_{k=1}^{m}(-1)^{k-1}S_k = S_1 - S_2 + S_3 - \cdots + (-1)^{m-1}S_m$</span>
+            </div>
+            <div>
+              <span class="bold tiny" style="color:#0f172a;">余集 / 逐步淘汰（一个坏条件都不踩）：</span>
+              <span style="font-size:8.2pt;">$\Bigl|\bigcap_{i=1}^{m}\bar{A}_i\Bigr| = |\bar{A}_1\cap\bar{A}_2\cap\cdots\cap\bar{A}_m| = |U| - |A_1\cup\cdots\cup A_m| = \sum_{k=0}^{m}(-1)^k S_k$</span>
+              <div class="formula-expand" style="text-align:left; padding-left:4mm;"><span class="exp-tag">展开</span>$= |U| - S_1 + S_2 - S_3 + \cdots + (-1)^m S_m$</div>
+            </div>
+          </div>
+          <div class="sym-list">
+            <span>$S_0=|U|$；$S_1=\sum_{i=1}^{m}|A_i|=|A_1|+|A_2|+\cdots+|A_m|$</span>
+            <span>$S_2=\sum_{1\le i&lt;j\le m}|A_i\cap A_j|=|A_1\cap A_2|+|A_1\cap A_3|+\cdots+|A_{m-1}\cap A_m|$</span>
+            <span>一般 $S_k=\sum_{1\le i_1 &lt; \cdots &lt; i_k\le m}|A_{i_1}\cap\cdots\cap A_{i_k}|$，末项 $S_m=|A_1\cap A_2\cap\cdots\cap A_m|$；整除交集取 $\operatorname{lcm}$</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b4">④ 20秒例</span>
+        <div class="band-content demo-box">
+          <div class="demo-split" style="grid-template-columns:1.12fr 1fr;">
+            <div class="small p-gap">
+              <p><strong>例（A9 变式）</strong>：$1\text{–}120$ 中，求<strong>不被 $2,3,5$ 任一整除</strong>的个数，及<strong>恰被 1 种整除</strong>的个数。</p>
+              <p>• $S_0=120$；$S_1=\frac{120}{2}+\frac{120}{3}+\frac{120}{5}=60+40+24=124$。</p>
+              <p>• 两两 $\operatorname{lcm}$ 为 $6,10,15$：$S_2=20+12+8=40$；三重 $\operatorname{lcm}=30$：$S_3=4$。</p>
+              <p>• <strong>全不被整除</strong>：$120-124+40-4=\mathbf{32}$；<strong>至少被 1 种整除</strong>：$124-40+4=\mathbf{88}$。</p>
+              <p>• <strong>恰被 1 种整除</strong>（加权校正）：$S_1-2S_2+3S_3=124-80+12=\mathbf{56}$。</p>
+            </div>
+            <!-- 容斥选式 SVG 决策流程图 -->
+            <div class="svg-box" style="padding:1mm;">
+              <svg viewBox="0 0 296 124" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'PingFang SC','Hiragino Sans GB',sans-serif;">
+                <defs>
+                  <marker id="m3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0 1.5 L8.5 5 L0 8.5 z" fill="#9f1239"/>
+                  </marker>
+                </defs>
+                <rect x="4" y="42" width="66" height="40" rx="6" fill="#9f1239"/>
+                <text x="37" y="59" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">先设坏事件</text>
+                <text x="37" y="73" text-anchor="middle" font-size="8.4" fill="#ffe4e6">A₁, A₂, …, Aₘ</text>
+
+                <!-- 4 branches -->
+                <path d="M70 50 L92 17 L104 17" fill="none" stroke="#9f1239" stroke-width="1.3" marker-end="url(#m3-arr)"/>
+                <path d="M70 57 L92 47 L104 47" fill="none" stroke="#9f1239" stroke-width="1.3" marker-end="url(#m3-arr)"/>
+                <path d="M70 67 L92 77 L104 77" fill="none" stroke="#9f1239" stroke-width="1.3" marker-end="url(#m3-arr)"/>
+                <path d="M70 74 L92 107 L104 107" fill="none" stroke="#9f1239" stroke-width="1.3" marker-end="url(#m3-arr)"/>
+
+                <rect x="106" y="4" width="186" height="25" rx="4.5" fill="#fff1f2" stroke="#fda4af"/>
+                <text x="112" y="19.5" font-size="8.6" font-weight="700" fill="#881337">问“至少 1 个”</text>
+                <text x="176" y="19.5" font-size="8.2" fill="#334155">→ 并集 S₁ − S₂ + S₃ − …</text>
+
+                <rect x="106" y="34" width="186" height="25" rx="4.5" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="112" y="49.5" font-size="8.6" font-weight="700" fill="#1e3a8a">问“一个都不”</text>
+                <text x="176" y="49.5" font-size="8.2" fill="#334155">→ 淘汰 |U| − S₁ + S₂ − …</text>
+
+                <rect x="106" y="64" width="186" height="25" rx="4.5" fill="#fef3c7" stroke="#fcd34d"/>
+                <text x="112" y="79.5" font-size="8.6" font-weight="700" fill="#92400e">问“恰好 t 个”</text>
+                <text x="176" y="79.5" font-size="8.2" fill="#334155">→ 二项反演（速查 {{ref:quick:13}}）</text>
+
+                <rect x="106" y="94" width="186" height="25" rx="4.5" fill="#ecfdf5" stroke="#6ee7b7"/>
+                <text x="112" y="109.5" font-size="8.6" font-weight="700" fill="#065f46">问“与 n 互素”</text>
+                <text x="176" y="109.5" font-size="8.2" fill="#334155">→ 质因子乘积 φ(n)</text>
+              </svg>
+              <div class="svg-cap">图 9-1 · 容斥四路口速选流程图</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>踩坑警报：</strong>① 算“同时被 $a,b$ 整除”必须用 $\operatorname{lcm}(a,b)$，<strong>千万别直接 $a\times b$</strong>（如 $\operatorname{lcm}(4,6)=12\ne 24$）！② 审清“至少 1 种”与“恰好 1 种”，后者两重交要减 <strong>2 倍</strong>、三重交要加 <strong>3 倍</strong>。</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-ppt">PPT3 {{ref:ppt-3:7-12}}</span>
+          <span class="ref-pill ref-worked">A9 {{ref:worked-a:13}}</span>
+          <span class="ref-pill ref-book">教材 {{ref:course-book:120-122}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下半部：左右双卡 —— 满射/Stirling 与 欧拉函数 -->
+  <div class="grid-2 grow">
+    <!-- 左卡：满射数与第二类 Stirling 数 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>二、满射数与第二类 Stirling 数 $S(n,m)$</h2>
+        <span class="card-badge">球异盒非空</span>
+      </div>
+      <div class="card-body" style="flex:1;">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence small">
+            把 $n$ 个<strong>不同</strong>球放进 $m$ 个<strong>有编号且非空</strong>的盒子。设坏事件 $A_i=$“第 $i$ 盒为空”，强制 $k$ 盒为空后余下 $m-k$ 盒任放有 $(m-k)^n$ 种，容斥即得满射数；盒子<strong>无编号</strong>再除以 $m!$。
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b2">② 信号</span>
+          <div class="band-content band-signal">
+            <span class="sig-chip">不同对象分到非空组</span>
+            <span class="sig-chip">满射函数个数</span>
+            <span class="sig-chip">集合划分为 $m$ 块</span>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b3">③ 公式</span>
+          <div class="band-content formula-box small">
+            <div><strong>满射数（盒不同）</strong>：$\operatorname{Surj}(n,m)=m!\,S(n,m)=\sum\limits_{k=0}^{m}(-1)^k\binom{m}{k}(m-k)^n$</div>
+            <div class="formula-expand" style="text-align:left;"><span class="exp-tag">展开</span>$=m^n-\binom{m}{1}(m-1)^n+\binom{m}{2}(m-2)^n-\cdots+(-1)^{m-1}\binom{m}{m-1}1^n$</div>
+            <div class="mt-1"><strong>第二类 Stirling 数（盒相同）</strong>：$S(n,m)=\frac{1}{m!}\sum\limits_{k=0}^{m}(-1)^k\binom{m}{k}(m-k)^n=\frac{1}{m!}\bigl[m^n-\binom{m}{1}(m-1)^n+\cdots\bigr]$</div>
+            <div class="sym-list">
+              <span>递推：$S(n,m)=S(n-1,m-1)+m\,S(n-1,m)$</span>
+              <span>边界：$S(n,1)=S(n,n)=1$</span>
+            </div>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b4">④ 20秒例</span>
+          <div class="band-content demo-box small p-gap">
+            <p><strong>4 本不同书分给 3 人，每人至少 1 本</strong>：</p>
+            <p>$\operatorname{Surj}(4,3)=3^4-\binom{3}{1}2^4+\binom{3}{2}1^4=81-48+3=\mathbf{36}$。</p>
+            <p>若改成<strong>分成 3 个无编号非空小组</strong>：$S(4,3)=\frac{36}{3!}=\mathbf{6}$。</p>
+          </div>
+        </div>
+        <div class="pitfall-bar" style="margin-top:auto;">
+          <div class="pitfall-text"><strong>踩坑：</strong>球必须<strong>互异</strong>！若球相同请用隔板法 $\binom{n-1}{m-1}$；记住 $n&lt;m$ 时满射数为 $0$。</div>
+          <div class="ref-row">
+            <span class="ref-pill ref-ppt">PPT3 {{ref:ppt-3:13-14}}</span>
+            <span class="ref-pill ref-quick">球盒 {{ref:quick:3}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右卡：欧拉函数 φ(n) -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>三、欧拉函数 $\varphi(n)$（互素整数计数）</h2>
+        <span class="card-badge">素因子容斥</span>
+      </div>
+      <div class="card-body" style="flex:1;">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence small">
+            数 $1\text{–}n$ 中与 $n$ 互素的整数个数，等价于“<strong>不被 $n$ 的任何一个素因子整除</strong>”。由于各素因子的乘积都整除 $n$，容斥展开式神奇地<strong>自动因式分解</strong>成连乘！
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b2">② 信号</span>
+          <div class="band-content band-signal">
+            <span class="sig-chip">$\gcd(k,n)=1$</span>
+            <span class="sig-chip">既约真分数个数</span>
+            <span class="sig-chip">不被素因子整除</span>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b3">③ 公式</span>
+          <div class="band-content formula-box small">
+            <div style="text-align:center; font-size:8.6pt;">$$\varphi(n)=n\prod_{i=1}^{r}\left(1-\frac{1}{p_i}\right)\qquad\bigl(n=p_1^{e_1}p_2^{e_2}\cdots p_r^{e_r}\bigr)$$</div>
+            <div class="formula-expand"><span class="exp-tag">展开</span>$=n\bigl(1-\frac{1}{p_1}\bigr)\bigl(1-\frac{1}{p_2}\bigr)\cdots\bigl(1-\frac{1}{p_r}\bigr)$</div>
+            <div class="formula-expand"><span class="exp-tag">容斥由来</span>$n-\sum\frac{n}{p_i}+\sum_{i&lt;j}\frac{n}{p_i p_j}-\cdots=n\prod_{i=1}^{r}(1-\frac{1}{p_i})$</div>
+            <div class="sym-list">
+              <span>素数幂：$\varphi(p^e)=p^e-p^{e-1}$</span>
+              <span>积性：$\gcd(a,b)=1\Rightarrow\varphi(ab)=\varphi(a)\varphi(b)$</span>
+              <span>约数和：$\sum_{d\mid n}\varphi(d)=n$（如 $\varphi(1)+\varphi(2)+\varphi(3)+\varphi(6)=6$）</span>
+            </div>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b4">④ 20秒例</span>
+          <div class="band-content demo-box small p-gap">
+            <p><strong>PPT3 例（$n=60$）</strong>：$60=2^2\cdot 3\cdot 5$，不同素因子仅 $2,3,5$：</p>
+            <p>$\varphi(60)=60\bigl(1-\frac{1}{2}\bigr)\bigl(1-\frac{1}{3}\bigr)\bigl(1-\frac{1}{5}\bigr)=60\cdot\frac{1}{2}\cdot\frac{2}{3}\cdot\frac{4}{5}=\mathbf{16}$。</p>
+            <p><strong>A10（$n=84$）</strong>：$84=2^2\cdot 3\cdot 7 \Rightarrow \varphi(84)=84\cdot\frac{1}{2}\cdot\frac{2}{3}\cdot\frac{6}{7}=\mathbf{24}$；区间扩大到 $1\text{–}168$（两个完整剩余系）直接乘 $2$ 得 $\mathbf{48}$。</p>
+          </div>
+        </div>
+        <div class="pitfall-bar" style="margin-top:auto;">
+          <div class="pitfall-text"><strong>踩坑：</strong>① <strong>只按不同素因子乘一次</strong>，别把 $2^2$ 乘两次 $(1-\frac{1}{2})$！② 别漏掉 $1$（$1$ 与任何正整数都互素，$\varphi(1)=1$）。</div>
+          <div class="ref-row">
+            <span class="ref-pill ref-ppt">PPT3 {{ref:ppt-3:31-35}}</span>
+            <span class="ref-pill ref-worked">A10 {{ref:worked-a:14}}</span>
+            <span class="ref-pill ref-book">教材 {{ref:course-book:141}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 10: 模块三(2/5) 相对禁位排列 ==================== -->
+<section class="sheet theme-m3" data-bookmark="10 相对禁位、禁模式与有向禁邻">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块三 · 容斥与禁位 (2/5)</span>
+        <span class="hot-tag">★ 课件例 6.2 &amp; 例 6.3 重点</span>
+      </div>
+      <h1 class="page-title">相对禁位排列：捆绑插空、禁连续模式与有向禁邻</h1>
+      <p class="banner-sub">相对限制看的是“谁挨着谁 / 谁在谁前”，不是“谁坐几号位”——先试快招，多条禁邻立刻画有向边做容斥</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 10 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT3 {{ref:ppt-3:24-30}}</span>
+        <span class="ref-pill">B1–B3a {{ref:worked-b:2-6}}</span>
+        <span class="ref-pill">教材3.34 {{ref:course-book:163}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部 3 大快招条 -->
+  <div class="grid-3">
+    <div class="card card-accent">
+      <div class="card-title"><span>快招 A · 捆绑法（相邻）</span><span class="ref-pill ref-worked">mock {{ref:mock:5}}</span></div>
+      <p class="small">把必须相邻的 $k$ 人压成 <strong>1 个大包</strong> 再全排：<strong>无向相邻</strong>乘块内 $k!$；<strong>指定先后顺序</strong>（有向块如 <span class="kbd">ace</span>）块内只乘 <strong>$1$</strong>！</p>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title"><span>快招 B · 插空法（不相邻）</span><span class="ref-pill ref-worked">B12 {{ref:worked-b:20}}</span></div>
+      <p class="small">先排无限制的 $m$ 人：直线产生 <strong>$m+1$ 个空</strong>（含首尾），圆桌产生 <strong>$m$ 个空</strong>；把互不相邻的 $r$ 人各挑一空放入 $P(m+1,r)$。</p>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title"><span>快招 C · 交换对称（定序）</span><span class="ref-pill ref-worked">mock {{ref:mock:1}}</span></div>
+      <p class="small">若交换 $A,B$ 后<strong>其余所有条件完全不变</strong>，总数直接 $\div 2$（$k$ 人定序则 $\div k!$）。<strong>务必先验</strong>：若另有“A不站2号”则对称破灭！</p>
+    </div>
+  </div>
+
+  <!-- 卡片一：连续禁模式（PPT 3 例 6.2） -->
+  <div class="atomic-card">
+    <div class="card-head">
+      <h2>一、连续禁模式（PPT 3 例 6.2 <span class="kbd">ace</span>/<span class="kbd">df</span>）：拼链与冲突三态判定</h2>
+      <span class="card-badge">有向边压缩</span>
+    </div>
+    <div class="card-body">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence">
+          把每个禁止连续出现的子串（如 <span class="kbd">ace</span>）看作坏事件做容斥。核心难点在算<strong>交集</strong>：把每个子串拆成有向紧邻边（<span class="kbd">a→c→e</span>），每增加一条<strong>不冲突</strong>的有向边，独立排列单位就减少 $1$；一旦撞车则交集直接归零！
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b2">② 信号</span>
+        <div class="band-content band-signal">
+          <span class="sig-chip">禁止连续按序出现某几串</span>
+          <span class="sig-chip">如 ace / df / 123</span>
+          <span class="sig-chip">两串共用某些字母</span>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b3">③ 公式</span>
+        <div class="band-content formula-box small">
+          <div class="flex-between">
+            <span><strong>无冲突压缩规则</strong>：若选中的若干禁串合并后共有 $e$ 条互异有向边（形成若干不相交有向链、无分叉、无闭环），则交集方案数 $= (n - e)!$。</span>
+            <span class="hl">有分叉或成环 $\implies$ 交集 $=0$</span>
+          </div>
+          <div class="sym-list">
+            <span>长度 $L$ 的单串含 $L-1$ 条边 $\Rightarrow (n-L+1)!$</span>
+            <span>冲突判据：某元素有 $\ge 2$ 个不同后继（或前驱），或形成有向环</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b4">④ 20秒例</span>
+        <div class="band-content demo-box">
+          <div class="demo-split" style="grid-template-columns:1.05fr 1.12fr;">
+            <div class="small p-gap">
+              <p><strong>原题（PPT3 例 6.2 / B1）</strong>：$a\text{–}g$（7 字母）禁 <span class="kbd">ace</span> 与 <span class="kbd">df</span>。</p>
+              <p>• $|A|=5!$（减 2 边），$|B|=6!$（减 1 边）；两串独立不重叠，共减 3 边 $|A\cap B|=4!$。</p>
+              <p>• 答案：$7!-5!-6!+4!=5040-120-720+24=\mathbf{4224}$。</p>
+              <p><strong>变式对比</strong>：① 禁 <span class="kbd">ace</span> 与 <span class="kbd">ceg</span> → 拼成 <span class="kbd">aceg</span>（共 3 边），$|A\cap B|=4!$，答 $7!-2\cdot 5!+4!=\mathbf{4824}$；② 禁 <span class="kbd">ace</span> 与 <span class="kbd">acf</span> → <span class="kbd">c</span> 后分叉冲突，$|A\cap B|=0$，答 $7!-2\cdot 5!=\mathbf{4800}$。</p>
+            </div>
+            <!-- 拼链与冲突判定 SVG -->
+            <div class="svg-box" style="padding:1mm;">
+              <svg viewBox="0 0 326 112" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'PingFang SC','Hiragino Sans GB',sans-serif;">
+                <defs>
+                  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L8.5 5 L0 8.5 z" fill="#15803d"/></marker>
+                  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L8.5 5 L0 8.5 z" fill="#1d4ed8"/></marker>
+                  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L8.5 5 L0 8.5 z" fill="#dc2626"/></marker>
+                </defs>
+                <!-- Row 1: Independent -->
+                <rect x="3" y="3" width="320" height="32" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+                <text x="10" y="16" font-size="8.2" font-weight="800" fill="#166534">① 独立双块</text>
+                <text x="10" y="28" font-size="7.5" fill="#334155">无共用字母</text>
+                <circle cx="88" cy="19" r="8" fill="#fff" stroke="#15803d" stroke-width="1.3"/><text x="88" y="22" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">a</text>
+                <line x1="96" y1="19" x2="112" y2="19" stroke="#15803d" stroke-width="1.4" marker-end="url(#arr-g)"/>
+                <circle cx="122" cy="19" r="8" fill="#fff" stroke="#15803d" stroke-width="1.3"/><text x="122" y="22" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">c</text>
+                <line x1="130" y1="19" x2="146" y2="19" stroke="#15803d" stroke-width="1.4" marker-end="url(#arr-g)"/>
+                <circle cx="156" cy="19" r="8" fill="#fff" stroke="#15803d" stroke-width="1.3"/><text x="156" y="22" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">e</text>
+                <circle cx="188" cy="19" r="8" fill="#fff" stroke="#15803d" stroke-width="1.3"/><text x="188" y="22" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">d</text>
+                <line x1="196" y1="19" x2="212" y2="19" stroke="#15803d" stroke-width="1.4" marker-end="url(#arr-g)"/>
+                <circle cx="222" cy="19" r="8" fill="#fff" stroke="#15803d" stroke-width="1.3"/><text x="222" y="22" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">f</text>
+                <text x="240" y="16" font-size="7.8" font-weight="700" fill="#166534">共 3 条边</text>
+                <text x="240" y="28" font-size="8" font-weight="800" fill="#14532d">⇒ (7−3)! = 4!</text>
+
+                <!-- Row 2: Overlap merge -->
+                <rect x="3" y="40" width="320" height="32" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="10" y="53" font-size="8.2" font-weight="800" fill="#1e3a8a">② 首尾拼链</text>
+                <text x="10" y="65" font-size="7.5" fill="#334155">共用 c→e</text>
+                <circle cx="88" cy="56" r="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.3"/><text x="88" y="59" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">a</text>
+                <line x1="96" y1="56" x2="112" y2="56" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arr-b)"/>
+                <circle cx="122" cy="56" r="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="122" y="59" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e3a8a">c</text>
+                <line x1="130" y1="56" x2="146" y2="56" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-b)"/>
+                <circle cx="156" cy="56" r="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="156" y="59" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e3a8a">e</text>
+                <line x1="164" y1="56" x2="180" y2="56" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arr-b)"/>
+                <circle cx="190" cy="56" r="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.3"/><text x="190" y="59" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">g</text>
+                <text x="240" y="53" font-size="7.8" font-weight="700" fill="#1e3a8a">去重后 3 边</text>
+                <text x="240" y="65" font-size="8" font-weight="800" fill="#1d4ed8">⇒ (7−3)! = 4!</text>
+
+                <!-- Row 3: Conflict -->
+                <rect x="3" y="77" width="320" height="32" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+                <text x="10" y="90" font-size="8.2" font-weight="800" fill="#991b1b">③ 分叉冲突</text>
+                <text x="10" y="102" font-size="7.5" fill="#334155">c 有两后继</text>
+                <circle cx="88" cy="93" r="8" fill="#fff" stroke="#dc2626" stroke-width="1.3"/><text x="88" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">a</text>
+                <line x1="96" y1="93" x2="112" y2="93" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr-r)"/>
+                <circle cx="122" cy="93" r="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="122" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#991b1b">c</text>
+                <line x1="129" y1="89" x2="152" y2="85" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr-r)"/>
+                <line x1="129" y1="97" x2="152" y2="101" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr-r)"/>
+                <text x="163" y="88" font-size="8.5" font-weight="800" fill="#991b1b">e</text>
+                <text x="163" y="104" font-size="8.5" font-weight="800" fill="#991b1b">f</text>
+                <text x="182" y="96" font-size="9" font-weight="800" fill="#dc2626">✗ 互斥!</text>
+                <text x="240" y="90" font-size="7.8" font-weight="700" fill="#991b1b">不可能同现</text>
+                <text x="240" y="102" font-size="8.4" font-weight="800" fill="#dc2626">⇒ 交集 = 0</text>
+              </svg>
+              <div class="svg-cap">图 10-1 · 禁串交集三态判定：独立 / 拼链 / 分叉归零</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>踩坑：</strong>长 3 的串 <span class="kbd">ace</span> 含 <strong>2 条边</strong>（缩去 2 个单位得 $5!$），别误算成减 3！三串以上必须逐对画有向边查是否分叉或成环。</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-ppt">PPT3 {{ref:ppt-3:24-25}}</span>
+          <span class="ref-pill ref-worked">B1–B2a {{ref:worked-b:2-4}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片二：有向相邻禁位 Q_n（PPT 3 例 6.3） -->
+  <div class="atomic-card grow">
+    <div class="card-head">
+      <h2>二、有向相邻禁位 $Q_n$（PPT 3 例 6.3：昨日前驱禁令）</h2>
+      <span class="card-badge">必背恒等式 $Q_n=D_n+D_{n-1}$</span>
+    </div>
+    <div class="card-body" style="flex:1;">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence">
+          昨天 $n$ 人排成 $1,2,\dots,n$，今天要求<strong>谁都不能紧跟昨天在自己前面的人</strong>——即禁止 $n-1$ 条首尾相连的有向边 $1\to 2,\;2\to 3,\;\dots,\;(n-1)\to n$。因为都在同一条链上，<strong>任选 $k$ 条边绝无分叉与闭环</strong>，必压成 $n-k$ 个单位！
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b2">② 信号</span>
+        <div class="band-content band-signal">
+          <span class="sig-chip">不能紧跟昨天的前驱</span>
+          <span class="sig-chip">禁 $i$ 后紧跟 $i+1$</span>
+          <span class="sig-chip">相对禁位 vs 绝对禁位（教材 3.34）</span>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b3">③ 公式</span>
+        <div class="band-content formula-box">
+          <div class="formula-main">$$Q_n = \sum_{k=0}^{n-1}(-1)^k\binom{n-1}{k}(n-k)! = D_n + D_{n-1}\qquad(n\ge 1,\;D_0=1)$$</div>
+          <div class="formula-expand"><span class="exp-tag">展开</span>$Q_n = n! - \binom{n-1}{1}(n-1)! + \binom{n-1}{2}(n-2)! - \cdots + (-1)^{n-1}\binom{n-1}{n-1}1!$</div>
+          <div class="sym-list">
+            <span>速查：$Q_1=1,\;Q_2=1,\;Q_3=3,\;Q_4=11,\;Q_5=53,\;Q_6=309,\;Q_7=2119,\;Q_8=16687$</span>
+            <span>等价模型：位置 $i$ 不放 $i+1$（$1\le i&lt;n$）的绝对禁位恰缺 1 个对角格，故同为 $D_n+D_{n-1}$</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b4">④ 20秒例</span>
+        <div class="band-content demo-box small p-gap">
+          <p><strong>PPT3 例 6.3（$n=5$）</strong>：禁 <span class="kbd">12, 23, 34, 45</span> 共 4 条有向边。任选 $k$ 条有 $\binom{4}{k}$ 种，压缩后剩 $5-k$ 个单位有 $(5-k)!$ 种排法：</p>
+          <p>$Q_5 = 5! - \binom{4}{1}4! + \binom{4}{2}3! - \binom{4}{3}2! + \binom{4}{4}1! = 120 - 96 + 36 - 8 + 1 = \mathbf{53}$。（校验：$D_5+D_4 = 44+9 = 53$ ✓）</p>
+        </div>
+      </div>
+
+      <div class="pitfall-bar" style="margin-top:auto;">
+        <div class="pitfall-text"><strong>两大高频变式警报：</strong>① 若改为<strong>无向相邻禁止</strong>（左右都不能挨着昨天邻座），选中 $k$ 条边拼成 $c$ 段链时，每段链有正反 2 向，交集须乘 $2^c$（见 B3 变式1，$n=5$ 得 $14$）！② 若改<strong>无编号圆桌</strong>禁旧顺时针 $n$ 条边（含 $n\to 1$），$k&lt;n$ 时为 $(n-k-1)!$，而 $k=n$ 全选成闭环仅 $1$ 种！</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-ppt">PPT3 {{ref:ppt-3:26-30}}</span>
+          <span class="ref-pill ref-worked">B3–B3a {{ref:worked-b:5-6}}</span>
+          <span class="ref-pill ref-quick">错排 {{ref:quick:11}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 11: 模块三(3/5) 错排 D_n 与固定点计数 ==================== -->
+<section class="sheet theme-m3" data-bookmark="11 错排 D_n 与固定点计数">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块三 · 容斥与禁位 (3/5)</span>
+        <span class="hot-tag">★ 必考核心公式</span>
+      </div>
+      <h1 class="page-title">错排 $D_n$ 与固定点计数：双推导与部分禁位</h1>
+      <p class="banner-sub">错排就是“主对角线全禁格”的棋盘特例——$D_0\text{–}D_8$ 查表即得，遇“恰好 $j$ 人归位”先锁定再错排</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 11 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT3 {{ref:ppt-3:19-23}}</span>
+        <span class="ref-pill">B4–B6 {{ref:worked-b:7-10}}</span>
+        <span class="ref-pill">教材3.36 {{ref:course-book:164}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片一：完全错排 D_n -->
+  <div class="atomic-card">
+    <div class="card-head">
+      <h2>一、完全错排 $D_n$（每人都不回原位）</h2>
+      <span class="card-badge">容斥 + 递推双推导</span>
+    </div>
+    <div class="card-body">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence">
+          $n$ 个带标号元素重排后<strong>没有任何元素落在原位</strong>（固定点数 $=0$）。在禁位棋盘上，它对应 $n\times n$ 主对角线 $n$ 个互不冲突的禁格，棋盘多项式恰为 $(1+x)^n$，故 $r_k=\binom{n}{k}$。
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b2">② 信号</span>
+        <div class="band-content band-signal">
+          <span class="sig-chip">谁都不拿自己的信/包/座位</span>
+          <span class="sig-chip">两轮配对完全不同</span>
+          <span class="sig-chip">主对角线全禁</span>
+          <span class="sig-chip">固定点数为 0</span>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b3">③ 公式</span>
+        <div class="band-content formula-box">
+          <div class="grid-2" style="gap:2mm;">
+            <div>
+              <div class="bold tiny" style="color:#9f1239;">容斥闭式、展开与近似</div>
+              <div style="font-size:8.4pt; padding:0.2mm 0;">$$D_n = n!\sum_{k=0}^{n}\frac{(-1)^k}{k!} = n!\left(1-\frac{1}{1!}+\frac{1}{2!}-\frac{1}{3!}+\cdots+\frac{(-1)^n}{n!}\right)$$</div>
+              <div class="formula-expand" style="text-align:left;"><span class="exp-tag">容斥原式</span>$=n!-\binom{n}{1}(n-1)!+\binom{n}{2}(n-2)!-\cdots+(-1)^n\binom{n}{n}0!$</div>
+            </div>
+            <div>
+              <div class="bold tiny" style="color:#0f172a;">两条递推（初值 $D_0=1,\;D_1=0$）</div>
+              <div style="font-size:8.6pt; padding:0.3mm 0;">$$D_n=(n-1)(D_{n-1}+D_{n-2})\quad\text{与}\quad D_n=nD_{n-1}+(-1)^n$$</div>
+              <div class="formula-expand" style="text-align:left;"><span class="exp-tag">EGF</span>$\sum_{n=0}^{\infty}D_n\frac{x^n}{n!}=D_0+D_1 x+D_2\frac{x^2}{2!}+\cdots=\frac{e^{-x}}{1-x}$</div>
+            </div>
+          </div>
+          <div class="sym-list">
+            <span>最近整数近似：$D_n=\operatorname{round}\!\left(\frac{n!}{e}\right)\;(n\ge 1)$</span>
+            <span>随机排列为错排的概率：$D_n/n! \to e^{-1}\approx 0.3679$</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b4">④ 速查表</span>
+        <div class="band-content demo-box">
+          <div class="demo-split" style="grid-template-columns:1.25fr 1fr;">
+            <div class="stack" style="gap:1.2mm;">
+              <table class="compact-table">
+                <thead>
+                  <tr>
+                    <th class="ctr">$n$</th>
+                    <th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-hl">
+                    <td class="ctr">$D_n$</td>
+                    <td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">9</td><td class="num">44</td><td class="num">265</td><td class="num">1854</td><td class="num">14833</td>
+                  </tr>
+                  <tr>
+                    <td class="ctr">$n!$</td>
+                    <td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">6</td><td class="num">24</td><td class="num">120</td><td class="num">720</td><td class="num">5040</td><td class="num">40320</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="small"><strong>20秒验算</strong>：$D_5=4(D_4+D_3)=4(9+2)=\mathbf{44}$，且 $5\cdot 9-1=44$ ✓。两轮重分（PPT3 p.23 七人两轮材料均不同）：首轮任意排 $7!$ × 次轮全错排 $D_7 = 7!\cdot 1854$。</p>
+            </div>
+            <!-- 错排递推双分支 SVG -->
+            <div class="svg-box" style="padding:1mm;">
+              <svg viewBox="0 0 264 98" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'PingFang SC','Hiragino Sans GB',sans-serif;">
+                <defs>
+                  <marker id="d-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L8.5 5 L0 8.5 z" fill="#9f1239"/></marker>
+                </defs>
+                <rect x="4" y="28" width="68" height="42" rx="6" fill="#9f1239"/>
+                <text x="38" y="45" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">元素 1 选位置 k</text>
+                <text x="38" y="59" text-anchor="middle" font-size="8.2" fill="#ffe4e6">(n−1) 种选法</text>
+
+                <path d="M72 40 L94 24 L104 24" fill="none" stroke="#9f1239" stroke-width="1.4" marker-end="url(#d-arr)"/>
+                <path d="M72 58 L94 74 L104 74" fill="none" stroke="#9f1239" stroke-width="1.4" marker-end="url(#d-arr)"/>
+
+                <!-- Branch A -->
+                <rect x="106" y="4" width="154" height="40" rx="5" fill="#fff1f2" stroke="#fda4af"/>
+                <text x="113" y="18" font-size="8.6" font-weight="800" fill="#881337">分支 A：k 恰好坐回 1 号位</text>
+                <text x="113" y="31" font-size="7.8" fill="#334155">1 与 k 成 2-环互换，余 n−2 人错排</text>
+                <rect x="225" y="7" width="31" height="15" rx="4" fill="#9f1239"/>
+                <text x="240.5" y="17.5" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">Dₙ₋₂</text>
+
+                <!-- Branch B -->
+                <rect x="106" y="52" width="154" height="42" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="113" y="66" font-size="8.6" font-weight="800" fill="#1e3a8a">分支 B：k 不坐 1 号位</text>
+                <text x="113" y="79" font-size="7.8" fill="#334155">把“1号位”当 k 的禁位，余 n−1 人错排</text>
+                <rect x="225" y="55" width="31" height="15" rx="4" fill="#1d4ed8"/>
+                <text x="240.5" y="65.5" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">Dₙ₋₁</text>
+              </svg>
+              <div class="svg-cap">图 11-1 · 递推 $D_n=(n-1)(D_{n-1}+D_{n-2})$ 组合双分支</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>踩坑警报：</strong>① <strong>$D_0=1$</strong>（空排列算 1 种，绝不是 0！），$D_1=0$。② 审题看“首轮是否已固定”：两副牌按轮出牌（B10）或两轮分材料首轮自由时要<strong>额外乘 $n!$</strong>！</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-ppt">PPT3 {{ref:ppt-3:19-23}}</span>
+          <span class="ref-pill ref-worked">B10 {{ref:worked-b:17}}</span>
+          <span class="ref-pill ref-worked">MIT5–7 {{ref:mit-homework:3-4}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下半部左右双卡：恰好 j 人归位与部分禁位 + 固定点阶乘矩与双胞胎错排 -->
+  <div class="grid-2 grow">
+    <!-- 左卡 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>二、恰好 $j$ 人归位与部分禁位</h2>
+        <span class="card-badge">先锁人、再看余下</span>
+      </div>
+      <div class="card-body" style="flex:1;">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence small">
+            遇到“恰好 $j$ 人归位 / 只限制其中 $m$ 人”时，先锁定必须归位者并<strong>划去其行与列</strong>，再分辨余下的人是“全部错排”还是“可以自由归位”！
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b3">③ 公式</span>
+          <div class="band-content formula-box small">
+            <div>• <strong>任选恰好 $j$ 人归位</strong>：$D_n(j)=\binom{n}{j}D_{n-j}$</div>
+            <div class="mt-1">• <strong>仅 $m$ 人禁归位（余 $n-m$ 人自由）</strong>：$\sum\limits_{k=0}^{m}(-1)^k\binom{m}{k}(n-k)!$</div>
+            <div class="formula-expand" style="text-align:left;"><span class="exp-tag">展开</span>$=n!-\binom{m}{1}(n-1)!+\binom{m}{2}(n-2)!-\cdots+(-1)^m\binom{m}{m}(n-m)!$</div>
+            <div class="mt-1">• <strong>甲必归位、乙必不归位且恰 $j$ 人归位</strong>：$\binom{n-2}{j-1}D_{n-j}$</div>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b4">④ 20秒例</span>
+          <div class="band-content demo-box small p-gap">
+            <p><strong>例 1（B4）</strong>：7 人还包，恰 2 人拿回原包，甲必拿、乙必不拿。</p>
+            <p>余 5 人挑 1 人归位（$5$ 种），剩 5 人（含乙）全错排 $\Rightarrow 5D_5=5\times 44=\mathbf{220}$。</p>
+            <p><strong>例 2（B5）</strong>：8 人领旧书，<strong>仅要求甲乙恰 1 人归位，余 6 人不限</strong>。</p>
+            <p>选甲或乙归位（$2$ 种），余 7 人减另一人也归位 $\Rightarrow 2(7!-6!)=\mathbf{8640}$。</p>
+          </div>
+        </div>
+        <div class="pitfall-bar" style="margin-top:auto;">
+          <div class="pitfall-text"><strong>踩坑：</strong>分清“<strong>总共恰 $j$ 人归位</strong>”（余下用 $D_{n-j}$）与“<strong>只检查甲乙，其余不限</strong>”（余下用 $(n-j)!$ 容斥）！</div>
+          <div class="ref-row">
+            <span class="ref-pill ref-worked">B4–B5 {{ref:worked-b:7-8}}</span>
+            <span class="ref-pill ref-worked">mock {{ref:mock:2}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右卡 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>三、固定点阶乘矩与双胞胎错排</h2>
+        <span class="card-badge">教材 3.36(4) + 棋盘分块</span>
+      </div>
+      <div class="card-body" style="flex:1;">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence small">
+            求所有排列按固定点数加权的总和时，用<strong>双计数</strong>（换序先挑有序 $r$ 个固定点，余下自由排）瞬间秒杀！有特殊禁区（如双胞胎）则直接切分成独立棋盘块。
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b3">③ 公式</span>
+          <div class="band-content formula-box small">
+            <div><strong>$r$ 阶阶乘矩（$0\le r\le n$）</strong>：$\sum\limits_{k=r}^{n} k(k-1)\cdots(k-r+1)D_n(k)=n!$</div>
+            <div class="formula-expand" style="text-align:left;"><span class="exp-tag">$r=1$ 展开</span>$1\cdot D_n(1)+2\cdot D_n(2)+\cdots+n\cdot D_n(n)=n!$</div>
+            <div class="mt-1"><strong>期望与方差</strong>（$n\ge 2$）：$E[K]=1,\;E[K(K-1)]=1\Rightarrow\mathrm{Var}(K)=1$</div>
+            <div class="mt-1"><strong>含 1 对双胞胎（$n+2$ 人禁互领）</strong>：$R(x)=(1+4x+2x^2)(1+x)^n$</div>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b4">④ 20秒例</span>
+          <div class="band-content demo-box small p-gap">
+            <p><strong>双计数 2 行证</strong>：给一个恰有 $k$ 固定点的排列标记有序 $r$ 元组有 $P(k,r)$ 种；反过来先从 $1\text{–}n$ 选有序 $r$ 个位置强制归位有 $\frac{n!}{(n-r)!}$ 种，余下自由排 $(n-r)!$ 种，乘积恰 $=n!$！</p>
+            <p><strong>B6 双胞胎</strong>：2×2 满禁块配 $n$ 个对角格，$R=(1+4x+2x^2)(1+x)^n$ 代入容斥，随机合法概率极限仍为 $e^{-1}$。</p>
+          </div>
+        </div>
+        <div class="pitfall-bar" style="margin-top:auto;">
+          <div class="pitfall-text"><strong>踩坑：</strong>阶乘矩按<strong>有序</strong> $r$ 元组计数得 $n!$；若题目按无序 $\binom{k}{r}$ 加权，右边须除以 $r!$ 得 $\frac{n!}{r!}$！</div>
+          <div class="ref-row">
+            <span class="ref-pill ref-worked">B5a–B6 {{ref:worked-b:9-10}}</span>
+            <span class="ref-pill ref-book">教材 {{ref:course-book:164}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 12: 模块三(4/5) 棋盘多项式从零图解 [重中之重] ==================== -->
+<section class="sheet theme-m3" data-bookmark="12 棋盘多项式从零图解(式6.2–6.5)">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块三 · 容斥与禁位 (4/5)</span>
+        <span class="hot-tag">★ 重中之重 · 纪要点名 6.2 / 6.3 / 6.4 必考</span>
+      </div>
+      <h1 class="page-title">棋盘多项式从零图解：拆解、分块与禁位排列</h1>
+      <p class="banner-sub">零基础四步走：画禁格表 → 拆/乘求 $R(C,x)$ → 读出系数 $r_k$ → 代入式 (6.5) 容斥出答案！</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 12 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT3 {{ref:ppt-3:36-64}}</span>
+        <span class="ref-pill">B7–B9 {{ref:worked-b:11-16}}</span>
+        <span class="ref-pill">样章 {{ref:rook-book:10-16}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第一行：概念+公式 + 小积木速查表 -->
+  <div class="grid-2-wide">
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>Step 1 · 禁格表、$r_k$ 含义与禁位排列式 (6.5)</h2>
+        <span class="card-badge">先懂概念</span>
+      </div>
+      <div class="card-body">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence small">
+            把题目画成 $n\times n$ 表格（<strong>行=对象，列=位置</strong>），把“不允许的配对”涂灰组成<strong>禁格棋盘 $C$</strong>。$r_k$ 就是<strong>在禁格里放 $k$ 枚互不同行、互不同列的“车”的摆法数</strong>（约定 $r_0=1$），打包写成多项式：
+            $R(C,x)=\sum_{k=0}^{n} r_k x^k = 1 + r_1 x + r_2 x^2 + r_3 x^3 + \cdots + r_n x^n$。
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b3">③ 式 6.5</span>
+          <div class="band-content formula-box small">
+            <div style="text-align:center; font-size:9.1pt; font-weight:700;">$$N_0 = \sum_{k=0}^{n}(-1)^k r_k (n-k)!$$</div>
+            <div class="formula-expand" style="margin-top:-0.3mm;"><span class="exp-tag">展开</span>$= n! - r_1(n-1)! + r_2(n-2)! - r_3(n-3)! + \cdots + (-1)^n r_n\cdot 0!$</div>
+            <div class="sym-list">
+              <span><strong>土办法核验</strong>：$r_1=$ 禁格总数；$r_2=\binom{r_1}{2}-\text{同行对}-\text{同列对}$</span>
+              <span><strong>矩形 $m$ 人选 $n$ 位（$m&lt;n$）</strong>：把 $(n-k)!$ 换单射 $P(n-k,m-k)$</span>
+              <span>行或列任意重排，<strong>不改变</strong> $R(C,x)$（PPT3 红绿骰！）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 常用小积木查表 -->
+    <div class="card card-soft" style="display:flex; flex-direction:column; gap:1.2mm;">
+      <div class="card-title" style="margin-bottom:0;">
+        <span>常用小积木 $R(C,x)$ 速查表</span>
+        <span class="ref-pill ref-ppt">PPT3 {{ref:ppt-3:44-47}}</span>
+      </div>
+      <table class="compact-table" style="font-size:7.6pt;">
+        <thead>
+          <tr><th>禁格形状</th><th>棋盘多项式 $R(C,x)$</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>空棋盘 $\varnothing$ / 单格 $1\times 1$</td><td>$1$ &nbsp;/&nbsp; $1+x$</td></tr>
+          <tr><td>同行或同列 $m$ 格（$1\times m$）</td><td>$1+mx$</td></tr>
+          <tr class="row-hl"><td>3 格 L 形（2行2列缺1角）</td><td>$1+3x+x^2$</td></tr>
+          <tr class="row-hl"><td>满 $2\times 2$ 块</td><td>$1+4x+2x^2$</td></tr>
+          <tr><td>满 $2\times 3$ 块</td><td>$1+6x+6x^2$</td></tr>
+          <tr><td>满 $3\times 3$ 块</td><td>$1+9x+18x^2+6x^3$</td></tr>
+          <tr><td>满 $p\times q$ 块通式</td><td>$r_k=\binom{p}{k}\binom{q}{k}k!$</td></tr>
+          <tr><td>长 $m$ 阶梯冲突链（相邻冲突）</td><td>$r_k=\binom{m-k+1}{k}$（如 $m=4\to 1+4x+3x^2$）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 第二行：两大核心化简方法高清 SVG 图解 -->
+  <div class="grid-2">
+    <!-- 左：式 (6.2)/(6.3) 选格删行列 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>Step 2A · 式 (6.2)/(6.3) 选格删行列</h2>
+        <span class="card-badge">连在一起用它拆</span>
+      </div>
+      <div class="card-body">
+        <div class="formula-box small" style="padding:0.9mm 1.8mm;">
+          <div style="text-align:center; font-size:9pt;">$$R(C,x) = R(C-s,\,x) + x\cdot R(C_{\hat{i},\hat{j}},\,x)$$</div>
+          <div class="tiny muted" style="text-align:center;">任选一禁格 $s=(i,j)$：<strong>左项 = 不在 $s$ 放车</strong>（仅删 $s$）＋ <strong>右项 = 在 $s$ 放车</strong>（删整行 $i$ 与整列 $j$，乘 $x$）</div>
+        </div>
+        <!-- 选格删行列高清 SVG -->
+        <div class="svg-box" style="padding:1mm;">
+          <svg viewBox="0 0 330 112" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'PingFang SC','Hiragino Sans GB',sans-serif;">
+            <!-- Board 1: Original 4-cell stairs -->
+            <text x="44" y="12" text-anchor="middle" font-size="8.6" font-weight="800" fill="#7f1030">原棋盘 C (选桥格 s)</text>
+            <g transform="translate(8,18)">
+              <!-- 3x3 grid cells: 24px each -->
+              <rect x="0" y="0" width="72" height="72" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+              <line x1="24" y1="0" x2="24" y2="72" stroke="#e2e8f0"/><line x1="48" y1="0" x2="48" y2="72" stroke="#e2e8f0"/>
+              <line x1="0" y1="24" x2="72" y2="24" stroke="#e2e8f0"/><line x1="0" y1="48" x2="72" y2="48" stroke="#e2e8f0"/>
+              <!-- Forbidden cells: (1,1),(1,2),(2,2),(2,3) -->
+              <rect x="1" y="1" width="22" height="22" rx="2" fill="#fda4af" stroke="#9f1239"/>
+              <rect x="25" y="1" width="22" height="22" rx="2" fill="#fda4af" stroke="#9f1239"/>
+              <rect x="25" y="25" width="22" height="22" rx="2" fill="#be123c" stroke="#7f1030" stroke-width="1.8"/>
+              <text x="36" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#fef08a">s</text>
+              <rect x="49" y="25" width="22" height="22" rx="2" fill="#fda4af" stroke="#9f1239"/>
+            </g>
+            <text x="44" y="104" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">s=(2,2) 恰连起左右</text>
+
+            <!-- Equals sign -->
+            <text x="94" y="59" text-anchor="middle" font-size="15" font-weight="800" fill="#9f1239">=</text>
+
+            <!-- Board 2: C - s -->
+            <text x="148" y="12" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1e3a8a">不落车 C − s</text>
+            <g transform="translate(112,18)">
+              <rect x="0" y="0" width="72" height="72" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+              <line x1="24" y1="0" x2="24" y2="72" stroke="#e2e8f0"/><line x1="48" y1="0" x2="48" y2="72" stroke="#e2e8f0"/>
+              <line x1="0" y1="24" x2="72" y2="24" stroke="#e2e8f0"/><line x1="0" y1="48" x2="72" y2="48" stroke="#e2e8f0"/>
+              <!-- Remaining: (1,1),(1,2) in blue; (2,3) in green -->
+              <rect x="1" y="1" width="22" height="22" rx="2" fill="#93c5fd" stroke="#1d4ed8"/>
+              <rect x="25" y="1" width="22" height="22" rx="2" fill="#93c5fd" stroke="#1d4ed8"/>
+              <rect x="49" y="25" width="22" height="22" rx="2" fill="#86efac" stroke="#15803d"/>
+              <!-- X on s -->
+              <line x1="28" y1="28" x2="44" y2="44" stroke="#dc2626" stroke-width="1.6"/>
+              <line x1="44" y1="28" x2="28" y2="44" stroke="#dc2626" stroke-width="1.6"/>
+            </g>
+            <text x="148" y="104" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">(1+2x)(1+x)</text>
+
+            <!-- + x · -->
+            <text x="206" y="59" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">+ x·</text>
+
+            <!-- Board 3: C_{\hat i, \hat j} -->
+            <text x="270" y="12" text-anchor="middle" font-size="8.6" font-weight="800" fill="#9f1239">落车删整行整列</text>
+            <g transform="translate(234,18)">
+              <rect x="0" y="0" width="72" height="72" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+              <line x1="24" y1="0" x2="24" y2="72" stroke="#e2e8f0"/><line x1="48" y1="0" x2="48" y2="72" stroke="#e2e8f0"/>
+              <line x1="0" y1="24" x2="72" y2="24" stroke="#e2e8f0"/><line x1="0" y1="48" x2="72" y2="48" stroke="#e2e8f0"/>
+              <!-- Shaded deleted row 2 and col 2 -->
+              <rect x="0" y="24" width="72" height="24" fill="#fee2e2" opacity="0.8"/>
+              <rect x="24" y="0" width="24" height="72" fill="#fee2e2" opacity="0.8"/>
+              <line x1="0" y1="36" x2="72" y2="36" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+              <line x1="36" y1="0" x2="36" y2="72" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+              <circle cx="36" cy="36" r="7" fill="#be123c"/><text x="36" y="39.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">车</text>
+              <!-- Only surviving cell: (1,1) -->
+              <rect x="1" y="1" width="22" height="22" rx="2" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+            </g>
+            <text x="270" y="104" text-anchor="middle" font-size="8.2" font-weight="800" fill="#9f1239">x(1+x) ⇒ 共 1+4x+3x²</text>
+          </svg>
+          <div class="svg-cap">选格口诀：优先选“<strong>桥接格</strong>”或“<strong>同行同列禁格最多</strong>”的格，一步拆散！</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：式 (6.4) 独立分块相乘 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>Step 2B · 式 (6.4) 独立分块相乘</h2>
+        <span class="card-badge">互不共行共列直接乘</span>
+      </div>
+      <div class="card-body">
+        <div class="formula-box small" style="padding:0.75mm 1.4mm;">
+          <div style="text-align:center; font-size:8.1pt;">$$C=C_1\sqcup\cdots\sqcup C_m\text{（独立）}\Rightarrow R(C,x)=\prod_{i=1}^{m}R(C_i,x)$$</div>
+          <div class="formula-expand" style="margin-top:-0.2mm;"><span class="exp-tag">展开</span>$=R(C_1,x)\cdot R(C_2,x)\cdots R(C_m,x)$（独立块连乘）</div>
+        </div>
+        <!-- 独立分块相乘高清 SVG -->
+        <div class="svg-box" style="padding:1mm;">
+          <svg viewBox="0 0 330 112" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'PingFang SC','Hiragino Sans GB',sans-serif;">
+            <!-- 4x4 matrix left side -->
+            <g transform="translate(10,14)">
+              <text x="48" y="-3" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">重排行/列后清晰分块</text>
+              <rect x="0" y="4" width="88" height="88" fill="#fff" stroke="#94a3b8" stroke-width="1.1"/>
+              <!-- grid 22px each -->
+              <line x1="22" y1="4" x2="22" y2="92" stroke="#e2e8f0"/><line x1="44" y1="4" x2="44" y2="92" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="3 2"/>
+              <line x1="66" y1="4" x2="66" y2="92" stroke="#e2e8f0"/>
+              <line x1="0" y1="26" x2="88" y2="26" stroke="#e2e8f0"/><line x1="0" y1="48" x2="88" y2="48" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="3 2"/>
+              <line x1="0" y1="70" x2="88" y2="70" stroke="#e2e8f0"/>
+              <!-- C1: 2x2 top-left blue -->
+              <rect x="1.5" y="5.5" width="41" height="41" rx="2.5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+              <text x="22" y="24" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">C₁</text>
+              <text x="22" y="37" text-anchor="middle" font-size="7.6" fill="#1d4ed8">满 2×2</text>
+              <!-- C2: row 3 cols 3-4 green -->
+              <rect x="45.5" y="49.5" width="41" height="19" rx="2.5" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+              <text x="66" y="62" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">C₂ (1×2)</text>
+              <!-- Row 4 empty note -->
+              <text x="44" y="83" text-anchor="middle" font-size="6.4" fill="#64748b">第4行空(仍计n=4)</text>
+            </g>
+
+            <!-- Right side explanation cards -->
+            <rect x="112" y="12" width="212" height="44" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+            <text x="119" y="26" font-size="8.2" font-weight="800" fill="#166534">✓ 独立：行集 {1,2}∩{3}=∅ 且 列集 {1,2}∩{3,4}=∅</text>
+            <text x="119" y="39" font-size="8.2" fill="#1e293b">R(C) = R(C₁) · R(C₂) = (1+4x+2x²)(1+2x)</text>
+            <text x="119" y="51" font-size="8.2" font-weight="800" fill="#15803d">     = 1 + 6x + 10x² + 4x³</text>
+
+            <rect x="112" y="62" width="212" height="44" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="119" y="76" font-size="8.4" font-weight="800" fill="#991b1b">✗ 反例警报：若 C₂ 左移一格落入第 2 列（共列！）</text>
+            <text x="119" y="89" font-size="8" fill="#7f1d1d">即便视觉上分在两行，只要共享了同一列，就严禁直接相乘！</text>
+            <text x="119" y="101" font-size="8" font-weight="700" fill="#b91c1c">→ 必须先对共享列上的格用左图式 (6.2)/(6.3) 分支拆解！</text>
+          </svg>
+          <div class="svg-cap">先重排行/列把连通的禁格聚拢成块，确认无共行无共列再相乘！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部：20秒完整手算实战 + 验算口诀 + 踩坑警报 -->
+  <div class="atomic-card grow">
+    <div class="card-head">
+      <h2>Step 3 · 20 秒完整手算实战 + $r_1,r_2$ 验算口诀</h2>
+      <span class="card-badge">考场模板</span>
+    </div>
+    <div class="card-body" style="flex:1;">
+      <div class="demo-box small p-gap" style="flex:1;">
+        <p><strong>实战题</strong>：4 人（A,B,C,D）配 4 个位置（1–4），A 禁 1,2；B 禁 2,3；C 禁 4；D 无禁位。求合法排法数。</p>
+        <p><strong>① 画禁格 &amp; 分块</strong>：5 个禁格分成独立两块：$C_1=\{(A,1),(A,2),(B,2),(B,3)\}$（即左上图 4 格阶梯）与独立单格 $C_2=\{(C,4)\}$；D 行无禁格但总人数仍 $n=4$。</p>
+        <p><strong>② 拆块求多项式</strong>：对 $C_1$ 选桥格 $(B,2)$ 得 $R(C_1)=1+4x+3x^2$；再乘 $R(C_2)=1+x$ 得 $R(C)=(1+4x+3x^2)(1+x)=\mathbf{1+5x+7x^2+3x^3}$。</p>
+        <p><strong>③ 3 秒双验算</strong>：$r_1=5$（确有 5 禁格 ✓）；$r_2=\binom{5}{2}-(\text{A行1对}+\text{B行1对}+\text{2列1对})=10-3=\mathbf{7}$ ✓！（若算错立刻抓出！）</p>
+        <p><strong>④ 代入式 (6.5)（$n=4$）</strong>：$N_0 = 4! - 5\cdot 3! + 7\cdot 2! - 3\cdot 1! = 24 - 30 + 14 - 3 = \mathbf{5}$ 种！</p>
+      </div>
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>三大保命警报：</strong>① 题给 0–1 关联矩阵时<strong>先确认 1 是禁格还是允许格</strong>！② <strong>无禁格的行（如 D）决不可省去</strong>，容斥阶乘 $(n-k)!$ 永远用原总人数 $n$！③ 11/24 纪要里的「带进位」即 PPT3「<strong>禁位</strong>排列」的语音转写！</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-ppt">PPT3 {{ref:ppt-3:48-64}}</span>
+          <span class="ref-pill ref-worked">B7–B8b {{ref:worked-b:11-15}}</span>
+          <span class="ref-pill ref-worked">B9空位 {{ref:worked-b:16}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 13: 模块三(5/5) 恰好命中分布 h_t 与夫妻围坐 Ménage ==================== -->
+<section class="sheet theme-m3" data-bookmark="13 恰好命中分布与夫妻围坐">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块三 · 容斥与禁位 (5/5)</span>
+        <span class="hot-tag">★ 纪要点名夫妻围坐新解法</span>
+      </div>
+      <h1 class="page-title">恰好命中分布 $h_t$ 与夫妻围坐 Ménage 对照</h1>
+      <p class="banner-sub">棋盘多项式两大压轴升级：① 一次求出恰好踩中 $t$ 格的分布 $H(t)$；② 环形 $2n$ 禁格秒解夫妻围坐！</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 13 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT3 {{ref:ppt-3:15-18}}</span>
+        <span class="ref-pill">PPT3 {{ref:ppt-3:65-66}}</span>
+        <span class="ref-pill">B11–B13a {{ref:worked-b:18-23}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片一：恰好命中分布 h_t 与命中多项式 H(t) -->
+  <div class="atomic-card">
+    <div class="card-head">
+      <h2>一、恰好命中 $t$ 个标记格 $h_t$ 与命中多项式 $H(t)$</h2>
+      <span class="card-badge">广义容斥 / 二项反演</span>
+    </div>
+    <div class="card-body">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence">
+          记 $S_k = r_k(n-k)!$（选 $k$ 个互不冲突标记格再排其余）。每个<strong>恰好踩中 $j$ 格</strong>的排列，在 $S_k$ 中会被重复计 $\binom{j}{k}$ 次；把 $S_k$ 乘上 $(t-1)^k$ 相加，二项展开恰使它精准贡献 $(1+t-1)^j = t^j$！
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b2">② 信号</span>
+        <div class="band-content band-signal">
+          <span class="sig-chip">恰好 $t$ 人违反限制 / 踩中标记格</span>
+          <span class="sig-chip">求命中 0,1,2,… 格的完整分布</span>
+          <span class="sig-chip">B11 / B11a / 夫妻恰 1 对相邻</span>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b3">③ 公式</span>
+        <div class="band-content formula-box">
+          <div class="grid-2" style="gap:2mm;">
+            <div>
+              <div class="bold tiny" style="color:#9f1239;">单一项公式（二项反演）</div>
+              <div style="font-size:8.4pt; padding:0.2mm 0;">$$h_t = \sum_{k=t}^{n}(-1)^{k-t}\binom{k}{t}\,S_k,\quad S_k=r_k(n-k)!$$</div>
+              <div class="formula-expand" style="text-align:left;"><span class="exp-tag">展开</span>$=S_t-\binom{t+1}{t}S_{t+1}+\binom{t+2}{t}S_{t+2}-\cdots+(-1)^{n-t}\binom{n}{t}S_n$</div>
+            </div>
+            <div>
+              <div class="bold tiny" style="color:#0f172a;">命中多项式（一锅端求全部 $h_j$）</div>
+              <div style="font-size:8.4pt; padding:0.2mm 0;">$$H(t)=\sum_{j=0}^{n}h_j t^j = \sum_{k=0}^{n} S_k (t-1)^k$$</div>
+              <div class="formula-expand" style="text-align:left;"><span class="exp-tag">展开</span>$h_0+h_1 t+\cdots+h_n t^n = S_0+S_1(t-1)+S_2(t-1)^2+\cdots+S_n(t-1)^n$</div>
+            </div>
+          </div>
+          <div class="sym-list">
+            <span>常用特例：$h_1 = S_1 - 2S_2 + 3S_3 - 4S_4 + \cdots$；$h_2 = S_2 - 3S_3 + 6S_4 - \cdots$</span>
+            <span>双校验：$H(1)=\sum h_j = n!$；$H(0)=h_0=N_0$</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b4">④ 20秒例</span>
+        <div class="band-content demo-box small">
+          <strong>例（4 人 4 位，标记格 $(1,1),(2,2),(3,3)$）</strong>：$R=(1+x)^3=1+3x+3x^2+x^3 \implies S_0,S_1,S_2,S_3 = 24, 18, 6, 1$。<br>
+          代入命中多项式：$H(t)=24+18(t-1)+6(t-1)^2+(t-1)^3 = \mathbf{11 + 9t + 3t^2 + t^3} \implies$ 恰中 $0,1,2,3$ 格依次为 <strong>$11, 9, 3, 1$</strong>（和 $=24=4!$ ✓）。
+        </div>
+      </div>
+
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>踩坑：</strong>① 别漏乘系数 $\binom{k}{t}$！② 若只求“恰中 1 格”用 $S_1-2S_2+3S_3-\cdots$ 最快；若求全分布用 $H(t)=\sum S_k(t-1)^k$ 不易错且可用 $H(1)=n!$ 验算！</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-worked">B11–B11a {{ref:worked-b:18-19}}</span>
+          <span class="ref-pill ref-book">天大5 {{ref:tju-5:9-12}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片二：夫妻围坐 Ménage 问题 -->
+  <div class="atomic-card grow">
+    <div class="card-head">
+      <h2>二、夫妻围坐 Ménage 问题（环形 $2n$ 禁格棋盘 + 全口径对照）</h2>
+      <span class="card-badge">先判交替与编号</span>
+    </div>
+    <div class="card-body" style="flex:1;">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence small">
+          <strong>男女交替围坐</strong>：先固定女士顺序，男士填进女士间的 $n$ 个空位。每位丈夫禁坐妻子左右两空，共 $2n$ 个禁格按“行冲突-列冲突”首尾相接构成一个<strong>$2n$ 格冲突环</strong>！放 $k$ 车 = 从 $2n$ 点环上选 $k$ 个不相邻点！
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b3">③ 公式</span>
+        <div class="band-content formula-box small">
+          <div style="text-align:center; font-size:8.5pt;">$$r_0=1,\quad r_k=\frac{2n}{k}\binom{2n-k-1}{k-1}\;(1\le k\le n)\quad\Longrightarrow\quad U_n=\sum_{k=0}^{n}(-1)^k r_k (n-k)!$$</div>
+          <div class="formula-expand"><span class="exp-tag">展开</span>$U_n = n! - r_1(n-1)! + r_2(n-2)! - \cdots + (-1)^n r_n\cdot 0!$（首尾 $r_1=2n,\;r_n=2$）</div>
+          <div class="sym-list">
+            <span>$U_n$ = 固定女士后男士的合法排法：$U_3=1,\;U_4=2,\;U_5=13$</span>
+            <span>环系数速查：$n=4 \to (1,8,20,16,2)$；$n=5 \to (1,10,35,50,25,2)$</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心内容区：左全口径对照表 + 右环形 2n 禁格 SVG -->
+      <div class="demo-split" style="grid-template-columns:1.32fr 1fr; flex:1; align-items:stretch;">
+        <div class="stack" style="gap:1.2mm; justify-content:space-between;">
+          <table class="compact-table" style="font-size:7.4pt;">
+            <thead>
+              <tr>
+                <th style="width:33%;">考场口径（务必先核对！）</th>
+                <th style="width:39%;">精确公式</th>
+                <th class="num" style="white-space:nowrap;">$n=3$</th>
+                <th class="num" style="white-space:nowrap;">$n=4$</th>
+                <th class="num" style="white-space:nowrap;">$n=5$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-hl">
+                <td><strong>① 男女交替 · 无编号圆桌</strong><br><span class="tiny muted">仅去旋转，固定 1 女</span></td>
+                <td>$(n-1)!\,U_n$</td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num"><strong>12</strong></td>
+                <td class="num"><strong>312</strong></td>
+              </tr>
+              <tr>
+                <td><strong>② 男女交替 · 编号椅</strong><br><span class="tiny muted">2 种奇偶座 × $n!$ 女士</span></td>
+                <td>$2\cdot n!\,U_n$</td>
+                <td class="num">12</td>
+                <td class="num">96</td>
+                <td class="num">3120</td>
+              </tr>
+              <tr>
+                <td><strong>③ 不要求交替 · 无编号圆桌</strong><br><span class="tiny muted">配偶捆绑容斥（B13）</span></td>
+                <td>$\sum\limits_{k=0}^{n}(-1)^k\binom{n}{k}2^k(2n-k-1)!$<br><span class="tiny muted">$=(2n-1)!-\binom{n}{1}2(2n-2)!+\binom{n}{2}2^2(2n-3)!-\cdots$</span></td>
+                <td class="num">32</td>
+                <td class="num">1488</td>
+                <td class="num muted">套式</td>
+              </tr>
+              <tr>
+                <td><strong>④ 不要求交替 · 直线排</strong><br><span class="tiny muted">无轮转因子（B13a）</span></td>
+                <td>$\sum\limits_{k=0}^{n}(-1)^k\binom{n}{k}2^k(2n-k)!$<br><span class="tiny muted">$=(2n)!-\binom{n}{1}2(2n-1)!+\binom{n}{2}2^2(2n-2)!-\cdots$</span></td>
+                <td class="num">240</td>
+                <td class="num">13824</td>
+                <td class="num muted">套式</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="small muted" style="background:#fff8f9; border:0.6px solid #fecdd3; border-radius:1.3mm; padding:1mm 1.6mm;">
+            <strong>20秒验 $n=4$（PPT3 p.65）</strong>：选 1 格分支→不选剩 7-链 $(1,7,15,10,1)$，选剩 5-链 $x(1,5,6,1)$，相加得 $(1,8,20,16,2)$；$U_4=24-48+40-16+2=\mathbf{2}$，无编号圆桌 $=3!\cdot 2=\mathbf{12}$。
+          </div>
+        </div>
+
+        <!-- 环形 2n 禁格棋盘 SVG -->
+        <div class="svg-box" style="padding:1.2mm;">
+          <svg viewBox="0 0 245 148" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'PingFang SC','Hiragino Sans GB',sans-serif;">
+            <!-- Left: Round table with W1..W4 and gaps g1..g4 -->
+            <text x="58" y="11" text-anchor="middle" font-size="8.2" font-weight="800" fill="#7f1030">圆桌先定女士 W₁–W₄</text>
+            <circle cx="58" cy="68" r="34" fill="#fff1f2" stroke="#9f1239" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <!-- W nodes (top, right, bottom, left) -->
+            <circle cx="58" cy="34" r="10" fill="#9f1239"/><text x="58" y="37.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">W₁</text>
+            <circle cx="92" cy="68" r="10" fill="#9f1239"/><text x="92" y="71.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">W₂</text>
+            <circle cx="58" cy="102" r="10" fill="#9f1239"/><text x="58" y="105.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">W₃</text>
+            <circle cx="24" cy="68" r="10" fill="#9f1239"/><text x="24" y="71.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">W₄</text>
+            <!-- Gap nodes (diagonals) -->
+            <rect x="75" y="38" width="18" height="14" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="84" y="48" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1e3a8a">g₁</text>
+            <rect x="75" y="84" width="18" height="14" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="84" y="94" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1e3a8a">g₂</text>
+            <rect x="23" y="84" width="18" height="14" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="32" y="94" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1e3a8a">g₃</text>
+            <rect x="23" y="38" width="18" height="14" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="32" y="48" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1e3a8a">g₄</text>
+            <text x="58" y="66" text-anchor="middle" font-size="7.5" font-weight="700" fill="#9f1239">H₁ 禁</text>
+            <text x="58" y="76" text-anchor="middle" font-size="7.5" font-weight="700" fill="#9f1239">g₄, g₁</text>
+            <text x="58" y="132" text-anchor="middle" font-size="7.6" fill="#475569">每人禁妻子两侧 2 空</text>
+
+            <!-- Right: 4x4 cyclic 8-cell board -->
+            <text x="184" y="11" text-anchor="middle" font-size="8.2" font-weight="800" fill="#7f1030">环形 8 禁格棋盘 (n=4)</text>
+            <g transform="translate(136,24)">
+              <!-- Col headers -->
+              <text x="12" y="-3" text-anchor="middle" font-size="7.5" fill="#1e3a8a" font-weight="700">g₁</text>
+              <text x="36" y="-3" text-anchor="middle" font-size="7.5" fill="#1e3a8a" font-weight="700">g₂</text>
+              <text x="60" y="-3" text-anchor="middle" font-size="7.5" fill="#1e3a8a" font-weight="700">g₃</text>
+              <text x="84" y="-3" text-anchor="middle" font-size="7.5" fill="#1e3a8a" font-weight="700">g₄</text>
+              <!-- Row headers -->
+              <text x="-8" y="15" text-anchor="middle" font-size="7.5" fill="#7f1030" font-weight="700">H₁</text>
+              <text x="-8" y="39" text-anchor="middle" font-size="7.5" fill="#7f1030" font-weight="700">H₂</text>
+              <text x="-8" y="63" text-anchor="middle" font-size="7.5" fill="#7f1030" font-weight="700">H₃</text>
+              <text x="-8" y="87" text-anchor="middle" font-size="7.5" fill="#7f1030" font-weight="700">H₄</text>
+              <!-- 4x4 grid (24px) -->
+              <rect x="0" y="0" width="96" height="96" fill="#fff" stroke="#94a3b8"/>
+              <line x1="24" y1="0" x2="24" y2="96" stroke="#e2e8f0"/><line x1="48" y1="0" x2="48" y2="96" stroke="#e2e8f0"/><line x1="72" y1="0" x2="72" y2="96" stroke="#e2e8f0"/>
+              <line x1="0" y1="24" x2="96" y2="24" stroke="#e2e8f0"/><line x1="0" y1="48" x2="96" y2="48" stroke="#e2e8f0"/><line x1="0" y1="72" x2="96" y2="72" stroke="#e2e8f0"/>
+              <!-- 8 forbidden cells: (1,1),(1,4),(2,1),(2,2),(3,2),(3,3),(4,3),(4,4) -->
+              <rect x="1.5" y="1.5" width="21" height="21" rx="2" fill="#fda4af" stroke="#be123c"/>
+              <rect x="73.5" y="1.5" width="21" height="21" rx="2" fill="#fda4af" stroke="#be123c"/>
+              <rect x="1.5" y="25.5" width="21" height="21" rx="2" fill="#fda4af" stroke="#be123c"/>
+              <rect x="25.5" y="25.5" width="21" height="21" rx="2" fill="#fda4af" stroke="#be123c"/>
+              <rect x="25.5" y="49.5" width="21" height="21" rx="2" fill="#fda4af" stroke="#be123c"/>
+              <rect x="49.5" y="49.5" width="21" height="21" rx="2" fill="#fda4af" stroke="#be123c"/>
+              <rect x="49.5" y="73.5" width="21" height="21" rx="2" fill="#fda4af" stroke="#be123c"/>
+              <rect x="73.5" y="73.5" width="21" height="21" rx="2" fill="#fda4af" stroke="#be123c"/>
+              <!-- Cycle path connecting 1-2-3-4-5-6-7-8-1 -->
+              <polyline points="12,12 12,36 36,36 36,60 60,60 60,84 84,84 84,12 12,12" fill="none" stroke="#881337" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+              <text x="12" y="15" text-anchor="middle" font-size="8" font-weight="800" fill="#7f1030">1</text>
+              <text x="12" y="39" text-anchor="middle" font-size="8" font-weight="800" fill="#7f1030">2</text>
+              <text x="36" y="39" text-anchor="middle" font-size="8" font-weight="800" fill="#7f1030">3</text>
+              <text x="36" y="63" text-anchor="middle" font-size="8" font-weight="800" fill="#7f1030">4</text>
+              <text x="60" y="63" text-anchor="middle" font-size="8" font-weight="800" fill="#7f1030">5</text>
+              <text x="60" y="87" text-anchor="middle" font-size="8" font-weight="800" fill="#7f1030">6</text>
+              <text x="84" y="87" text-anchor="middle" font-size="8" font-weight="800" fill="#7f1030">7</text>
+              <text x="84" y="15" text-anchor="middle" font-size="8" font-weight="800" fill="#7f1030">8</text>
+            </g>
+            <text x="184" y="132" text-anchor="middle" font-size="7.6" font-weight="700" fill="#9f1239">首尾相接成 2n 环！不相邻选 k 格</text>
+          </svg>
+          <div class="svg-cap">图 13-1 · 圆桌空位 ↔ 环形 $2n$ 禁格棋盘</div>
+        </div>
+      </div>
+
+      <div class="pitfall-bar" style="padding:0.85mm 1.8mm;">
+        <div class="pitfall-text"><strong>踩坑警报：</strong>① 审清<strong>是否要求男女交替</strong>（不交替严禁用 $U_n$，改用捆绑容斥）！② 审清<strong>座位是否编号</strong>（编号椅乘 $2n$ 倍即 $2\cdot n!U_n$）！③ 若只禁“丈夫在妻子顺时针一侧”，每人仅 1 禁格，退化为错排 $(n-1)!D_n$！</div>
+        <div class="ref-row" style="flex-shrink:0;">
+          <span class="ref-pill ref-ppt">PPT3 {{ref:ppt-3:15-18}}</span>
+          <span class="ref-pill ref-ppt">PPT3 {{ref:ppt-3:65-66}}</span>
+          <span class="ref-pill ref-worked">B12–B13a {{ref:worked-b:20-23}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 14: 模块四(1/3) 鸽巢原理从零拆解 ==================== -->
+<section class="sheet theme-m4" data-bookmark="14 鸽巢原理从零拆解与四大构箱">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块四 · 鸽巢与 Ramsey (1/3)</span>
+        <span class="mod-tag">PPT 4 第 6–15 张</span>
+      </div>
+      <h1 class="page-title">鸽巢原理从零拆解：警戒线反证与四大构箱</h1>
+      <p class="banner-sub">所有鸽巢证明只干两件事：设计出“同箱必达标”的盒子，再算清“每盒塞到差 1 个”的最高警戒线！</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 14 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT4 {{ref:ppt-4:6-15}}</span>
+        <span class="ref-pill">A11–A12a {{ref:worked-a:15-17}}</span>
+        <span class="ref-pill">天大6 {{ref:tju-6:1-2}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片一：鸽巢原理与广义阈值 -->
+  <div class="atomic-card">
+    <div class="card-head">
+      <h2>一、鸽巢原理与广义阈值（“警戒线反证”万能直觉）</h2>
+      <span class="card-badge">先找鸽子与巢</span>
+    </div>
+    <div class="card-body">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence">
+          要证明“至少有一箱达到目标”，就先假设<strong>最坏情况：每一箱都精准停在差 $1$ 个就达标的“警戒线”</strong>。此时总共最多装 $S_{\max}$ 只鸽子；只要实际鸽子数 $\ge S_{\max}+1$，多出的那 1 只鸽子无论丢进哪箱都<strong>必然引爆达标</strong>！
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b2">② 信号</span>
+        <div class="band-content band-signal">
+          <span class="sig-chip">证明一定存在两个 / 至少 $k$ 个…</span>
+          <span class="sig-chip">至少任取多少个才能保证…</span>
+          <span class="sig-chip">最坏情况 / 无论怎样选</span>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b3">③ 公式</span>
+        <div class="band-content formula-box small">
+          <div class="grid-3" style="gap:2mm;">
+            <div>
+              <div class="bold tiny" style="color:#92400e;">基本形式</div>
+              <div>$n+1$ 只鸽 $\to n$ 个巢</div>
+              <div class="muted">$\implies$ 必有一巢 $\ge 2$ 只</div>
+            </div>
+            <div>
+              <div class="bold tiny" style="color:#92400e;">均匀推广（平均值界）</div>
+              <div>$m$ 只鸽 $\to n$ 巢 $\Rightarrow \ge \lceil m/n\rceil$ 只</div>
+              <div class="muted">保证 $\ge k$ 只最少取 $n(k-1)+1$</div>
+            </div>
+            <div>
+              <div class="bold tiny" style="color:#92400e;">非均匀阈值（最常考！）</div>
+              <div class="bold" style="color:#b45309;">$M=\sum_{i=1}^{n}(q_i-1)+1$</div>
+              <div class="tiny" style="color:#334155;">$=(q_1-1)+(q_2-1)+\cdots+(q_n-1)+1$</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b4">④ 20秒例</span>
+        <div class="band-content demo-box">
+          <div class="demo-split" style="grid-template-columns:1.15fr 1fr;">
+            <div class="small p-gap">
+              <p><strong>例（非均匀阈值）</strong>：袋中有足够多红、蓝、绿球，要求<strong>至少摸出 3 红、或 4 蓝、或 5 绿</strong>，最少摸几个？</p>
+              <p>• 警戒线：红最多摸 $2$，蓝最多摸 $3$，绿最多摸 $4$，合计 $2+3+4=9$ 个均未达标。</p>
+              <p>• 再加 $1$ 个必有一色冲破警戒线 $\implies M = \mathbf{10}$ 个！</p>
+              <p>• <strong>临界反例（问“最少”必写！）</strong>：摸出 $2$ 红 $+3$ 蓝 $+4$ 绿 $=9$ 个，三色全未达标，故 $9$ 不够。</p>
+            </div>
+            <!-- 警戒线可视化 SVG -->
+            <div class="svg-box" style="padding:1mm;">
+              <svg viewBox="0 0 280 90" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'PingFang SC','Hiragino Sans GB',sans-serif;">
+                <!-- 3 boxes -->
+                <rect x="10" y="16" width="54" height="58" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+                <rect x="12" y="38" width="50" height="34" rx="2" fill="#fca5a5"/>
+                <line x1="6" y1="36" x2="68" y2="36" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <text x="37" y="29" text-anchor="middle" font-size="8" font-weight="800" fill="#991b1b">目标 3</text>
+                <text x="37" y="58" text-anchor="middle" font-size="8.2" font-weight="800" fill="#7f1d1d">塞满 2</text>
+                <text x="37" y="85" text-anchor="middle" font-size="7.6" fill="#475569">红盒 (q₁−1)</text>
+
+                <rect x="82" y="16" width="54" height="58" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+                <rect x="84" y="34" width="50" height="38" rx="2" fill="#93c5fd"/>
+                <line x1="78" y1="32" x2="140" y2="32" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <text x="109" y="27" text-anchor="middle" font-size="8" font-weight="800" fill="#1e3a8a">目标 4</text>
+                <text x="109" y="56" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e3a8a">塞满 3</text>
+                <text x="109" y="85" text-anchor="middle" font-size="7.6" fill="#475569">蓝盒 (q₂−1)</text>
+
+                <rect x="154" y="16" width="54" height="58" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+                <rect x="156" y="30" width="50" height="42" rx="2" fill="#86efac"/>
+                <line x1="150" y1="28" x2="212" y2="28" stroke="#15803d" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <text x="181" y="24" text-anchor="middle" font-size="8" font-weight="800" fill="#166534">目标 5</text>
+                <text x="181" y="54" text-anchor="middle" font-size="8.2" font-weight="800" fill="#14532d">塞满 4</text>
+                <text x="181" y="85" text-anchor="middle" font-size="7.6" fill="#475569">绿盒 (q₃−1)</text>
+
+                <!-- +1 trigger -->
+                <rect x="220" y="20" width="54" height="48" rx="6" fill="#b45309"/>
+                <text x="247" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#fef08a">+1 只</text>
+                <text x="247" y="53" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">必然爆箱!</text>
+                <text x="247" y="64" text-anchor="middle" font-size="7.5" fill="#fde68a">共 9+1=10</text>
+              </svg>
+              <div class="svg-cap">图 14-1 · 警戒线反证：各盒停在 $q_i-1$，再加 $1$ 必达标</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>踩坑警报：</strong>凡问“<strong>最少取多少个</strong>”或“<strong>能否改小</strong>”，只证上界只拿一半分数——<strong>必须补写一个 $M-1$ 元素的具体反例</strong>！</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-ppt">PPT4 {{ref:ppt-4:13-15}}</span>
+          <span class="ref-pill ref-book">教材 {{ref:course-book:145-148}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下半部 2x2：四大经典构箱套路 -->
+  <div class="card card-accent grow" style="display:flex; flex-direction:column; gap:1.8mm;">
+    <div class="card-title" style="margin-bottom:0;">
+      <span>二、考场四大经典构箱套路（见题直接对号入箱！）</span>
+      <span class="ref-pill ref-ppt">PPT4 {{ref:ppt-4:8-12}}</span>
+    </div>
+    <div class="grid-2" style="flex:1; gap:2mm;">
+      <!-- 套路 1 -->
+      <div class="card" style="display:flex; flex-direction:column; gap:1mm; border-color:#fcd34d;">
+        <div class="card-title" style="margin-bottom:0;"><span>套路 1 · 奇数核心去因子 2（证整除）</span><span class="ref-pill ref-worked">A11 {{ref:worked-a:15}}</span></div>
+        <p class="small"><strong>题面信号</strong>：从 $\{1,2,\dots,2n\}$ 任取 $n+1$ 个数，证必有两数之一整除另一数。</p>
+        <p class="small"><strong>怎么构箱</strong>：把每个数写成 $x = 2^t \cdot q$（$q$ 为奇数），按<strong>奇数核心 $q\in\{1,3,\dots,2n-1\}$</strong> 建 $n$ 个箱。</p>
+        <p class="small"><strong>一步破题</strong>：$n+1$ 数入 $n$ 箱必同 $q$，较小 $2^t$ 必整除较大 $2^s$（商恰为 $2$ 的正整数次幂）。</p>
+        <p class="tiny muted" style="margin-top:auto;"><strong>临界反例</strong>：取 $\{n+1,\dots,2n\}$ 共 $n$ 个数，任意两数之比 $&lt;2$，绝无整除！</p>
+      </div>
+
+      <!-- 套路 2 -->
+      <div class="card" style="display:flex; flex-direction:column; gap:1mm; border-color:#fcd34d;">
+        <div class="card-title" style="margin-bottom:0;"><span>套路 2 · 余数同余类（证差/和为倍数）</span><span class="ref-pill ref-worked">A12 {{ref:worked-a:16}}</span></div>
+        <p class="small"><strong>题面信号</strong>：证两数之差或<strong>非空连续子段之和</strong>是 $m$ 的倍数。</p>
+        <p class="small"><strong>怎么构箱</strong>：按 $\bmod\,m$ 余数 $\{0,1,\dots,m-1\}$ 建 $m$ 箱；对连续子段必须构造 <strong>$m+1$ 个前缀和</strong> $s_0=0,\;s_1,\dots,s_m$！</p>
+        <p class="small"><strong>一步破题</strong>：必有 $s_i\equiv s_j\pmod m\;(i&lt;j)$，其差 $s_j-s_i=a_{i+1}+\cdots+a_j$ 即被 $m$ 整除。</p>
+        <p class="tiny muted" style="margin-top:auto;"><strong>高频变式</strong>：证“<strong>和或差</strong>被 $100$ 整除”→ 把余数配成 $\{0\},\{50\},\{r,100-r\}$ 共 $51$ 箱，取 $52$ 数必成！</p>
+      </div>
+
+      <!-- 套路 3 -->
+      <div class="card" style="display:flex; flex-direction:column; gap:1mm; border-color:#fcd34d;">
+        <div class="card-title" style="margin-bottom:0;"><span>套路 3 · 互补配对箱（证两数和固定）</span><span class="ref-pill ref-ppt">PPT4 {{ref:ppt-4:8-11}}</span></div>
+        <p class="small"><strong>题面信号</strong>：从 $\{1,\dots,2n\}$ 取若干数，证存在两数之和等于 $2n+1$（或 $2n$）。</p>
+        <p class="small"><strong>怎么构箱</strong>：把加起来等于目标和的两数绑进同一箱：</p>
+        <p class="small">• 和 $=2n+1$：$\{1,2n\},\{2,2n-1\},\dots,\{n,n+1\}$ 共 <strong>$n$ 箱</strong> $\Rightarrow$ 取 $n+1$ 数即可。</p>
+        <p class="small">• 和 $=2n$：$\{1,2n-1\},\dots,\{n-1,n+1\}$ 配<strong>单身箱 $\{n\},\{2n\}$</strong> 共 <strong>$n+1$ 箱</strong> $\Rightarrow$ 需取 $n+2$ 数！</p>
+        <p class="tiny muted" style="margin-top:auto;"><strong>踩坑</strong>：千万别漏算无法配对的“中点 $n$”与“端点 $2n$”两个单身箱！</p>
+      </div>
+
+      <!-- 套路 4 -->
+      <div class="card" style="display:flex; flex-direction:column; gap:1mm; border-color:#fcd34d;">
+        <div class="card-title" style="margin-bottom:0;"><span>套路 4 · 前缀和平移（证连续和恰好等于 $k$）</span><span class="ref-pill ref-worked">A12a {{ref:worked-a:17}}</span></div>
+        <p class="small"><strong>题面信号</strong>：连续 $D$ 天每天 $\ge 1$ 场、总场数 $\le T$，证存在连续几天<strong>恰好 $k$ 场</strong>（PPT4 例 7：11 周 21 场）。</p>
+        <p class="small"><strong>怎么构箱</strong>：令 $S_i$ 为前 $i$ 天总场数（严格递增！），再平移出 $S_i+k$，两组共 <strong>$2D$ 个数</strong>全落入 $1\text{–}(T+k)$。</p>
+        <p class="small"><strong>一步破题</strong>：只要 $2D &gt; T+k$ 必有两数相等；因同组严格递增，只能跨组相等 $S_j=S_i+k\;(j&gt;i)$！</p>
+        <p class="tiny muted" style="margin-top:auto;"><strong>原题速算</strong>：$D=77,\;T=11\times 12=132,\;k=21 \Rightarrow 154$ 数落进 $1\text{–}153$，必碰撞！</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 15: 模块四(2/3) 鸽巢进阶构箱 ==================== -->
+<section class="sheet theme-m4" data-bookmark="15 鸽巢进阶：彩砖矩形、划分作差与ES">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块四 · 鸽巢与 Ramsey (2/3)</span>
+        <span class="hot-tag">★ 压轴构箱 / 小学外壳备选</span>
+      </div>
+      <h1 class="page-title">鸽巢进阶构箱：彩砖矩形、划分作差与 ES</h1>
+      <p class="banner-sub">四大高难度构箱一次看透：二次鸽巢贴标签、顶层反设逐层作差封死、子集总数比值域、双坐标贴牌</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 15 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT4 {{ref:ppt-4:16-23}}</span>
+        <span class="ref-pill">A12b–A12c {{ref:worked-a:18-19}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片一：3×7 彩砖同色四角矩形 -->
+  <div class="atomic-card">
+    <div class="card-head">
+      <h2>一、$3\times 7$ 彩砖同色四角矩形（PPT 4 例 11 · 二次鸽巢）</h2>
+      <span class="card-badge">小学外壳备选</span>
+    </div>
+    <div class="card-body">
+      <div class="demo-split" style="grid-template-columns:1.08fr 1.15fr;">
+        <div class="stack" style="gap:1.1mm;">
+          <div class="band">
+            <span class="band-tag b1">① 本质</span>
+            <div class="band-content band-essence small">
+              <strong>用两次鸽巢！</strong>第 1 次看<strong>单列</strong>（3 格染 2 色必有 2 格同色），把每列的“(同色行对, 颜色)”做成<strong>特征标签</strong>；第 2 次把 7 列的标签放进 6 个标签箱！
+            </div>
+          </div>
+          <div class="band">
+            <span class="band-tag b3">③ 证明</span>
+            <div class="band-content formula-box small">
+              • 行对有 $\binom{3}{2}=3$ 种：$(1,2),(1,3),(2,3)$；颜色 $2$ 种（红/蓝）$\Rightarrow$ 共 $3\times 2=\mathbf{6}$ 种标签。<br>
+              • $7$ 列产生 $7$ 个标签 $\Rightarrow$ 必有两列同标签 $\Rightarrow$ 同两行同色，四角成矩形！<br>
+              • <strong>6 列临界反例</strong>：列向量 <span class="kbd">RRB, RBR, BRR, BBR, BRB, RBB</span> 恰用尽 6 标签，无矩形！
+            </div>
+          </div>
+        </div>
+
+        <!-- 3x7 彩砖同色矩形 SVG -->
+        <div class="svg-box" style="padding:1.1mm;">
+          <svg viewBox="0 0 318 112" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'PingFang SC','Hiragino Sans GB',sans-serif;">
+            <text x="159" y="10" text-anchor="middle" font-size="8.4" font-weight="800" fill="#78350f">3×7 红蓝彩砖：第 2 列与第 6 列同标签 (1,3)红 → 金框四角同色矩形！</text>
+            <!-- Row labels -->
+            <text x="14" y="31" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">行1</text>
+            <text x="14" y="55" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">行2</text>
+            <text x="14" y="79" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">行3</text>
+            <!-- 7 columns (x=28, 68, 108, 148, 188, 228, 268; w=34, h=20) -->
+            <!-- Col 1: R R B -> (1,2)红 -->
+            <rect x="28" y="18" width="34" height="20" rx="2.5" fill="#f87171" stroke="#b91c1c"/><text x="45" y="31" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">红</text>
+            <rect x="28" y="42" width="34" height="20" rx="2.5" fill="#f87171" stroke="#b91c1c"/><text x="45" y="55" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">红</text>
+            <rect x="28" y="66" width="34" height="20" rx="2.5" fill="#60a5fa" stroke="#1d4ed8"/><text x="45" y="79" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">蓝</text>
+            <text x="45" y="100" text-anchor="middle" font-size="7.2" fill="#475569">(1,2)红</text>
+
+            <!-- Col 2 (HIGHLIGHTED): R B R -> (1,3)红 -->
+            <rect x="68" y="18" width="34" height="20" rx="2.5" fill="#dc2626" stroke="#facc15" stroke-width="2.2"/><text x="85" y="31" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fef08a">红★</text>
+            <rect x="68" y="42" width="34" height="20" rx="2.5" fill="#60a5fa" stroke="#1d4ed8"/><text x="85" y="55" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">蓝</text>
+            <rect x="68" y="66" width="34" height="20" rx="2.5" fill="#dc2626" stroke="#facc15" stroke-width="2.2"/><text x="85" y="79" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fef08a">红★</text>
+            <rect x="65" y="90" width="40" height="14" rx="4" fill="#fef08a" stroke="#b45309"/>
+            <text x="85" y="100" text-anchor="middle" font-size="7.4" font-weight="800" fill="#92400e">(1,3)红</text>
+
+            <!-- Col 3: B R R -> (2,3)红 -->
+            <rect x="108" y="18" width="34" height="20" rx="2.5" fill="#60a5fa" stroke="#1d4ed8"/><text x="125" y="31" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">蓝</text>
+            <rect x="108" y="42" width="34" height="20" rx="2.5" fill="#f87171" stroke="#b91c1c"/><text x="125" y="55" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">红</text>
+            <rect x="108" y="66" width="34" height="20" rx="2.5" fill="#f87171" stroke="#b91c1c"/><text x="125" y="79" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">红</text>
+            <text x="125" y="100" text-anchor="middle" font-size="7.2" fill="#475569">(2,3)红</text>
+
+            <!-- Col 4: B B R -> (1,2)蓝 -->
+            <rect x="148" y="18" width="34" height="20" rx="2.5" fill="#60a5fa" stroke="#1d4ed8"/><text x="165" y="31" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">蓝</text>
+            <rect x="148" y="42" width="34" height="20" rx="2.5" fill="#60a5fa" stroke="#1d4ed8"/><text x="165" y="55" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">蓝</text>
+            <rect x="148" y="66" width="34" height="20" rx="2.5" fill="#f87171" stroke="#b91c1c"/><text x="165" y="79" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">红</text>
+            <text x="165" y="100" text-anchor="middle" font-size="7.2" fill="#475569">(1,2)蓝</text>
+
+            <!-- Col 5: B R B -> (1,3)蓝 -->
+            <rect x="188" y="18" width="34" height="20" rx="2.5" fill="#60a5fa" stroke="#1d4ed8"/><text x="205" y="31" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">蓝</text>
+            <rect x="188" y="42" width="34" height="20" rx="2.5" fill="#f87171" stroke="#b91c1c"/><text x="205" y="55" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">红</text>
+            <rect x="188" y="66" width="34" height="20" rx="2.5" fill="#60a5fa" stroke="#1d4ed8"/><text x="205" y="79" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">蓝</text>
+            <text x="205" y="100" text-anchor="middle" font-size="7.2" fill="#475569">(1,3)蓝</text>
+
+            <!-- Col 6 (HIGHLIGHTED): R B R -> (1,3)红 -->
+            <rect x="228" y="18" width="34" height="20" rx="2.5" fill="#dc2626" stroke="#facc15" stroke-width="2.2"/><text x="245" y="31" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fef08a">红★</text>
+            <rect x="228" y="42" width="34" height="20" rx="2.5" fill="#60a5fa" stroke="#1d4ed8"/><text x="245" y="55" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">蓝</text>
+            <rect x="228" y="66" width="34" height="20" rx="2.5" fill="#dc2626" stroke="#facc15" stroke-width="2.2"/><text x="245" y="79" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fef08a">红★</text>
+            <rect x="225" y="90" width="40" height="14" rx="4" fill="#fef08a" stroke="#b45309"/>
+            <text x="245" y="100" text-anchor="middle" font-size="7.4" font-weight="800" fill="#92400e">(1,3)红</text>
+
+            <!-- Col 7: R B B -> (2,3)蓝 -->
+            <rect x="268" y="18" width="34" height="20" rx="2.5" fill="#f87171" stroke="#b91c1c"/><text x="285" y="31" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">红</text>
+            <rect x="268" y="42" width="34" height="20" rx="2.5" fill="#60a5fa" stroke="#1d4ed8"/><text x="285" y="55" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">蓝</text>
+            <rect x="268" y="66" width="34" height="20" rx="2.5" fill="#60a5fa" stroke="#1d4ed8"/><text x="285" y="79" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">蓝</text>
+            <text x="285" y="100" text-anchor="middle" font-size="7.2" fill="#475569">(2,3)蓝</text>
+
+            <!-- Dashed gold rectangle connecting the 4 corners -->
+            <rect x="85" y="28" width="160" height="48" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="4 2.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片二：二/三划分同组和 x+y=z（逐层作差封死逻辑） -->
+  <div class="atomic-card">
+    <div class="card-head">
+      <h2>二、二/三划分同组和 $x+y=z$（Schur 逐层作差封死逻辑）</h2>
+      <span class="card-badge">PPT4 例 9 &amp; 推广 A12c</span>
+    </div>
+    <div class="card-body">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence small">
+          <strong>只在最顶层写一次总反设</strong>：“所有部分内部均无 $x+y=z$（即同部两数之差绝不能落回本部）”。每轮抽最大部并<strong>减去最小元作差</strong>，因 $(a_p-a_1)-(a_q-a_1)=a_p-a_q$ 自动抵消，每下一层就<strong>多封死一个部分</strong>，最后一步无部可入即矛盾！
+        </div>
+      </div>
+
+      <!-- 逐层作差封死双流程图 SVG -->
+      <div class="svg-box" style="padding:1.2mm;">
+        <svg viewBox="0 0 680 112" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'PingFang SC','Hiragino Sans GB',sans-serif;">
+          <defs>
+            <marker id="m4-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L8.5 5 L0 8.5 z" fill="#b45309"/></marker>
+          </defs>
+          <!-- Top banner: single global assumption -->
+          <rect x="4" y="2" width="672" height="20" rx="5" fill="#78350f"/>
+          <text x="340" y="15" text-anchor="middle" font-size="8.6" font-weight="800" fill="#fef3c7">唯一顶层反设：每个部分 Pᵢ 内部均无 x+y=z（允许 x=y） ⇔ 同部任意两数之差绝不落回本部</text>
+
+          <!-- LEFT: 2-partition N=5 -->
+          <rect x="4" y="26" width="246" height="83" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+          <text x="12" y="39" font-size="8.5" font-weight="800" fill="#92400e">二划分 N=5（PPT4 例 9：1–5 分两组）</text>
+
+          <rect x="10" y="46" width="66" height="55" rx="4" fill="#fff" stroke="#fbbf24"/>
+          <text x="43" y="59" text-anchor="middle" font-size="7.8" font-weight="800" fill="#92400e">⌈5/2⌉ = 3</text>
+          <text x="43" y="72" text-anchor="middle" font-size="7.6" fill="#334155">P₁ 取递增</text>
+          <text x="43" y="84" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1e293b">a₁ &lt; a₂ &lt; a₃</text>
+          <text x="43" y="96" text-anchor="middle" font-size="7.2" fill="#64748b">减 a₁ 作差</text>
+
+          <line x1="76" y1="73" x2="88" y2="73" stroke="#b45309" stroke-width="1.4" marker-end="url(#m4-arr)"/>
+
+          <rect x="90" y="46" width="76" height="55" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+          <text x="128" y="58" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b45309">封死 P₁ !</text>
+          <text x="128" y="70" text-anchor="middle" font-size="7.5" fill="#1e293b">b₁=a₂−a₁</text>
+          <text x="128" y="81" text-anchor="middle" font-size="7.5" fill="#1e293b">b₂=a₃−a₁</text>
+          <text x="128" y="95" text-anchor="middle" font-size="7.5" font-weight="800" fill="#dc2626">∉ P₁ ⇒ 全入 P₂</text>
+
+          <line x1="166" y1="73" x2="178" y2="73" stroke="#b45309" stroke-width="1.4" marker-end="url(#m4-arr)"/>
+
+          <rect x="180" y="46" width="64" height="55" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="212" y="59" text-anchor="middle" font-size="7.8" font-weight="800" fill="#991b1b">再作差 c₁</text>
+          <text x="212" y="72" text-anchor="middle" font-size="7.3" fill="#7f1d1d">=b₂−b₁</text>
+          <text x="212" y="83" text-anchor="middle" font-size="7.3" fill="#7f1d1d">=a₃−a₂</text>
+          <text x="212" y="96" text-anchor="middle" font-size="7.8" font-weight="800" fill="#dc2626">∉P₁,P₂ 矛盾!</text>
+
+          <!-- RIGHT: 3-partition N=16 -->
+          <rect x="258" y="26" width="418" height="83" rx="6" fill="#fff7ed" stroke="#ea580c"/>
+          <text x="266" y="39" font-size="8.5" font-weight="800" fill="#9a3412">三划分 N=16（A12c：1–16 分三组 · 与 R(3,3,3;2)=17 同构）</text>
+
+          <rect x="264" y="46" width="84" height="55" rx="4" fill="#fff" stroke="#fb923c"/>
+          <text x="306" y="58" text-anchor="middle" font-size="7.8" font-weight="800" fill="#9a3412">⌈16/3⌉ = 6</text>
+          <text x="306" y="71" text-anchor="middle" font-size="7.5" fill="#1e293b">P₁ 取 a₁&lt;…&lt;a₆</text>
+          <text x="306" y="83" text-anchor="middle" font-size="7.4" fill="#334155">bᵢ = aᵢ₊₁−a₁</text>
+          <text x="306" y="96" text-anchor="middle" font-size="7.5" font-weight="800" fill="#c2410c">5个数 ∉ P₁</text>
+
+          <line x1="348" y1="73" x2="360" y2="73" stroke="#ea580c" stroke-width="1.4" marker-end="url(#m4-arr)"/>
+
+          <rect x="362" y="46" width="94" height="55" rx="4" fill="#ffedd5" stroke="#ea580c"/>
+          <text x="409" y="58" text-anchor="middle" font-size="7.8" font-weight="800" fill="#9a3412">落 P₂∪P₃: ⌈5/2⌉=3</text>
+          <text x="409" y="71" text-anchor="middle" font-size="7.5" fill="#1e293b">P₂ 取 b₁'&lt;b₂'&lt;b₃'</text>
+          <text x="409" y="83" text-anchor="middle" font-size="7.4" fill="#334155">c₁=b₂'−b₁', c₂=b₃'−b₁'</text>
+          <text x="409" y="96" text-anchor="middle" font-size="7.5" font-weight="800" fill="#c2410c">a₁抵消 ⇒ ∉P₁∪P₂</text>
+
+          <line x1="456" y1="73" x2="468" y2="73" stroke="#ea580c" stroke-width="1.4" marker-end="url(#m4-arr)"/>
+
+          <rect x="470" y="46" width="90" height="55" rx="4" fill="#fed7aa" stroke="#ea580c"/>
+          <text x="515" y="58" text-anchor="middle" font-size="7.8" font-weight="800" fill="#9a3412">全被迫入 P₃ !</text>
+          <text x="515" y="72" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e293b">c₁ &lt; c₂ ∈ P₃</text>
+          <text x="515" y="84" text-anchor="middle" font-size="7.4" fill="#334155">令 d₁ = c₂ − c₁</text>
+          <text x="515" y="96" text-anchor="middle" font-size="7.3" fill="#7c2d12">=b₃'−b₂'=aᵢ−aⱼ</text>
+
+          <line x1="560" y1="73" x2="572" y2="73" stroke="#dc2626" stroke-width="1.5" marker-end="url(#m4-arr)"/>
+
+          <rect x="574" y="46" width="96" height="55" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+          <text x="622" y="61" text-anchor="middle" font-size="8.2" font-weight="800" fill="#991b1b">d₁ 封死三部!</text>
+          <text x="622" y="75" text-anchor="middle" font-size="7.5" fill="#7f1d1d">d₁∉P₃, ∉P₂, ∉P₁</text>
+          <text x="622" y="90" text-anchor="middle" font-size="8.4" font-weight="800" fill="#dc2626">无部可入 矛盾!</text>
+        </svg>
+      </div>
+
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>踩坑：</strong>不要在每一层重复写“再反设”！展开 $c_1=b_2'-b_1'=(a_p-a_1)-(a_q-a_1)=a_p-a_q$ 是它<strong>同时封死 $P_1$ 与 $P_2$</strong> 的灵魂一步，考试必须写出这行抵消！</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-ppt">PPT4 {{ref:ppt-4:16-17}}</span>
+          <span class="ref-pill ref-worked">A12c {{ref:worked-a:19}}</span>
+          <span class="ref-pill ref-quick">三色Ramsey {{ref:quick:16}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部双卡：子集和相等 + Erdős–Szekeres -->
+  <div class="grid-2 grow">
+    <!-- 左卡：子集和相等 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>三、不同子集的和相等</h2>
+        <span class="card-badge">子集数 &gt; 和的取值数</span>
+      </div>
+      <div class="card-body" style="flex:1;">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence small">
+            <strong>鸽子 = 全部非空子集</strong>（$2^k-1$ 个，指数爆炸！），<strong>巢 = 子集和的可能值域</strong>（仅线性增长）。只要 $2^k-1 &gt; S_{\max}-S_{\min}+1$，必有两个不同子集 $A\ne B$ 的元素和相等！
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b4">④ 20秒例</span>
+          <div class="band-content demo-box small p-gap">
+            <p><strong>经典例</strong>：从 $\{1,2,\dots,100\}$ 任取 $10$ 个互异整数，证存在两个<strong>不相交</strong>的非空子集和相等。</p>
+            <p>• 非空子集数：$2^{10}-1 = \mathbf{1023}$ 个（或去掉全集剩 $1022$ 个）。</p>
+            <p>• 子集和范围：最小 $1$，最大 $\le 91+92+\cdots+100 = \mathbf{955} &lt; 1023$。</p>
+            <p>• 鸽巢得 $A\ne B$ 和相等；再令 $A'=A\setminus(A\cap B),\;B'=B\setminus(A\cap B)$，<strong>同时删去公共项</strong>即得两不相交非空子集！</p>
+          </div>
+        </div>
+        <div class="pitfall-bar" style="margin-top:auto;">
+          <div class="pitfall-text"><strong>踩坑：</strong>若题目要求“<strong>不相交</strong>”，千万别忘记最后补上“同时删去 $A\cap B$”这一句！</div>
+          <div class="ref-row">
+            <span class="ref-pill ref-ppt">PPT4 {{ref:ppt-4:19-20}}</span>
+            <span class="ref-pill ref-book">教材 {{ref:course-book:148}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右卡：Erdős–Szekeres 定理 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>四、Erdős–Szekeres 单调子序列</h2>
+        <span class="card-badge">双坐标构箱</span>
+      </div>
+      <div class="card-body" style="flex:1;">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence small">
+            任意 $mn+1$ 个互异实数排成一列，必含长 $m+1$ 的<strong>递增</strong>子序列，或长 $n+1$ 的<strong>递减</strong>子序列。妙招：给每项 $x_i$ 贴一张二维标签 $(a_i,b_i)$！
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b4">④ 20秒证</span>
+          <div class="band-content demo-box small p-gap">
+            <p>• 令 $a_i=$ 以 $x_i$ 结尾的最长递增子序列长，$b_i=$ 以 $x_i$ 结尾的最长递减子序列长。</p>
+            <p>• <strong>反设</strong>结论不成立：则每项都有 $1\le a_i\le m,\;1\le b_i\le n$，标签箱仅 $mn$ 种。</p>
+            <p>• 共有 $mn+1$ 项 $\implies$ 必存在 $i &lt; j$ 贴了<strong>完全相同的标签</strong> $(a_i,b_i)=(a_j,b_j)$。</p>
+            <p>• 但 $x_i\ne x_j$：若 $x_i&lt;x_j$ 可把 $x_j$ 接在 $x_i$ 后得 $a_j\ge a_i+1$；若 $x_i&gt;x_j$ 同理 $b_j\ge b_i+1$，均矛盾！</p>
+          </div>
+        </div>
+        <div class="pitfall-bar" style="margin-top:auto;">
+          <div class="pitfall-text"><strong>临界反例</strong>：$mn$ 个数不够！把 $m$ 段各长 $n$ 的递减段按递增块排（如 $m=n=2$ 取 <span class="kbd">2,1,4,3</span>），最长增/减均仅 $2$。</div>
+          <div class="ref-row">
+            <span class="ref-pill ref-ppt">PPT4 {{ref:ppt-4:22-23}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 16: 模块四(3/3) Ramsey 数全景 ==================== -->
+<section class="sheet theme-m4" data-bookmark="16 Ramsey数全景与K5/K8反例图">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块四 · 鸽巢与 Ramsey (3/3)</span>
+        <span class="hot-tag">★ 证上界 + 画反例双拿满分</span>
+      </div>
+      <h1 class="page-title">Ramsey 数全景：定点上界、奇偶改进与反例图</h1>
+      <p class="banner-sub">证 $R(p,q)=M$ 永远写两段：① $M$ 点定点鸽巢必出团（上界）；② 画 $M-1$ 点红蓝图无团（下界）！</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 16 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT4 {{ref:ppt-4:24-47}}</span>
+        <span class="ref-pill">A13–A14 {{ref:worked-a:20-21}}</span>
+        <span class="ref-pill">天大6 {{ref:tju-6:3-8}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部总卡：图论翻译与递推上界 -->
+  <div class="atomic-card">
+    <div class="card-head">
+      <h2>一、完全图双色翻译、基例与递推上界（含握手奇偶强化）</h2>
+      <span class="card-badge">核心框架</span>
+    </div>
+    <div class="card-body">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence small">
+          人 = 完全图 $K_N$ 的顶点，彼此熟悉/陌生 = 每条边染<strong>红/蓝</strong>。$R(p,q)$ 是保证任意红蓝二染色的 $K_N$ 必含<strong>红色 $K_p$</strong>（$p$ 人互熟）或<strong>蓝色 $K_q$</strong>（$q$ 人互生）的<strong>最小顶点数</strong>。
+        </div>
+      </div>
+      <div class="band">
+        <span class="band-tag b3">③ 公式</span>
+        <div class="band-content formula-box small">
+          <div class="grid-3" style="gap:2mm;">
+            <div>
+              <div class="bold tiny" style="color:#92400e;">基例与对称</div>
+              <div>$R(2,q)=q,\;\;R(p,2)=p$</div>
+              <div>$R(p,q)=R(q,p)$</div>
+            </div>
+            <div>
+              <div class="bold tiny" style="color:#92400e;">递推上界与二项式界</div>
+              <div>$R(p,q)\le R(p-1,q)+R(p,q-1)$</div>
+              <div>$R(p,q)\le\binom{p+q-2}{p-1}$</div>
+            </div>
+            <div style="background:#fef3c7; border-radius:1.2mm; padding:0.6mm 1.4mm;">
+              <div class="bold tiny" style="color:#b45309;">★ 奇偶强化（必考！）</div>
+              <div>若 $R(p-1,q)$ 与 $R(p,q-1)$ <strong>同为偶数</strong>：</div>
+              <div class="bold" style="color:#991b1b;">$R(p,q)\le R(p-1,q)+R(p,q-1)-1$</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中部双卡：R(3,3)=6 + K5 SVG  &  R(3,4)=9 + K8 SVG -->
+  <div class="grid-2">
+    <!-- 左：R(3,3)=6 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>二、$R(3,3)=6$（六人互熟/互生）</h2>
+        <span class="card-badge">定点法 + $K_5$ 反例</span>
+      </div>
+      <div class="card-body">
+        <div class="demo-box small p-gap">
+          <p><strong>① 上界 $\le 6$（定点鸽巢）</strong>：在 $K_6$ 中固定一点 $v$，连出 $5$ 条边染 $2$ 色 $\Rightarrow$ 至少 $\lceil 5/2\rceil=3$ 条同色（不妨红边连 $u_1,u_2,u_3$）。若 $u_1,u_2,u_3$ 间有红边，与 $v$ 成<strong>红 $\triangle$</strong>；否则三边全蓝，成<strong>蓝 $\triangle$</strong>。</p>
+          <p><strong>② 下界 $&gt;5$（构造 $K_5$）</strong>：外圈五边形染红，内部五角星染蓝——红图蓝图同构于 $C_5$，均不含三角形！</p>
+        </div>
+        <!-- K5 红蓝五环反例 SVG -->
+        <div class="svg-box" style="padding:1mm;">
+          <svg viewBox="0 0 280 120" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'PingFang SC','Hiragino Sans GB',sans-serif;">
+            <!-- Pentagon vertices centered at (78, 62), R=44 -->
+            <!-- 0:(78,18), 1:(119.8,48.4), 2:(103.9,97.6), 3:(52.1,97.6), 4:(36.2,48.4) -->
+            <!-- Blue inner star edges -->
+            <polygon points="78,18 103.9,97.6 36.2,48.4 119.8,48.4 52.1,97.6" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 2"/>
+            <!-- Red outer pentagon edges -->
+            <polygon points="78,18 119.8,48.4 103.9,97.6 52.1,97.6 36.2,48.4" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+            <!-- Vertices -->
+            <circle cx="78" cy="18" r="7.5" fill="#0f172a"/><text x="78" y="21" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">0</text>
+            <circle cx="119.8" cy="48.4" r="7.5" fill="#0f172a"/><text x="119.8" y="51.4" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">1</text>
+            <circle cx="103.9" cy="97.6" r="7.5" fill="#0f172a"/><text x="103.9" y="100.6" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">2</text>
+            <circle cx="52.1" cy="97.6" r="7.5" fill="#0f172a"/><text x="52.1" y="100.6" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">3</text>
+            <circle cx="36.2" cy="48.4" r="7.5" fill="#0f172a"/><text x="36.2" y="51.4" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">4</text>
+
+            <!-- Legend / explanation right -->
+            <rect x="142" y="14" width="132" height="92" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+            <text x="150" y="30" font-size="8.6" font-weight="800" fill="#78350f">K₅ 反例图（5点无单色△）</text>
+            <line x1="150" y1="45" x2="174" y2="45" stroke="#dc2626" stroke-width="2.6"/>
+            <text x="180" y="48" font-size="8" font-weight="700" fill="#991b1b">红边：外圈五环 C₅</text>
+            <line x1="150" y1="63" x2="174" y2="63" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 2"/>
+            <text x="180" y="66" font-size="8" font-weight="700" fill="#1e3a8a">蓝边：内五角星 C₅</text>
+            <text x="150" y="84" font-size="7.6" fill="#334155">红蓝各自最短圈长 = 5 &gt; 3</text>
+            <text x="150" y="98" font-size="8.2" font-weight="800" fill="#b45309">⇒ 无红△、无蓝△，R(3,3)=6</text>
+          </svg>
+        </div>
+        <div class="ref-row" style="justify-content:flex-end;">
+          <span class="ref-pill ref-ppt">PPT4 {{ref:ppt-4:24-26}}</span>
+          <span class="ref-pill ref-worked">A13 {{ref:worked-a:20}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：R(3,4)=9 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>三、$R(3,4)=9$（奇偶改进 + $K_8$）</h2>
+        <span class="card-badge">高频压轴证明</span>
+      </div>
+      <div class="card-body">
+        <div class="demo-box small p-gap">
+          <p><strong>① 上界 $\le 9$（握手反证）</strong>：反设 $K_9$ 无红 $K_3$ 且无蓝 $K_4$。若某点红度 $\ge 4$，这 4 点互蓝成蓝 $K_4$；若红度 $\le 2$，蓝度 $\ge 6=R(3,3)$，必出红 $\triangle$ 或蓝 $\triangle$（拼原点成蓝 $K_4$）。故 9 点红度全 $=3$，红度和 $9\times 3=\mathbf{27}$ 为奇数，违背握手定理！</p>
+          <p><strong>② 下界 $&gt;8$（构造 $K_8$）</strong>：顶点 $0\text{–}7$，红边连<strong>环邻($\pm 1$)与对径($+4$)</strong>（其余全蓝）。</p>
+        </div>
+        <!-- K8 红蓝八点反例 SVG -->
+        <div class="svg-box" style="padding:1mm;">
+          <svg viewBox="0 0 280 120" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'PingFang SC','Hiragino Sans GB',sans-serif;">
+            <!-- Octagon centered at (74, 60), R=46 -->
+            <!-- 0:(74,14), 1:(106.5,27.5), 2:(120,60), 3:(106.5,92.5), 4:(74,106), 5:(41.5,92.5), 6:(28,60), 7:(41.5,27.5) -->
+            <!-- Representative faint blue chords (diff 2 and 3) -->
+            <g stroke="#93c5fd" stroke-width="1" opacity="0.85">
+              <line x1="74" y1="14" x2="120" y2="60"/><line x1="106.5" y1="27.5" x2="106.5" y2="92.5"/>
+              <line x1="120" y1="60" x2="74" y2="106"/><line x1="106.5" y1="92.5" x2="41.5" y2="92.5"/>
+              <line x1="74" y1="106" x2="28" y2="60"/><line x1="41.5" y1="92.5" x2="41.5" y2="27.5"/>
+              <line x1="28" y1="60" x2="74" y2="14"/><line x1="41.5" y1="27.5" x2="106.5" y2="27.5"/>
+              <line x1="74" y1="14" x2="106.5" y2="92.5"/><line x1="74" y1="14" x2="41.5" y2="92.5"/>
+              <line x1="120" y1="60" x2="41.5" y2="27.5"/><line x1="120" y1="60" x2="41.5" y2="92.5"/>
+              <line x1="74" y1="106" x2="106.5" y2="27.5"/><line x1="74" y1="106" x2="41.5" y2="27.5"/>
+              <line x1="28" y1="60" x2="106.5" y2="27.5"/><line x1="28" y1="60" x2="106.5" y2="92.5"/>
+            </g>
+            <!-- Red edges: outer 8-cycle + 4 diameters -->
+            <polygon points="74,14 106.5,27.5 120,60 106.5,92.5 74,106 41.5,92.5 28,60 41.5,27.5" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+            <g stroke="#dc2626" stroke-width="2">
+              <line x1="74" y1="14" x2="74" y2="106"/>
+              <line x1="106.5" y1="27.5" x2="41.5" y2="92.5"/>
+              <line x1="120" y1="60" x2="28" y2="60"/>
+              <line x1="106.5" y1="92.5" x2="41.5" y2="27.5"/>
+            </g>
+            <!-- Vertices 0..7 -->
+            <circle cx="74" cy="14" r="6.5" fill="#0f172a"/><text x="74" y="16.8" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">0</text>
+            <circle cx="106.5" cy="27.5" r="6.5" fill="#0f172a"/><text x="106.5" y="30.3" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">1</text>
+            <circle cx="120" cy="60" r="6.5" fill="#0f172a"/><text x="120" y="62.8" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">2</text>
+            <circle cx="106.5" cy="92.5" r="6.5" fill="#0f172a"/><text x="106.5" y="95.3" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">3</text>
+            <circle cx="74" cy="106" r="6.5" fill="#0f172a"/><text x="74" y="108.8" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">4</text>
+            <circle cx="41.5" cy="92.5" r="6.5" fill="#0f172a"/><text x="41.5" y="95.3" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">5</text>
+            <circle cx="28" cy="60" r="6.5" fill="#0f172a"/><text x="28" y="62.8" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">6</text>
+            <circle cx="41.5" cy="27.5" r="6.5" fill="#0f172a"/><text x="41.5" y="30.3" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">7</text>
+
+            <!-- Right explanation -->
+            <rect x="138" y="10" width="138" height="100" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+            <text x="145" y="25" font-size="8.4" font-weight="800" fill="#78350f">K₈ 反例（步长 ±1, 4 染红）</text>
+            <text x="145" y="40" font-size="7.6" fill="#991b1b" font-weight="700">• 无红△：±1,4 任两步之和</text>
+            <text x="145" y="51" font-size="7.6" fill="#334155">  在 mod 8 下永不落入 {±1,4}</text>
+            <text x="145" y="66" font-size="7.6" fill="#1e3a8a" font-weight="700">• 无蓝 K₄：八环取 4 点互不</text>
+            <text x="145" y="77" font-size="7.6" fill="#334155">  邻只能全偶{0,2,4,6}或全奇,</text>
+            <text x="145" y="88" font-size="7.6" fill="#334155">  但对径 (0,4),(2,6) 为红边!</text>
+            <text x="145" y="102" font-size="8" font-weight="800" fill="#b45309">⇒ 必须加 4 条红对径弦!</text>
+          </svg>
+        </div>
+        <div class="ref-row" style="justify-content:flex-end;">
+          <span class="ref-pill ref-ppt">PPT4 {{ref:ppt-4:37-38}}</span>
+          <span class="ref-pill ref-worked">A14 {{ref:worked-a:21}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部：扩展证明 + 常用 Ramsey 数速查表 -->
+  <div class="grid-2-wide grow">
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>四、高频扩展：$R(3,5)\le 14$ 与 $R(3,3,3;2)=17$</h2>
+        <span class="card-badge">定点法直接迁移</span>
+      </div>
+      <div class="card-body" style="flex:1;">
+        <div class="small p-gap" style="flex:1;">
+          <p><strong>1. 证 $R(3,5)\le 14$（A14 变式2 / PPT4 p.39）</strong>：由递推直接得 $R(3,5)\le R(2,5)+R(3,4)=5+9=\mathbf{14}$。手写定点法：14 点固定 $v$，若红度 $\ge 5$，邻点间有红边出红 $\triangle$，否则成蓝 $K_5$；若红度 $\le 4$，则蓝度 $\ge 9=R(3,4)$，蓝邻点出红 $\triangle$ 或蓝 $K_4$（拼 $v$ 成蓝 $K_5$）。</p>
+          <p><strong>2. 证三色 $R(3,3,3;2)\le 17$（PPT4 p.46–47）</strong>：17 点固定 $v$，连出 $16$ 边染红/蓝/绿 3 色 $\Rightarrow$ 至少 $\lceil 16/3\rceil=6$ 条同色（不妨绿边连 6 点）。若 6 点间有绿边即成绿 $\triangle$；否则 6 点间全为红蓝 2 色，由 $R(3,3)=6$ 必出红或蓝 $\triangle$！（恰好与 {{ref:quick:15}} 的 $1\text{–}16$ 三划分同构！）</p>
+        </div>
+        <div class="pitfall-bar">
+          <div class="pitfall-text"><strong>踩坑警报：</strong>考 $R(3,4)=9$ 时，若只写递推 $4+6=10$ 会扣分！必须写出<strong>“9 点全 3 度 → 度数和 27 奇数矛盾”</strong>，且画 $K_8$ 反例时<strong>千万别忘 4 条红色对径弦</strong>！</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-soft" style="display:flex; flex-direction:column; gap:1.2mm;">
+      <div class="card-title" style="margin-bottom:0;">
+        <span>常用 Ramsey 数速查表</span>
+        <span class="ref-pill ref-book">天大6 {{ref:tju-6:6-8}}</span>
+      </div>
+      <table class="compact-table" style="font-size:7.6pt;">
+        <thead>
+          <tr><th>Ramsey 数</th><th class="ctr">精确值</th><th>关键证明手段</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$R(2,q)$</td><td class="ctr"><strong>$q$</strong></td><td>全蓝即 $K_q$，反例 $K_{q-1}$ 全蓝</td></tr>
+          <tr class="row-hl"><td>$R(3,3)$</td><td class="ctr"><strong>$6$</strong></td><td>定点 $\lceil 5/2\rceil=3$；反例 $K_5$ 双五环</td></tr>
+          <tr class="row-hl"><td>$R(3,4)$</td><td class="ctr"><strong>$9$</strong></td><td>奇偶改进 $4+6-1$；反例 $K_8$ 步长 $\pm 1,4$</td></tr>
+          <tr><td>$R(3,5)$</td><td class="ctr"><strong>$14$</strong></td><td>递推 $5+9=14$（反例 13 点循环图）</td></tr>
+          <tr><td>$R(4,4)$</td><td class="ctr"><strong>$18$</strong></td><td>递推 $9+9=18$（反例 17 点 Paley 图）</td></tr>
+          <tr class="row-hl"><td>$R(3,3,3;2)$</td><td class="ctr"><strong>$17$</strong></td><td>$\lceil 16/3\rceil=6=R(3,3)$；同构于三划分</td></tr>
+        </tbody>
+      </table>
+      <div class="ref-row" style="margin-top:auto; justify-content:flex-end;">
+        <span class="ref-pill ref-ppt">PPT4 {{ref:ppt-4:39-47}}</span>
+        <span class="ref-pill ref-book">教材 {{ref:course-book:155-161}}</span>
+      </div>
+    </div>
+  </div>
+</section>

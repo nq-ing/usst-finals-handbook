@@ -1,0 +1,1600 @@
+<!-- ==================== PAGE 1: 全科知识网络全景图 ==================== -->
+<section class="sheet theme-overview" data-bookmark="01 全科知识网络全景图">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">考场全景总览</span>
+        <span class="hot-tag">USST 12000431 · 纸质开卷 · 约10题 100分</span>
+      </div>
+      <h1 class="page-title">组合数学全科知识网络全景图</h1>
+      <p class="banner-sub">先看清四大模块怎么连在一起、哪一块是 11/24 纪要点名保底 3+ 题的红区，考场翻书 3 秒直达</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 01 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">30秒速判 {{ref:quick:2}}</span>
+        <span class="ref-pill">纪要例题 {{ref:worked-b:1}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 高信息量内联 SVG 全科知识依赖导图 -->
+  <div class="svg-box" style="padding: 1.8mm 1.6mm 1.2mm;">
+    <svg viewBox="0 0 700 398" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;">
+      <defs>
+        <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/>
+        </marker>
+        <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#be123c"/>
+        </marker>
+        <linearGradient id="hubGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0c1f3d"/>
+          <stop offset="100%" stop-color="#1d3f72"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 背景浅分区底板 -->
+      <rect x="4" y="4" width="692" height="390" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+      <!-- 模块间依赖虚线连线（先画在底层） -->
+      <!-- M1 -> M2 -->
+      <path d="M 272 78 C 330 50, 370 50, 424 78" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+      <rect x="303" y="42" width="94" height="17" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="350" y="53.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">球盒/隔板 → OGF</text>
+
+      <!-- M1 -> M3 -->
+      <path d="M 135 174 L 135 210" fill="none" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+      <rect x="52" y="182" width="166" height="17" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="0.8"/>
+      <text x="135" y="193.5" text-anchor="middle" font-size="9" font-weight="700" fill="#9f1239">补集/捆绑/插空 → 容斥与禁位</text>
+
+      <!-- M2 <-> M3 -->
+      <path d="M 424 222 L 378 242" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+      <!-- M2 -> M4 -->
+      <path d="M 562 174 L 562 216" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+      <rect x="498" y="184" width="128" height="17" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="562" y="195.5" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">递推上界 → Ramsey 界</text>
+
+      <!-- 中心枢纽 -->
+      <rect x="284" y="156" width="132" height="58" rx="10" fill="url(#hubGrad)" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="350" y="177" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">组合数学核心</text>
+      <text x="350" y="193" text-anchor="middle" font-size="9.3" fill="#dbeafe">计数 · 生成 · 排除 · 存在</text>
+      <text x="350" y="206" text-anchor="middle" font-size="8.5" fill="#fde047" font-weight="700">四大模块 · 全卷约 10 题</text>
+
+      <!-- 主辐射线 -->
+      <line x1="284" y1="170" x2="262" y2="152" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="416" y1="170" x2="438" y2="152" stroke="#0f766e" stroke-width="2"/>
+      <line x1="284" y1="200" x2="264" y2="218" stroke="#9f1239" stroke-width="2.4"/>
+      <line x1="416" y1="200" x2="438" y2="218" stroke="#b45309" stroke-width="2"/>
+
+      <!-- 模块一：左上 Cobalt Blue -->
+      <rect x="14" y="14" width="258" height="160" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+      <rect x="14" y="14" width="258" height="27" rx="8" fill="#1d4ed8"/>
+      <rect x="14" y="30" width="258" height="11" fill="#1d4ed8"/>
+      <text x="24" y="32" font-size="11.2" font-weight="800" fill="#ffffff">模块一 · 基础计数与双射</text>
+      <rect x="195" y="19.5" width="70" height="16" rx="8" fill="rgba(255,255,255,0.22)"/>
+      <text x="230" y="30.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffffff">速查 {{ref:quick:3-5}}</text>
+
+      <rect x="22" y="48" width="242" height="36" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="29" y="62" font-size="9.8" font-weight="800" fill="#1e3a8a">① 计数法则 · 球盒十二象限（{{ref:quick:3}}）</text>
+      <text x="29" y="76" font-size="8.6" fill="#334155">加乘/补集/余数分类 · 九人六入口隔板 · 多重集</text>
+
+      <rect x="22" y="89" width="242" height="36" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="29" y="103" font-size="9.8" font-weight="800" fill="#1e3a8a">② 格路反射法 &amp; Catalan 数（{{ref:quick:4}}）</text>
+      <text x="29" y="117" font-size="8.6" fill="#334155">首次碰坏线翻转双射 · 触线 vs 严禁接触</text>
+
+      <rect x="22" y="130" width="242" height="36" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="29" y="144" font-size="9.8" font-weight="800" fill="#1e3a8a">③ Prüfer 编号树 &amp; 字典序（{{ref:quick:5}}）</text>
+      <text x="29" y="158" font-size="8.6" fill="#334155">Cayley n^(n-2) 编解码 · 下一排列 · 康托排名</text>
+
+      <!-- 模块二：右上 Emerald Teal -->
+      <rect x="428" y="14" width="258" height="160" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+      <rect x="428" y="14" width="258" height="27" rx="8" fill="#0f766e"/>
+      <rect x="428" y="30" width="258" height="11" fill="#0f766e"/>
+      <text x="438" y="32" font-size="11.2" font-weight="800" fill="#ffffff">模块二 · 母函数与递推</text>
+      <rect x="609" y="19.5" width="70" height="16" rx="8" fill="rgba(255,255,255,0.22)"/>
+      <text x="644" y="30.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffffff">速查 {{ref:quick:6-8}}</text>
+
+      <rect x="436" y="48" width="242" height="36" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+      <text x="443" y="62" font-size="9.8" font-weight="800" fill="#115e59">① 普通母函数 OGF 建模（{{ref:quick:6}}）</text>
+      <text x="443" y="76" font-size="8.6" fill="#334155">加=或 乘=且 · 上下界/奇偶/骰子/硬币因子</text>
+
+      <rect x="436" y="89" width="242" height="36" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+      <text x="443" y="103" font-size="9.8" font-weight="800" fill="#115e59">② 展开提系数 &amp; EGF 防身（{{ref:quick:7}}）</text>
+      <text x="443" y="117" font-size="8.6" fill="#334155">负二项/部分分式/移位求导 · 有序标号用 EGF</text>
+
+      <rect x="436" y="130" width="242" height="36" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+      <text x="443" y="144" font-size="9.8" font-weight="800" fill="#115e59">③ 递推建模与三大解法（{{ref:quick:8}}）</text>
+      <text x="443" y="158" font-size="8.6" fill="#334155">拆末步/双状态奇偶5 · 特征根 · 母函数5步法</text>
+
+      <!-- 模块三：左下 Crimson — HIGHEST WEIGHT (加宽醒目红框) -->
+      <rect x="14" y="212" width="376" height="174" rx="8" fill="#fff1f2" stroke="#9f1239" stroke-width="2.4"/>
+      <rect x="14" y="212" width="376" height="29" rx="8" fill="#9f1239"/>
+      <rect x="14" y="230" width="376" height="11" fill="#9f1239"/>
+      <text x="24" y="231" font-size="11.4" font-weight="800" fill="#ffffff">模块三 · 容斥、错排、棋盘与围坐</text>
+      <rect x="218" y="217.5" width="96" height="17" rx="4" fill="#fef08a"/>
+      <text x="266" y="229.2" text-anchor="middle" font-size="8.6" font-weight="800" fill="#7c2d12">★ 纪要点名 3+题</text>
+      <rect x="319" y="218" width="65" height="16" rx="8" fill="rgba(255,255,255,0.22)"/>
+      <text x="351.5" y="229" text-anchor="middle" font-size="8.6" font-weight="700" fill="#ffffff">{{ref:quick:9-13}}</text>
+
+      <!-- 模块三内5张小卡 -->
+      <rect x="22" y="248" width="176" height="40" rx="5" fill="#ffffff" stroke="#fecdd3"/>
+      <text x="29" y="262" font-size="9.4" font-weight="800" fill="#881337">① 容斥 · 满射 · 欧拉函数（{{ref:quick:9}}）</text>
+      <text x="29" y="276" font-size="8.3" fill="#334155">整除/余集/S(n,m)/φ(n) · 选式流程</text>
+
+      <rect x="204" y="248" width="178" height="40" rx="5" fill="#ffffff" stroke="#fecdd3"/>
+      <text x="211" y="262" font-size="9.4" font-weight="800" fill="#881337">② 相对禁位 · 禁模式（{{ref:quick:10}}）</text>
+      <text x="211" y="276" font-size="8.3" fill="#334155">例6.2 ace/df 拼链 · 例6.3 有向禁邻 Q_n</text>
+
+      <rect x="22" y="294" width="176" height="40" rx="5" fill="#ffffff" stroke="#fecdd3"/>
+      <text x="29" y="308" font-size="9.4" font-weight="800" fill="#881337">③ 错排 D_n 与固定点（{{ref:quick:11}}）</text>
+      <text x="29" y="322" font-size="8.3" fill="#334155">D_0~D_8 查表 · 恰 j 人归位 · 阶乘矩</text>
+
+      <rect x="204" y="294" width="178" height="40" rx="5" fill="#ffe4e6" stroke="#be123c" stroke-width="1.3"/>
+      <text x="211" y="308" font-size="9.4" font-weight="800" fill="#881337">④ 棋盘多项式 6.2–6.5 ★（{{ref:quick:12}}）</text>
+      <text x="211" y="322" font-size="8.3" fill="#881337" font-weight="600">关联矩阵 → 选格拆解/分块乘 → 禁位容斥</text>
+
+      <rect x="22" y="340" width="360" height="38" rx="5" fill="#ffffff" stroke="#fecdd3"/>
+      <text x="29" y="354" font-size="9.4" font-weight="800" fill="#881337">⑤ 恰好命中反演 h_t &amp; 夫妻围坐 Ménage 新解法（{{ref:quick:13}}）</text>
+      <text x="29" y="368" font-size="8.3" fill="#334155">二项反演求命中分布 · 环形 2n 禁格棋盘 · 圆桌不编号/编号椅/直排全口径对照</text>
+
+      <!-- 模块四：右下 Amber -->
+      <rect x="404" y="218" width="282" height="168" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+      <rect x="404" y="218" width="282" height="27" rx="8" fill="#b45309"/>
+      <rect x="404" y="234" width="282" height="11" fill="#b45309"/>
+      <text x="414" y="236" font-size="11.2" font-weight="800" fill="#ffffff">模块四 · 鸽巢与 Ramsey</text>
+      <rect x="607" y="223.5" width="72" height="16" rx="8" fill="rgba(255,255,255,0.22)"/>
+      <text x="643" y="234.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#ffffff">速查 {{ref:quick:14-16}}</text>
+
+      <rect x="412" y="252" width="266" height="38" rx="5" fill="#ffffff" stroke="#fde68a"/>
+      <text x="419" y="266" font-size="9.6" font-weight="800" fill="#78350f">① 鸽巢构箱 4 大套路（{{ref:quick:14}}）</text>
+      <text x="419" y="280" font-size="8.4" fill="#334155">奇数核心去2 · 余数同余 · 互补配对 · 前缀和平移</text>
+
+      <rect x="412" y="296" width="266" height="38" rx="5" fill="#ffffff" stroke="#fde68a"/>
+      <text x="419" y="310" font-size="9.6" font-weight="800" fill="#78350f">② 鸽巢进阶证明（{{ref:quick:15}}）</text>
+      <text x="419" y="324" font-size="8.4" fill="#334155">3×7 彩砖矩形 · 二/三划分同组和 · ES 递增递减</text>
+
+      <rect x="412" y="340" width="266" height="38" rx="5" fill="#ffffff" stroke="#fde68a"/>
+      <text x="419" y="354" font-size="9.6" font-weight="800" fill="#78350f">③ Ramsey 数全景（{{ref:quick:16}}）</text>
+      <text x="419" y="368" font-size="8.4" fill="#334155">R(3,3)=6 / R(3,4)=9 握手改进 · K5/K8 反例图</text>
+    </svg>
+  </div>
+
+  <!-- 中部：11/24 纪要考情权重卡 -->
+  <div class="grid-2">
+    <div class="card card-warn">
+      <div class="card-title">
+        <span>★ 11/24 纪要点名红区（保底 3+ 题）</span>
+        <span class="ref-pill ref-worked">B1–B13a {{ref:worked-b:1}}</span>
+      </div>
+      <ul class="tight-list dense">
+        <li><strong>有限制排列与错排</strong>：绝对禁位、相对相邻/顺序、错排 $D_n$ 与固定点 <span class="ref-pill ref-quick">{{ref:quick:10-11}}</span></li>
+        <li><strong>棋盘表示与化简（式 6.2–6.5）</strong>：关联矩阵 → 选格删行列拆解 → 行列独立分块乘积 → 容斥求合法排法 <span class="ref-pill ref-quick">{{ref:quick:12}}</span> <span class="ref-pill ref-ppt">PPT3 {{ref:ppt-3:36-64}}</span></li>
+        <li><strong>延伸应用 · 夫妻围坐与命中</strong>：男女交替先排女士→间隙编号→环形禁格；纪要口误“带进位”即“禁位排列” <span class="ref-pill ref-quick">{{ref:quick:13}}</span></li>
+      </ul>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title">
+        <span>其余 6–7 题常规覆盖面 &amp; 题型防身提醒</span>
+        <span class="ref-pill ref-worked">A1–A14 {{ref:worked-a:1}}</span>
+      </div>
+      <ul class="tight-list dense">
+        <li><strong>基础建模（1–2 题）</strong>：球盒/隔板（九人六入口）、格路反射/Catalan、Prüfer 码或字典序排名 <span class="ref-pill ref-quick">{{ref:quick:3-5}}</span></li>
+        <li><strong>母函数与递推（2 题）</strong>：上下界/骰子 OGF 提系数、拆末步/双状态奇偶 5 递推与通项 <span class="ref-pill ref-quick">{{ref:quick:6-8}}</span></li>
+        <li><strong>存在性证明（1–2 题）</strong>：鸽巢构箱（前缀和/彩砖/同组和）与 Ramsey 上下界证明 <span class="ref-pill ref-quick">{{ref:quick:14-16}}</span></li>
+        <li><strong>小学数学题传统</strong>：外壳接地气但<strong>绝不超纲</strong>，必落回已授 4 模块（对照表见 <span class="ref-pill ref-quick">{{ref:quick:2}}</span>）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 底部：考场 4 步标准破题流 -->
+  <div class="card grow" style="display:flex; flex-direction:column; justify-content:center;">
+    <div class="card-title">
+      <span>考场 4 步标准破题流（不会做的题按顺序走，绝不卡壳）</span>
+      <span class="small muted">全卷 100 分 · 每题约 10–12 分钟</span>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="flow-step-num">STEP 1 · 15秒</span>
+        <div class="flow-step-title">先定计数口径</div>
+        <div class="flow-step-desc">标出四件事：对象标号吗？计顺序吗？允许空吗？圆桌去旋转吗？写到草稿纸顶行。</div>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-num">STEP 2 · 30秒</span>
+        <div class="flow-step-title">信号速判选卡</div>
+        <div class="flow-step-desc">抓题面动词（禁止/总和/不越线/必存在）翻 <strong>{{ref:quick:2}}</strong> 决策树，锁定唯一速查卡。</div>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-num">STEP 3 · 6分钟</span>
+        <div class="flow-step-title">套骨架不跳步</div>
+        <div class="flow-step-desc">按卡上「定义事件/因子/棋盘 → 化简 → 代入公式」写清每步，中间式子分值最高。</div>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-num">STEP 4 · 30秒</span>
+        <div class="flow-step-title">小规模交叉验算</div>
+        <div class="flow-step-desc">代入 $n=2$ 或 $3$ 手数核对；棋盘题必核 $r_1=$ 禁格数、$r_2=$ 总对减同行同列对；检查不超过无约束总数。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: 30秒题面信号速判树与口径四问 ==================== -->
+<section class="sheet theme-overview" data-bookmark="02 30秒速判树与口径四问">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">考场全景总览</span>
+        <span class="mod-tag">读题第一翻</span>
+      </div>
+      <h1 class="page-title">30 秒题面信号速判树 · 口径四问 · 小学题破壳</h1>
+      <p class="banner-sub">拿到陌生题别慌：顺着决策树 30 秒找到对应页面，答完口径四问再下笔，拆穿所有生活化外壳</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 02 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">全景图 {{ref:quick:1}}</span>
+        <span class="ref-pill">球盒表 {{ref:quick:3}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 30 秒决策树 SVG -->
+  <div class="svg-box" style="padding: 1.5mm;">
+    <svg viewBox="0 0 700 326" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;">
+      <defs>
+        <marker id="dt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="2" y="2" width="696" height="322" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+
+      <!-- 根节点 -->
+      <rect x="195" y="10" width="310" height="34" rx="17" fill="#15325b"/>
+      <text x="350" y="31" text-anchor="middle" font-size="11.2" font-weight="800" fill="#ffffff">读题第 1 问：求“方案数 / 通项”，还是“证明一定存在”？</text>
+
+      <!-- 主分支线 -->
+      <path d="M 285 44 L 285 58 L 195 58 L 195 72" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#dt-arr)"/>
+      <path d="M 415 44 L 415 58 L 570 58 L 570 72" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#dt-arr)"/>
+      <rect x="198" y="49" width="84" height="16" rx="8" fill="#dbeafe"/>
+      <text x="240" y="60.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1e3a8a">求方案数 / 通项</text>
+      <rect x="462" y="49" width="102" height="16" rx="8" fill="#fef3c7"/>
+      <text x="513" y="60.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#78350f">证明存在 / 最少取</text>
+
+      <!-- 左支：三大计数分支 -->
+      <rect x="92" y="74" width="206" height="26" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+      <text x="195" y="91" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f172a">看题面最扎眼的限制词是什么？</text>
+
+      <!-- 左支三连线 -->
+      <path d="M 135 100 L 135 113 L 78 113 L 78 126" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#dt-arr)"/>
+      <path d="M 195 100 L 195 126" fill="none" stroke="#0f766e" stroke-width="1.5" marker-end="url(#dt-arr)"/>
+      <path d="M 255 100 L 255 113 L 348 113 L 348 126" fill="none" stroke="#9f1239" stroke-width="2" marker-end="url(#dt-arr)"/>
+
+      <!-- 1. 蓝：基础计数 -->
+      <rect x="12" y="128" width="134" height="186" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+      <rect x="12" y="128" width="134" height="24" rx="7" fill="#1d4ed8"/>
+      <rect x="12" y="142" width="134" height="10" fill="#1d4ed8"/>
+      <text x="79" y="144" text-anchor="middle" font-size="9.6" font-weight="800" fill="#ffffff">结构 / 路径 / 排序</text>
+
+      <rect x="18" y="158" width="122" height="46" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="24" y="172" font-size="8.6" font-weight="800" fill="#1e3a8a">分球入盒 / 排队进门</text>
+      <text x="24" y="185" font-size="8" fill="#334155">余数和 · 首位非零</text>
+      <text x="24" y="198" font-size="8.3" font-weight="700" fill="#1d4ed8">→ 球盒/隔板 {{ref:quick:3}}</text>
+
+      <rect x="18" y="210" width="122" height="46" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="24" y="224" font-size="8.6" font-weight="800" fill="#1e3a8a">只向右或上 · 不越线</text>
+      <text x="24" y="237" font-size="8" fill="#334155">括号 · 出栈 · 买票</text>
+      <text x="24" y="250" font-size="8.3" font-weight="700" fill="#1d4ed8">→ 格路反射 {{ref:quick:4}}</text>
+
+      <rect x="18" y="262" width="122" height="46" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="24" y="276" font-size="8.6" font-weight="800" fill="#1e3a8a">标号树 / 字典序排名</text>
+      <text x="24" y="289" font-size="8" fill="#334155">顶点度数 · 下一排列</text>
+      <text x="24" y="302" font-size="8.3" font-weight="700" fill="#1d4ed8">→ Prüfer/康托 {{ref:quick:5}}</text>
+
+      <!-- 2. 青：母函数与递推 -->
+      <rect x="154" y="128" width="134" height="186" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+      <rect x="154" y="128" width="134" height="24" rx="7" fill="#0f766e"/>
+      <rect x="154" y="142" width="134" height="10" fill="#0f766e"/>
+      <text x="221" y="144" text-anchor="middle" font-size="9.6" font-weight="800" fill="#ffffff">总和 / 次数 / 步进</text>
+
+      <rect x="160" y="158" width="122" height="46" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+      <text x="166" y="172" font-size="8.6" font-weight="800" fill="#115e59">方程解 / 骰子 / 硬币</text>
+      <text x="166" y="185" font-size="8" fill="#334155">每变量上下界或奇偶</text>
+      <text x="166" y="198" font-size="8.3" font-weight="700" fill="#0f766e">→ OGF 建模 {{ref:quick:6}}</text>
+
+      <rect x="160" y="210" width="122" height="46" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+      <text x="166" y="224" font-size="8.6" font-weight="800" fill="#115e59">有顺序/标号的限制串</text>
+      <text x="166" y="237" font-size="8" fill="#334155">部分分式 · 负二项</text>
+      <text x="166" y="250" font-size="8.3" font-weight="700" fill="#0f766e">→ 展开/EGF {{ref:quick:7}}</text>
+
+      <rect x="160" y="262" width="122" height="46" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+      <text x="166" y="276" font-size="8.6" font-weight="800" fill="#115e59">末尾依赖前项 / 奇偶5</text>
+      <text x="166" y="289" font-size="8" fill="#334155">无相邻1 · Hanoi · 通项</text>
+      <text x="166" y="302" font-size="8.3" font-weight="700" fill="#0f766e">→ 递推三解法 {{ref:quick:8}}</text>
+
+      <!-- 3. 红：容斥与禁位（加宽高亮） -->
+      <rect x="296" y="128" width="174" height="186" rx="7" fill="#fff1f2" stroke="#9f1239" stroke-width="2"/>
+      <rect x="296" y="128" width="174" height="24" rx="7" fill="#9f1239"/>
+      <rect x="296" y="142" width="174" height="10" fill="#9f1239"/>
+      <text x="383" y="144" text-anchor="middle" font-size="9.6" font-weight="800" fill="#ffffff">★ 禁止 / 至少 / 错排 / 围坐</text>
+
+      <rect x="302" y="158" width="162" height="33" rx="4" fill="#ffffff" stroke="#fecdd3"/>
+      <text x="308" y="171" font-size="8.5" font-weight="800" fill="#881337">整除 / 满射 / 互素 φ(n)</text>
+      <text x="308" y="184" font-size="8.1" font-weight="700" fill="#9f1239">→ 容斥与 Stirling {{ref:quick:9}}</text>
+
+      <rect x="302" y="195" width="162" height="34" rx="4" fill="#ffffff" stroke="#fecdd3"/>
+      <text x="308" y="208" font-size="8.5" font-weight="800" fill="#881337">禁连串 ace / 禁昨邻 / 捆绑</text>
+      <text x="308" y="222" font-size="8.1" font-weight="700" fill="#9f1239">→ 相对禁位 {{ref:quick:10}}</text>
+
+      <rect x="302" y="233" width="162" height="36" rx="4" fill="#ffe4e6" stroke="#be123c" stroke-width="1.1"/>
+      <text x="308" y="247" font-size="8.5" font-weight="800" fill="#881337">不能回原位 / 某人不能去某位</text>
+      <text x="308" y="261" font-size="8.1" font-weight="700" fill="#9f1239">→ 错排 {{ref:quick:11}} · 棋盘 {{ref:quick:12}}</text>
+
+      <rect x="302" y="273" width="162" height="35" rx="4" fill="#ffffff" stroke="#fecdd3"/>
+      <text x="308" y="287" font-size="8.5" font-weight="800" fill="#881337">恰命中 t 格 / 夫妻交替不相邻</text>
+      <text x="308" y="301" font-size="8.1" font-weight="700" fill="#9f1239">→ 反演与围坐 {{ref:quick:13}}</text>
+
+      <!-- 右支：存在性证明（琥珀） -->
+      <rect x="480" y="74" width="208" height="240" rx="7" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+      <rect x="480" y="74" width="208" height="24" rx="7" fill="#b45309"/>
+      <rect x="480" y="88" width="208" height="10" fill="#b45309"/>
+      <text x="584" y="90" text-anchor="middle" font-size="9.6" font-weight="800" fill="#ffffff">存在性证明 · 构造抽屉或染色</text>
+
+      <rect x="488" y="106" width="192" height="60" rx="5" fill="#ffffff" stroke="#fde68a"/>
+      <text x="495" y="121" font-size="9" font-weight="800" fill="#78350f">① 两数整除 / 差为倍数 / 连续段和</text>
+      <text x="495" y="135" font-size="8.1" fill="#334155">特征：给范围求必有两数满足关系，或</text>
+      <text x="495" y="147" font-size="8.1" fill="#334155">每天至少一场求连续若干天恰 k 场</text>
+      <text x="495" y="160" font-size="8.3" font-weight="700" fill="#b45309">→ 鸽巢 4 大构箱 {{ref:quick:14}}</text>
+
+      <rect x="488" y="173" width="192" height="63" rx="5" fill="#ffffff" stroke="#fde68a"/>
+      <text x="495" y="188" font-size="9" font-weight="800" fill="#78350f">② 网格彩砖 / 分组同组和 / 子序列</text>
+      <text x="495" y="202" font-size="8.1" fill="#334155">特征：3×7 涂色矩形、1~16 三划分</text>
+      <text x="495" y="214" font-size="8.1" fill="#334155">必有 x+y=z、递增或递减子序列</text>
+      <text x="495" y="228" font-size="8.3" font-weight="700" fill="#b45309">→ 鸽巢进阶构箱 {{ref:quick:15}}</text>
+
+      <rect x="488" y="243" width="192" height="63" rx="5" fill="#ffffff" stroke="#fde68a"/>
+      <text x="495" y="258" font-size="9" font-weight="800" fill="#78350f">③ 两人认识或陌生 / 双色完全图</text>
+      <text x="495" y="272" font-size="8.1" fill="#334155">特征：6人必有3人互识/互陌生、9人</text>
+      <text x="495" y="284" font-size="8.1" fill="#334155">R(3,4)、17人三色三角形及反例构造</text>
+      <text x="495" y="298" font-size="8.3" font-weight="700" fill="#b45309">→ Ramsey 数全景 {{ref:quick:16}}</text>
+    </svg>
+  </div>
+
+  <!-- 口径四问 -->
+  <div class="card card-accent" style="padding: 1.8mm 2.4mm;">
+    <div class="card-title">
+      <span>动笔前 15 秒自检：计数口径四问（80% 错算都错在口径！）</span>
+      <span class="small muted">答完四问再选公式</span>
+    </div>
+    <div class="grid-4">
+      <div class="card" style="padding:1.4mm 1.8mm; border-color:#93c5fd;">
+        <div class="bold" style="color:#1e3a8a; font-size:8.4pt;">① 对象标号吗？</div>
+        <p class="small mt-1">人/卡片/带号球 = <strong>有标号</strong>；同色球/硬币/名额 = <strong>无标号</strong>。决定了选排列/OGF 还是多重集。</p>
+      </div>
+      <div class="card" style="padding:1.4mm 1.8mm; border-color:#5eead4;">
+        <div class="bold" style="color:#115e59; font-size:8.4pt;">② 顺序计入吗？</div>
+        <p class="small mt-1">站成一排、队列进门顺序（九人六入口）= <strong>计序</strong>；只问分到哪组/选出集合 = <strong>不计序</strong>。</p>
+      </div>
+      <div class="card" style="padding:1.4mm 1.8mm; border-color:#fda4af;">
+        <div class="bold" style="color:#881337; font-size:8.4pt;">③ 允许空盒吗？</div>
+        <p class="small mt-1">允许空 = 隔板可相邻/贴边（$x_i\ge 0$）；每盒非空 = 仅插内部空隙（$x_i\ge 1$），满射需容斥。</p>
+      </div>
+      <div class="card" style="padding:1.4mm 1.8mm; border-color:#fcd34d;">
+        <div class="bold" style="color:#78350f; font-size:8.4pt;">④ 直线还是圆桌？</div>
+        <p class="small mt-1">圆桌<strong>无编号</strong>去旋转除 $n$（先固定1人）；<strong>有编号椅</strong>不除旋转；是否翻转相同看题面。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 小学数学题外壳破题对照表 -->
+  <div class="card grow" style="display:flex; flex-direction:column; gap:2mm;">
+    <div class="card-title" style="margin-bottom:0;">
+      <span>“小学数学题外壳”破题对照表（纪要提示：外壳亲民，内核必是课堂已授方法！）</span>
+      <span class="small muted">剥掉故事外衣 → 套标准模型</span>
+    </div>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:31%;">生活化 / 小学题面外壳</th>
+          <th style="width:27%;">剥壳后的真实数学模型</th>
+          <th style="width:26%;">第一步怎么下手</th>
+          <th class="ctr" style="width:16%;">直达速查 / 例题</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>卡片凑倍数</strong>：1–50 号卡任取 2/3 张，和能被 3 整除</td>
+          <td>模 3 余数分箱（加法+乘法分类）</td>
+          <td>按余数 $0,1,2$ 统计各箱张数，枚举和 $\equiv 0$ 组合</td>
+          <td class="ctr"><span class="ref-pill ref-quick">{{ref:quick:3}}</span> <span class="ref-pill ref-worked">{{ref:worked-a:4}}</span></td>
+        </tr>
+        <tr>
+          <td><strong>买票找零 / 走格网</strong>：5 元 10 元排队不缺找零</td>
+          <td>格路反射法 / Catalan 数</td>
+          <td>5 元=右移、10 元=上移，不越过 $y=x$ 线</td>
+          <td class="ctr"><span class="ref-pill ref-quick">{{ref:quick:4}}</span> <span class="ref-pill ref-worked">{{ref:worked-a:5}}</span></td>
+        </tr>
+        <tr>
+          <td><strong>3×7 彩砖涂红蓝</strong>：必有四块同色砖构成矩形</td>
+          <td>鸽巢原理（按“行对+颜色”构箱）</td>
+          <td>每列 3 格必有同色两格；3 对行×2 色=6 箱，7 列碰撞</td>
+          <td class="ctr"><span class="ref-pill ref-quick">{{ref:quick:15}}</span> <span class="ref-pill ref-worked">{{ref:worked-a:18}}</span></td>
+        </tr>
+        <tr>
+          <td><strong>连续打卡 / 比赛</strong>：11 周每天 $\ge 1$ 场每周 $\le 12$ 场，必有连续若干天恰 21 场</td>
+          <td>鸽巢原理（前缀和 + 整体平移）</td>
+          <td>造 $S_1\dots S_{77}$ 与 $S_1+21\dots S_{77}+21$ 共 154 数落入 153 值</td>
+          <td class="ctr"><span class="ref-pill ref-quick">{{ref:quick:14}}</span> <span class="ref-pill ref-worked">{{ref:worked-a:17}}</span></td>
+        </tr>
+        <tr>
+          <td><strong>数字分组找 $x+y=z$</strong>：1–5 分两组 / 1–16 分三组</td>
+          <td>鸽巢反证 + 逐层作差封死（Schur）</td>
+          <td>最大组取 $a_1$ 依次作差，逼出下一层再撞同组</td>
+          <td class="ctr"><span class="ref-pill ref-quick">{{ref:quick:15}}</span> <span class="ref-pill ref-worked">{{ref:worked-a:19}}</span></td>
+        </tr>
+        <tr>
+          <td><strong>聚会认识/陌生</strong>：6 人必有 3 人互识或互陌生</td>
+          <td>Ramsey 数 $R(3,3)=6$（顶点染色）</td>
+          <td>任抓 1 人连出 5 条红/蓝边，同色至少 3 条再看内部</td>
+          <td class="ctr"><span class="ref-pill ref-quick">{{ref:quick:16}}</span> <span class="ref-pill ref-worked">{{ref:worked-a:20}}</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="pitfall-bar" style="margin-top:auto;">
+      <div class="pitfall-text"><strong>考场防懵口诀：</strong>碰到从没见过的生活故事题，<strong>千万别硬枚举</strong>！先用 $n=2,3$ 画草图看结构，再把“人/卡/砖/天”替换成标准词（球、盒、格路、余数类、边颜色），30 秒必能归回上表六大模型之一。</div>
+      <div class="ref-row">
+        <span class="ref-pill ref-worked">PPT例题 {{ref:worked-a:1}}</span>
+        <span class="ref-pill ref-worked">纪要例题 {{ref:worked-b:1}}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3: 模块一(1/3) 基本计数与球盒模型全景 ==================== -->
+<section class="sheet theme-m1" data-bookmark="03 基本计数与球盒十二象限">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块一 · 基础计数 (1/3)</span>
+        <span class="mod-tag">PPT 1 第 11–29 张</span>
+      </div>
+      <h1 class="page-title">基本计数法则 · 九人六入口隔板 · 球盒十二象限</h1>
+      <p class="banner-sub">先把“分类/分步/补集/隔板”练到条件反射，再背住球盒 12 种模型，基础大题绝不丢口径分</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 03 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT1 {{ref:ppt-1:11-29}}</span>
+        <span class="ref-pill">A1–A1b {{ref:worked-a:2-4}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 上半部两张 5 段式原子卡 -->
+  <div class="grid-2">
+    <!-- 卡1：加乘/补集/余数分类 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>加乘原理 · 补集 · 余数分类</h2>
+        <span class="card-badge">最稳拿分</span>
+      </div>
+      <div class="card-body">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence">
+            <strong>分类用加</strong>（互斥不漏）、<strong>分步用乘</strong>（每步分支数须与前步无关）；正面难算就用<strong>全集减反面</strong>。
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b2">② 信号</span>
+          <div class="band-content band-signal">
+            <span class="sig-chip">含 0 多位数</span>
+            <span class="sig-chip">至少含某数字</span>
+            <span class="sig-chip">两/三数之和被 $m$ 整除</span>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b3">③ 口诀</span>
+          <div class="band-content formula-box small">
+            <div><strong>数字位优先顺序</strong>：先定<strong>奇偶个位</strong> → 再定<strong>非零首位</strong> → 最后填中间位。</div>
+            <div class="mt-1"><strong>至少含 2</strong> = （合法全集）$-$（完全不含 2）。</div>
+            <div class="mt-1"><strong>余数分箱</strong>：把 $1\text{–}N$ 按 $\bmod\,m$ 拆成 $m$ 个互斥箱，跨箱用乘、同箱取 $k$ 个用 $\binom{|B|}{k}$。</div>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b4">④ 20秒例</span>
+          <div class="band-content demo-box small p-gap">
+            <p><strong>例1 (A1)</strong>：$0\text{–}5$ 组无重复四位奇数且必含 2。全集：个位(1,3,5)3种×首位4种×4×3=144；不含 2：3×3×3×2=54；差 $=144-54=\mathbf{90}$。</p>
+            <p><strong>例2 (A1b)</strong>：$1\text{–}50$ 取两张和被 3 整除。余 0,1,2 各 16,17,17 张 → $\binom{16}{2}+17\times 17=120+289=\mathbf{409}$。</p>
+          </div>
+        </div>
+        <div class="pitfall-bar">
+          <div class="pitfall-text"><strong>踩坑：</strong>含 0 且有奇偶要求时，若未区分“个位=0”与“个位=2,4”，首位选择数会不同，必须先按个位是否取 0 分类！</div>
+          <div class="ref-row">
+            <span class="ref-pill ref-worked">A1 {{ref:worked-a:2}}</span>
+            <span class="ref-pill ref-worked">A1b {{ref:worked-a:4}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 卡2：排列/多重集/九人六入口隔板 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>排列组合 · 多重集 · 九人六入口隔板</h2>
+        <span class="card-badge">本班原题</span>
+      </div>
+      <div class="card-body">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence">
+            <strong>相同物用隔板</strong>分到编号盒；若<strong>人不同且队内有序</strong>（九人六入口），把人和相同隔板一起排！
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b2">② 信号</span>
+          <div class="band-content band-signal">
+            <span class="sig-chip">多重集全排列</span>
+            <span class="sig-chip">进站排队顺序</span>
+            <span class="sig-chip">非负/正整数解</span>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b3">③ 公式</span>
+          <div class="band-content formula-box small">
+            <div>$P(n,r)=\frac{n!}{(n-r)!}=n(n-1)\cdots(n-r+1)$；$\;C(n,r)=\binom{n}{r}=\frac{n!}{r!(n-r)!}$</div>
+            <div class="mt-1"><strong>多重集全排</strong>：$\frac{n!}{n_1!n_2!\cdots n_k!}$；<strong>重组合（隔板）</strong>：$x_1+\dots+x_m=n$，非负解 $\binom{n+m-1}{m-1}$，正解 $\binom{n-1}{m-1}$。</div>
+            <div class="mt-1"><strong>有序队列分进 $m$ 个编号入口</strong>（允许空）：$\binom{n+m-1}{m-1}\cdot n! = \frac{(n+m-1)!}{(m-1)!}$。</div>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b4">④ 20秒例</span>
+          <div class="band-content demo-box small p-gap">
+            <p><strong>本班原题 (A1a)</strong>：9 名不同人进 6 个编号入口，允许空且计进门顺序。</p>
+            <p>把 9 人与 5 块相同隔板排成 14 位：选 5 位放隔板 $\binom{14}{5}$，余 9 位排人 $9!$，得 $\frac{14!}{5!}=726485760$。</p>
+            <p>若<strong>入口均非空</strong>：先排 9 人($9!$)，在 8 个内部空隙选 5 处插板，得 $9!\binom{8}{5}$。</p>
+          </div>
+        </div>
+        <div class="pitfall-bar">
+          <div class="pitfall-text"><strong>踩坑：</strong>九人六入口若误算成 $6^9$，就丢了“同一入口内排队先后”；$6^9$ 只对应“不计队内顺序”！</div>
+          <div class="ref-row">
+            <span class="ref-pill ref-ppt">PPT1 {{ref:ppt-1:26-29}}</span>
+            <span class="ref-pill ref-worked">A1a {{ref:worked-a:3}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下半部：球盒十二象限全景速查表 -->
+  <div class="card card-accent grow" style="display:flex; flex-direction:column; gap:2mm;">
+    <div class="card-title" style="margin-bottom:0;">
+      <span>球盒十二象限全景速查表（$n$ 个球放入 $m$ 个盒 · 考场直接对号查公式）</span>
+      <span class="ref-pill ref-book">教材 {{ref:course-book:8-10}}</span>
+    </div>
+    <table class="compact-table" style="font-size:8pt;">
+      <thead>
+        <tr>
+          <th style="width:15%;">球 / 盒标号</th>
+          <th style="width:27%;">① 允许空盒（任意放）</th>
+          <th style="width:31%;">② 每盒非空（至少 1 球，$n\ge m$）</th>
+          <th style="width:27%;">③ 每盒至多 1 球（$n\le m$）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-hl">
+          <td><strong>球异 · 盒异</strong><br><span class="tiny muted">人选岗位 / 函数</span></td>
+          <td>$m^n$<br><span class="tiny muted">每人独立选 $m$ 盒之一（全函数）</span></td>
+          <td>$m!\,S(n,m)=\sum_{k=0}^m(-1)^k\binom{m}{k}(m-k)^n$<br><span class="tiny" style="color:#1e293b;">$=m^n-\binom{m}{1}(m-1)^n+\binom{m}{2}(m-2)^n-\cdots$</span><br><span class="tiny muted">满射数 · 容斥详见 {{ref:quick:9}}</span></td>
+          <td>$P(m,n)=\frac{m!}{(m-n)!}$<br><span class="tiny muted">单射数（无重复排列）</span></td>
+        </tr>
+        <tr>
+          <td><strong>球同 · 盒异</strong><br><span class="tiny muted">方程整数解 / 隔板</span></td>
+          <td>$\binom{n+m-1}{m-1}$<br><span class="tiny muted">$x_1+\dots+x_m=n\;(x_i\ge 0)$ · 见 {{ref:quick:6}}</span></td>
+          <td>$\binom{n-1}{m-1}$<br><span class="tiny muted">$x_1+\dots+x_m=n\;(x_i\ge 1)$ · 隔板插内部</span></td>
+          <td>$\binom{m}{n}$<br><span class="tiny muted">挑出 $n$ 个盒各放 1 球</span></td>
+        </tr>
+        <tr>
+          <td><strong>球异 · 盒同</strong><br><span class="tiny muted">集合划分 / 分组</span></td>
+          <td>$\sum_{k=1}^{\min(n,m)} S(n,k)$<br><span class="tiny" style="color:#1e293b;">$=S(n,1)+S(n,2)+\cdots+S(n,\min(n,m))$</span><br><span class="tiny muted">至多 $m$ 块的划分（$m\ge n$ 时为 Bell 数 $B_n$）</span></td>
+          <td>$S(n,m)=\frac{1}{m!}\sum_{k=0}^m(-1)^k\binom{m}{k}(m-k)^n$<br><span class="tiny" style="color:#1e293b;">$=\frac{1}{m!}\bigl[m^n-\binom{m}{1}(m-1)^n+\binom{m}{2}(m-2)^n-\cdots\bigr]$</span><br><span class="tiny muted">第二类 Stirling 数 · 详见 {{ref:quick:9}}</span></td>
+          <td>$1$（若 $n\le m$），否则 $0$<br><span class="tiny muted">盒子无区别，每人单占一盒仅 1 种</span></td>
+        </tr>
+        <tr>
+          <td><strong>球同 · 盒同</strong><br><span class="tiny muted">整数无序分拆</span></td>
+          <td>$\sum_{k=1}^m p_k(n)=p_1(n)+p_2(n)+\cdots+p_m(n)$<br><span class="tiny muted">$n$ 拆成至多 $m$ 个正整数之和（样章 {{ref:gen-book:8-11}}）</span></td>
+          <td>$p_m(n)$<br><span class="tiny muted">$n$ 拆成恰好 $m$ 个正整数之和（Ferrers 图）</span></td>
+          <td>$1$（若 $n\le m$），否则 $0$<br><span class="tiny muted">球盒均无区别，只看放了几个盒</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="flex-between small" style="background:#ffffff; border:0.6px solid #bfdbfe; border-radius:1.4mm; padding:1.4mm 2.2mm; margin-top:auto;">
+      <span><strong style="color:#1e3a8a;">加码口径提醒：</strong>若「球异·盒异」还计<strong>盒内顺序</strong>（九人六入口），即隔板乘 $n!$：允许空 $\binom{n+m-1}{m-1}n!$，非空 $\binom{n-1}{m-1}n!$</span>
+      <span class="ref-pill ref-quick">容斥满射 {{ref:quick:9}}</span>
+    </div>
+    <div class="small muted" style="padding:0 0.6mm;">
+      <strong>快速区分口诀：</strong>问“有几组解 / 名额分配” $\to$ <strong>球同盒异</strong>（隔板/OGF）；问“每人选哪项且全覆盖” $\to$ <strong>球异盒异非空</strong>（满射容斥）；问“分成无编号若干队” $\to$ <strong>球异盒同</strong>（Stirling 数 $S(n,m)$）。
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4: 模块一(2/3) 格路与反射法 / Catalan 数 ==================== -->
+<section class="sheet theme-m1" data-bookmark="04 格路反射法与Catalan数">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块一 · 基础计数 (2/3)</span>
+        <span class="mod-tag">PPT 1 第 40–47 张</span>
+      </div>
+      <h1 class="page-title">格路计数 · 首次碰线反射法 · Catalan 数</h1>
+      <p class="banner-sub">一张图看懂“坏路为什么要翻转前缀”，死死分清「允许接触」和「严禁接触」两大考场陷阱</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 04 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT1 {{ref:ppt-1:41-47}}</span>
+        <span class="ref-pill">A2 {{ref:worked-a:5}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心 5 段式原子卡：格路反射法 -->
+  <div class="atomic-card">
+    <div class="card-head">
+      <h2>格路与反射法双射（允许接触 vs 严禁接触）</h2>
+      <span class="card-badge">高频计算题</span>
+    </div>
+    <div class="card-body">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence">
+          <strong>合法路 = 全部路 $-$ 坏路</strong>。找到每条坏路<strong>第一次碰到“禁线”</strong>的点，把起点到该点的前缀关于禁线做镜像（右移 $\leftrightarrow$ 上移），坏路就与“从镜像起点到终点的全部无限制路径”<strong>一一对应</strong>！
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b2">② 信号</span>
+        <div class="band-content band-signal">
+          <span class="sig-chip">只向右 $(+1,0)$ 或向上 $(0,+1)$</span>
+          <span class="sig-chip">不越过 $y=x$（允许接触）</span>
+          <span class="sig-chip">除起点外不碰 $y=x$（严禁接触）</span>
+          <span class="sig-chip">排队买票不缺零钱</span>
+          <span class="sig-chip">合法括号 / 出栈序</span>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b3">③ 公式</span>
+        <div class="band-content grid-2">
+          <div class="formula-box">
+            <div class="bold" style="color:#1e3a8a; font-size:8.3pt;">A. 弱边界：允许接触、不越过 $y=x$（$a\ge b$）</div>
+            <div class="formula-main" style="font-size:8.4pt;">$$N_{\le}(a,b)=\binom{a+b}{b}-\binom{a+b}{b-1}=\frac{a-b+1}{a+1}\binom{a+b}{b}$$</div>
+            <div class="sym-list">
+              <span>禁线：$y=x+1$</span>
+              <span>镜像起点：$(-1,1)$</span>
+              <span>坏路右移 $a+1$、上移 $b-1$</span>
+            </div>
+          </div>
+          <div class="formula-box">
+            <div class="bold" style="color:#0f766e; font-size:8.3pt;">B. 严边界：起点后严禁接触 $y=x$（$a>b$）</div>
+            <div class="formula-main" style="font-size:8.4pt;">$$N_{<}(a,b)=\binom{a+b-1}{b}-\binom{a+b-1}{b-1}=\frac{a-b}{a+b}\binom{a+b}{b}$$</div>
+            <div class="sym-list">
+              <span>强制第一步：$(0,0)\to(1,0)$</span>
+              <span>平移后剩 $(a-1,b)$ 套弱边界！</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b4">④ 图解</span>
+        <div class="band-content demo-split">
+          <!-- 高清格路反射法 SVG -->
+          <div class="svg-box" style="padding:1.2mm;">
+            <svg viewBox="0 0 360 198" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+              <!-- 网格：x从-1到5 (7条竖线), y从0到4 (5条横线), 原点(0,0)在(75,162), 每格42px横向, 36px纵向 -->
+              <!-- 网格线 -->
+              <g stroke="#e2e8f0" stroke-width="1">
+                <!-- 竖线 x=-1..5 -->
+                <line x1="33" y1="18" x2="33" y2="162"/>
+                <line x1="75" y1="18" x2="75" y2="162" stroke="#94a3b8" stroke-width="1.3"/>
+                <line x1="117" y1="18" x2="117" y2="162"/>
+                <line x1="159" y1="18" x2="159" y2="162"/>
+                <line x1="201" y1="18" x2="201" y2="162"/>
+                <line x1="243" y1="18" x2="243" y2="162"/>
+                <line x1="285" y1="18" x2="285" y2="162"/>
+                <!-- 横线 y=0..4 -->
+                <line x1="33" y1="162" x2="298" y2="162" stroke="#94a3b8" stroke-width="1.3"/>
+                <line x1="33" y1="126" x2="298" y2="126"/>
+                <line x1="33" y1="90" x2="298" y2="90"/>
+                <line x1="33" y1="54" x2="298" y2="54"/>
+                <line x1="33" y1="18" x2="298" y2="18"/>
+              </g>
+
+              <!-- 允许边界 y=x: (0,0)=(75,162) 到 (4,4)=(243,18) -->
+              <line x1="75" y1="162" x2="243" y2="18" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <text x="247" y="24" font-size="9.2" font-weight="800" fill="#15803d">允许线 y=x</text>
+
+              <!-- 坏路禁线 y=x+1: (-1,0)=(33,162) 到 (3,4)=(201,18) -->
+              <line x1="33" y1="162" x2="201" y2="18" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="116" y="14" font-size="9.5" font-weight="800" fill="#dc2626">坏路禁线 y=x+1</text>
+
+              <!-- 反射前缀（蓝）：(-1,1)=(33,126) -> (0,1)=(75,126) -> (1,1)=(117,126) -> (1,2)=(117,90) -->
+              <!-- 原坏路前缀（红）：(0,0)->(1,0)->(1,1)->(1,2) 对应反射 (-1,1)->(-1,2)->(0,2)->(1,2) -->
+              <polyline points="33,126 33,90 75,90 117,90" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- 原坏路前缀（红）：(0,0)=(75,162) -> (1,0)=(117,162) -> (1,1)=(117,126) -> (1,2)=(117,90) -->
+              <polyline points="75,162 117,162 117,126 117,90" fill="none" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- 共享后缀（深灰粗线）：(1,2)=(117,90) -> (2,2)=(159,90) -> (3,2)=(201,90) -> (3,3)=(201,54) -> (4,3)=(243,54) -> (5,3)=(285,54) -->
+              <polyline points="117,90 159,90 201,90 201,54 243,54 285,54" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- 关键点 -->
+              <circle cx="75" cy="162" r="4.2" fill="#dc2626"/>
+              <text x="58" y="177" font-size="8.8" font-weight="700" fill="#0f172a">(0,0)</text>
+
+              <circle cx="33" cy="126" r="4.2" fill="#2563eb"/>
+              <text x="5" y="129" font-size="8.6" font-weight="800" fill="#1d4ed8">(-1,1)</text>
+              <text x="6" y="141" font-size="7.8" fill="#1d4ed8">镜像起点</text>
+
+              <circle cx="117" cy="90" r="5" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>
+              <rect x="122" y="69" width="76" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+              <text x="160" y="80.5" text-anchor="middle" font-size="8.4" font-weight="800" fill="#92400e">首次碰线(1,2)</text>
+
+              <circle cx="285" cy="54" r="4.5" fill="#0f172a"/>
+              <text x="292" y="57" font-size="9" font-weight="800" fill="#0f172a">终点(5,3)</text>
+
+              <!-- 图例 -->
+              <text x="75" y="191" font-size="8.2" fill="#dc2626" font-weight="700">红：原坏路前缀（右,上,上）</text>
+              <text x="210" y="191" font-size="8.2" fill="#1d4ed8" font-weight="700">蓝：翻转前缀（上,右,右）</text>
+            </svg>
+          </div>
+          <!-- 20秒手算演示 -->
+          <div class="demo-box small p-gap">
+            <p><strong style="color:#14532d;">20 秒手算演示（A2 原题）</strong>：从 $(0,0)$ 到 $(5,3)$：</p>
+            <p><strong>① 允许接触 $y=x$</strong>：全路径 $\binom{8}{3}=56$；坏路首次碰 $y=x+1$，镜像起点 $(-1,1)\to(5,3)$ 需右移 6、上移 2，坏路数 $\binom{8}{2}=28$。答：$56-28=\mathbf{28}$。</p>
+            <p><strong>② 严禁接触 $y=x$</strong>：第 1 步必右移到 $(1,0)$；以 $(1,0)$ 为新原点，原 $y=x$ 恰成新禁线，只需剩 $(4,3)$ 不越过新允许线！答：$\binom{7}{3}-\binom{7}{2}=35-21=\mathbf{14}$。</p>
+            <p class="muted"><strong>小验算</strong>：$(4,3)$ 严禁接触 $\to$ 剩 $(3,3)$ 弱边界 $=C_3=\mathbf{5}$。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>踩坑警报：</strong>“严禁接触 $y=x$”<strong>绝不能</strong>直接关于 $y=x$ 反射 $(0,0)$（起点就在直线上，翻转无意义）！必须先把强制第一步 $(0,0)\to(1,0)$ 剥掉，再用弱边界公式。</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-ppt">PPT1 {{ref:ppt-1:44-47}}</span>
+          <span class="ref-pill ref-worked">A2 {{ref:worked-a:5}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下半部：Catalan 数查表 + 一般平移直线反射 -->
+  <div class="grid-2-wide grow">
+    <div class="card card-accent" style="display:flex; flex-direction:column; gap:1.8mm;">
+      <div class="card-title" style="margin-bottom:0;">
+        <span>Catalan 数速查表（$a=b=n$ 弱边界特例）</span>
+        <span class="kbd">$C_n=\frac{1}{n+1}\binom{2n}{n}$</span>
+      </div>
+      <table class="compact-table">
+        <thead>
+          <tr>
+            <th>$n$</th>
+            <th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-hl">
+            <td><strong>$C_n$</strong></td>
+            <td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">5</td><td class="num">14</td><td class="num">42</td><td class="num">132</td><td class="num">429</td><td class="num">1430</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="small p-gap">
+        <p><strong>递推式</strong>：$C_0=1,\; C_n=\sum_{k=0}^{n-1}C_k C_{n-1-k}=C_0 C_{n-1}+C_1 C_{n-2}+\cdots+C_{n-1}C_0=\frac{4n-2}{n+1}C_{n-1}$，母函数 $\frac{1-\sqrt{1-4x}}{2x}$。</p>
+        <p><strong>考场 4 大等价外壳</strong>：① $(0,0)\to(n,n)$ 不越过 $y=x$ 格路；② $n$ 对合法括号序列；③ $1\dots n$ 入栈后的合法出栈序；④ 凸 $(n+2)$ 边形三角剖分数（$n=3$ 五边形 $\to 5$ 种）。</p>
+        <p class="muted"><strong>$n=3$ 秒验（$C_3=5$）</strong>：<span class="kbd">((()))</span> <span class="kbd">(()())</span> <span class="kbd">(())()</span> <span class="kbd">()(())</span> <span class="kbd">()()()</span>。</p>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex; flex-direction:column; gap:1.8mm;">
+      <div class="card-title" style="margin-bottom:0;">
+        <span>平移直线 $y=x+k$ 反射通用口诀</span>
+        <span class="card-badge">变式防身</span>
+      </div>
+      <div class="small p-gap">
+        <p>若题面允许走到 $y=x+k-1$，<strong>坏路禁线为 $y=x+k$</strong>（$k\ge 1$，例如买票初始手里已有 $k-1$ 张零钱）：</p>
+        <div class="formula-box mt-1">
+          <div class="formula-main" style="font-size:8.6pt;">$$N = \binom{a+b}{b} - \binom{a+b}{b-k}\quad(a+k>b)$$</div>
+          <div class="sym-list"><span>起点 $(0,0)$ 关于 $y=x+k$ 的镜像为 $(-k,k)$</span></div>
+        </div>
+        <p class="mt-1"><strong>记忆法</strong>：横纵差每跨一次禁线，“右移加 $k$，上移减 $k$”，所以坏路总数永远是 $\binom{a+b}{b-k}$（当 $b&lt;k$ 时坏路为 0）。</p>
+        <p class="muted"><strong>手算例</strong>：4 人拿 5 元、3 人拿 10 元排队，售票员初始已有 1 张 5 元（$k=2$）：$\binom{7}{3}-\binom{7}{1}=35-7=\mathbf{28}$。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5: 模块一(3/3) Prüfer 编号树 & 字典序康托展开 ==================== -->
+<section class="sheet theme-m1" data-bookmark="05 Prüfer编号树与字典序康托">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块一 · 基础计数 (3/3)</span>
+        <span class="mod-tag">PPT 1 第 49–71 张</span>
+      </div>
+      <h1 class="page-title">编号树 Cayley / Prüfer 码 · 全排列字典序与康托展开</h1>
+      <p class="banner-sub">两套纯机械算法题：按步骤画勾就不会算错，顺带用“度数 = 出现次数 + 1”和“阶乘进位”秒验算</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 05 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT1 {{ref:ppt-1:49-71}}</span>
+        <span class="ref-pill">A3–A4 {{ref:worked-a:6-7}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 上半部：Cayley 公式 & Prüfer 码 5 段卡 -->
+  <div class="atomic-card">
+    <div class="card-head">
+      <h2>Cayley 公式与 Prüfer 码（$n$ 阶标号树 $\leftrightarrow$ 长度 $n-2$ 序列）</h2>
+      <span class="card-badge">双向双射</span>
+    </div>
+    <div class="card-body">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence">
+          $n$ 个带标号顶点构成的无根树总数 $= n^{n-2}$；每个点 $v$ 在 Prüfer 序列里出现的次数恰好等于 <strong>$\deg(v)-1$</strong>（叶节点不出现）。
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b2">② 信号</span>
+        <div class="band-content band-signal">
+          <span class="sig-chip">标号树总数</span>
+          <span class="sig-chip">给定树写 Prüfer 码</span>
+          <span class="sig-chip">由 Prüfer 码还原全部边</span>
+          <span class="sig-chip">指定某点度数为 $d$ 的树数</span>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b3">③ 规则</span>
+        <div class="band-content grid-2">
+          <div class="formula-box small">
+            <div><strong style="color:#1e3a8a;">树 $\to$ Prüfer 码（删叶记邻）</strong></div>
+            <div class="mt-1">重复 $n-2$ 次：找出当前树中<strong>编号最小的叶子</strong>（度为 1），把它的<strong>唯一邻点</strong>写进序列，删去该叶及关联边；剩 2 点停。</div>
+          </div>
+          <div class="formula-box small">
+            <div><strong style="color:#0f766e;">Prüfer 码 $\to$ 树（选未现最小点）</strong></div>
+            <div class="mt-1">维护可用点集 $V=\{1\dots n\}$。每步取 $V$ 中<strong>未出现在剩余序列</strong>里的最小点 $u$，连边 $(u, \text{码首})$，从 $V$ 删 $u$ 并划掉码首；最后连 $V$ 中<strong>余下 2 点</strong>！</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b4">④ 演示</span>
+        <div class="band-content demo-split">
+          <div class="demo-box small p-gap">
+            <p><strong style="color:#14532d;">20 秒解码演示（A4 原题）</strong>：$n=6$，序列 $P=(4,4,2,4)$。</p>
+            <p>① 剩 $(4,4,2,4)$，未现最小点 <strong>1</strong> $\to$ 连 $(1,4)$，删 1；</p>
+            <p>② 剩 $(4,2,4)$，未现最小点 <strong>3</strong> $\to$ 连 $(3,4)$，删 3；</p>
+            <p>③ 剩 $(2,4)$，未现最小点 <strong>5</strong> $\to$ 连 $(5,2)$，删 5；</p>
+            <p>④ 剩 $(4)$，未现最小点 <strong>2</strong> $\to$ 连 $(2,4)$，删 2；</p>
+            <p>⑤ 末步连余下两点 <strong>$(4,6)$</strong>！校验：4 出现 3 次 $\Rightarrow \deg(4)=4$ ✓。</p>
+            <p class="muted"><strong>度数计数变式</strong>：6 点中恰使 $\deg(4)=4$ $\Rightarrow$ 4 占 3 位另 1 位任选其余 5 点 $\Rightarrow \binom{4}{3}\cdot 5=\mathbf{20}$ 棵。</p>
+          </div>
+          <div class="svg-box" style="padding:1mm;">
+            <svg viewBox="0 0 280 140" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+              <text x="140" y="13" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">P=(4,4,2,4) 还原树 · deg(4)=4, deg(2)=2</text>
+
+              <!-- 还原的树结构：中心4连接1,3,2,6；2连接5（整体下移12px避开顶部标题） -->
+              <line x1="128" y1="74" x2="62" y2="38" stroke="#1d4ed8" stroke-width="2.2"/>
+              <line x1="128" y1="74" x2="62" y2="110" stroke="#1d4ed8" stroke-width="2.2"/>
+              <line x1="128" y1="74" x2="128" y2="120" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 2"/>
+              <line x1="128" y1="74" x2="196" y2="74" stroke="#1d4ed8" stroke-width="2.2"/>
+              <line x1="196" y1="74" x2="252" y2="74" stroke="#0f766e" stroke-width="2.2"/>
+
+              <!-- 边序标注 -->
+              <text x="86" y="46" font-size="8.2" font-weight="700" fill="#1d4ed8">①</text>
+              <text x="86" y="107" font-size="8.2" font-weight="700" fill="#1d4ed8">②</text>
+              <text x="220" y="66" font-size="8.2" font-weight="700" fill="#0f766e">③</text>
+              <text x="160" y="66" font-size="8.2" font-weight="700" fill="#1d4ed8">④</text>
+              <text x="136" y="103" font-size="8.2" font-weight="800" fill="#dc2626">⑤末边</text>
+
+              <!-- 节点 -->
+              <circle cx="62" cy="38" r="13" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+              <text x="62" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">1</text>
+
+              <circle cx="62" cy="110" r="13" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+              <text x="62" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">3</text>
+
+              <circle cx="128" cy="74" r="15" fill="#1d4ed8"/>
+              <text x="128" y="78" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">4</text>
+
+              <circle cx="128" cy="120" r="13" fill="#fff1f2" stroke="#dc2626" stroke-width="1.6"/>
+              <text x="128" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">6</text>
+
+              <circle cx="196" cy="74" r="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+              <text x="196" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">2</text>
+
+              <circle cx="252" cy="74" r="13" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+              <text x="252" y="78" text-anchor="middle" font-size="10.5" font-weight="800" fill="#115e59">5</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>踩坑：</strong>① 编码长度是 <strong>$n-2$</strong> 不是 $n-1$；② 解码每步判“未出现”只看<strong>剩余未划掉的后缀</strong>；③ 最后别忘补上余下 2 点的末边！</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-ppt">PPT1 {{ref:ppt-1:51-57}}</span>
+          <span class="ref-pill ref-worked">A4 {{ref:worked-a:7}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下半部：字典序生成与康托展开 5 段卡 -->
+  <div class="atomic-card grow">
+    <div class="card-head">
+      <h2>全排列字典序：下一个排列 &amp; 康托展开（排名 $\leftrightarrow$ 排列）</h2>
+      <span class="card-badge">必拿计算分</span>
+    </div>
+    <div class="card-body">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence">
+          把 $n!$ 个排列像查英语词典一样排序：找<strong>下一个排列</strong>只需改动最右端最小后缀；<strong>排名与排列互算</strong>就是把数字写成“阶乘进制”。
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b2">② 信号</span>
+        <div class="band-content band-signal">
+          <span class="sig-chip">紧随其后的下一个排列</span>
+          <span class="sig-chip">求排列的字典序排名/编号</span>
+          <span class="sig-chip">已知编号反求排列</span>
+          <span class="sig-chip">0 基 vs 1 基编号</span>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b3">③ 算法</span>
+        <div class="band-content grid-2">
+          <div class="formula-box small">
+            <div><strong style="color:#1e3a8a;">求下一个排列（3 步口诀）</strong></div>
+            <div class="mt-1">1. 从右往左找第一个<strong>上升对</strong> $p_i &lt; p_{i+1}$（若无则已是最大降序）；</div>
+            <div>2. 在右侧后缀中找<strong>刚好大于 $p_i$ 的最小数</strong> $p_j$（即从右首个 $p_j&gt;p_i$），交换 $p_i,p_j$；</div>
+            <div>3. 把新后缀 $p_{i+1}\dots p_n$ <strong>直接首尾翻转</strong>成升序！</div>
+          </div>
+          <div class="formula-box small">
+            <div><strong style="color:#0f766e;">康托展开（0 基排名 $\leftrightarrow$ 排列）</strong></div>
+            <div class="formula-main" style="font-size:8.4pt;">$$\mathrm{rank}_0(p)=\sum_{i=1}^{n} c_i\,(n-i)!$$</div>
+            <div class="formula-expand"><span class="exp-tag">展开</span>$=c_1(n-1)!+c_2(n-2)!+\cdots+c_{n-1}\cdot 1!+c_n\cdot 0!$</div>
+            <div class="sym-list">
+              <span>$c_i=$ 第 $i$ 位<strong>右侧比 $p_i$ 小</strong>的元素个数</span>
+              <span>1 基排名 $=\mathrm{rank}_0 + 1$</span>
+              <span>反求：逐次除以 $(n-i)!$，商 $c_i$ 即在剩余升序池取第 $c_i$ 个（0 基下标）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b4">④ 演示</span>
+        <div class="band-content demo-box small">
+          <div class="grid-2">
+            <div class="p-gap">
+              <p><strong style="color:#14532d;">顺算（A3 原题）</strong>：$p=(3,1,4,5,2)$（0 基）：</p>
+              <p>• 各位右侧更小数：$c=(2,0,1,1,0)$；</p>
+              <p>• $\mathrm{rank}_0 = 2\cdot 4! + 0\cdot 3! + 1\cdot 2! + 1\cdot 1! = 48+2+1=\mathbf{51}$；</p>
+              <p>• 下一项：最右上升 $4&lt;5$，换 4 与 5 得 $(3,1,5,\underline{4,2})$，反转尾部得 <strong>$(3,1,5,2,4)$</strong>。</p>
+            </div>
+            <div class="p-gap">
+              <p><strong style="color:#14532d;">反算（变式）</strong>：由 0 基编号 $52$ 还原 $n=5$ 排列：</p>
+              <p>• $52 \div 24 = \mathbf{2}$ 余 $4$；$4 \div 6 = \mathbf{0}$ 余 $4$；$4 \div 2 = \mathbf{2}$ 余 $0$；余 $0,0$；</p>
+              <p>• 系数 $c=(2,0,2,0,0)$，从池 $[1,2,3,4,5]$ 按 0 基下标依次抽走：</p>
+              <p>• 抽 $[2]\to 3$，$[0]\to 1$，$[2]\to 5$，$[0]\to 2$，$[0]\to 4$ $\Rightarrow$ <strong>$(3,1,5,2,4)$</strong> ✓！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>踩坑：</strong>① 交换 $p_i,p_j$ 后<strong>千万别忘反转尾部</strong>；② 先确认题目把 $(1,2,\dots,n)$ 算第 <strong>0</strong> 号还是第 <strong>1</strong> 号（1 基反求需先减 1）！</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-ppt">PPT1 {{ref:ppt-1:60-71}}</span>
+          <span class="ref-pill ref-worked">A3 {{ref:worked-a:6}}</span>
+        </div>
+      </div>
+
+      <table class="compact-table mt-1">
+        <thead>
+          <tr>
+            <th>阶乘速查</th>
+            <th class="num">$0!$</th><th class="num">$1!$</th><th class="num">$2!$</th><th class="num">$3!$</th><th class="num">$4!$</th><th class="num">$5!$</th><th class="num">$6!$</th><th class="num">$7!$</th><th class="num">$8!$</th><th class="num">$9!$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-hl">
+            <td><strong>数值</strong></td>
+            <td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">6</td><td class="num">24</td><td class="num">120</td><td class="num">720</td><td class="num">5040</td><td class="num">40320</td><td class="num">362880</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6: 模块二(1/3) 普通母函数 OGF 从零直觉与建模翻译表 ==================== -->
+<section class="sheet theme-m2" data-bookmark="06 普通母函数OGF建模">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块二 · 母函数与递推 (1/3)</span>
+        <span class="mod-tag">PPT 2 第 15–28 张</span>
+      </div>
+      <h1 class="page-title">普通母函数 (OGF) 从零直觉与建模翻译表</h1>
+      <p class="banner-sub">别被“形式幂级数”吓住：把每个变量的合法取值写成多项式，乘起来看 $x^n$ 前的系数</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 06 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT2 {{ref:ppt-2:15-28}}</span>
+        <span class="ref-pill">A5–A6 {{ref:worked-a:8-9}}</span>
+        <span class="ref-pill">样章 {{ref:gen-book:1-7}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心 5 段原子卡 -->
+  <div class="atomic-card">
+    <div class="card-head">
+      <h2>OGF 核心直觉：把“加法=或、乘法=且”装进 $x$ 的指数里</h2>
+      <span class="card-badge">建模万能器</span>
+    </div>
+    <div class="card-body">
+      <div class="band">
+        <span class="band-tag b1">① 本质</span>
+        <div class="band-content band-essence">
+          变量 $a$ 能取 $0,1,2$ 就写 $1+x+x^2$；多项式相乘时，<strong>同底数幂指数自动相加</strong>（$x^a\cdot x^b\cdot x^c=x^{a+b+c}$），所以 $[x^n]A(x)$ 刚好统计出所有“和 $=n$”的组合方案数！
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b2">② 信号</span>
+        <div class="band-content band-signal">
+          <span class="sig-chip">$x_1+\dots+x_k=n$ 整数解</span>
+          <span class="sig-chip">各变量有上下界 / 奇偶 / 倍数限制</span>
+          <span class="sig-chip">多颗骰子总点数</span>
+          <span class="sig-chip">硬币凑钱 / 砝码称重</span>
+          <span class="sig-chip">球同盒异（有上限）</span>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b3">③ 公式</span>
+        <div class="band-content formula-box">
+          <div class="formula-main" style="font-size:8.5pt;">$$A(x)=\sum_{n=0}^{\infty} a_n x^n = a_0+a_1 x+a_2 x^2+\cdots+a_n x^n+\cdots$$</div>
+          <div class="formula-expand"><span class="exp-tag">Cauchy 卷积</span>$[x^n]\bigl(A(x)B(x)\bigr)=\sum_{k=0}^{n} a_k b_{n-k}=a_0 b_n+a_1 b_{n-1}+\cdots+a_n b_0$</div>
+          <div class="sym-list">
+            <span><strong>$[x^n]F(x)$</strong>：展开后 $x^n$ 的系数</span>
+            <span><strong>提公因式法则</strong>：$[x^n]\bigl(x^c G(x)\bigr)=[x^{n-c}]G(x)$（平移下界！）</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <span class="band-tag b4">④ 演示</span>
+        <div class="band-content demo-box small">
+          <div class="grid-2">
+            <div class="p-gap">
+              <p><strong style="color:#14532d;">例 1 · 局部约束（A5）</strong>：$a+b+c=7$，$0\le a\le 2$，$b$ 非负偶，$c\ge 1$。</p>
+              <p>写因子：$[x^7](1+x+x^2)(1+x^2+x^4+\cdots)(x+x^2+\cdots)$。</p>
+              <p>化简：$[x^6]\frac{1-x^3}{1-x}\cdot\frac{1}{1-x^2}\cdot\frac{1}{1-x}$；也可直接按 $a=0,1,2$ 枚举偶数 $b$（上限 $6,5,4$），个数为 $4+3+3=\mathbf{10}$。</p>
+            </div>
+            <div class="p-gap">
+              <p><strong style="color:#14532d;">例 2 · 三颗有区分骰子和为 11（A6）</strong>：每骰 $1\text{–}6$。</p>
+              <p>写因子并提 $x^3$：$[x^{11}](x+\dots+x^6)^3 = [x^8](1+\dots+x^5)^3$。</p>
+              <p>套封闭式：$[x^8]\frac{(1-x^6)^3}{(1-x)^3} = [x^8](1-3x^6+\cdots)(1-x)^{-3}$。</p>
+              <p>负二项提系数：$\binom{8+2}{2}-3\binom{2+2}{2}=45-18=\mathbf{27}$。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>踩坑：</strong>① OGF 仅处理<strong>无序组合/不定方程</strong>（相同球分编号盒）；若球有标号且计排列顺序，请用 <strong>EGF {{ref:quick:7}}</strong>！② 提出 $x^c$ 后务必把目标次数 $n$ 同步改成 $n-c$！</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-worked">A5 {{ref:worked-a:8}}</span>
+          <span class="ref-pill ref-worked">A6 {{ref:worked-a:9}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 建模 4 步迷你流程 SVG -->
+  <div class="svg-box" style="padding: 1.2mm 2mm;">
+    <svg viewBox="0 0 700 44" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+      <rect x="4" y="4" width="152" height="36" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+      <text x="80" y="19" text-anchor="middle" font-size="9.5" font-weight="800" fill="#115e59">① 逐变量写合法指数</text>
+      <text x="80" y="33" text-anchor="middle" font-size="8.2" fill="#334155">如 b 偶 → 1+x²+x⁴+…</text>
+
+      <path d="M 160 22 L 178 22" stroke="#0f766e" stroke-width="1.8"/>
+      <polygon points="178,18 186,22 178,26" fill="#0f766e"/>
+
+      <rect x="188" y="4" width="156" height="36" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+      <text x="266" y="19" text-anchor="middle" font-size="9.5" font-weight="800" fill="#115e59">② 各因子相乘化封闭式</text>
+      <text x="266" y="33" text-anchor="middle" font-size="8.2" fill="#334155">用等比和 (1-x^k)/(1-x)</text>
+
+      <path d="M 348 22 L 366 22" stroke="#0f766e" stroke-width="1.8"/>
+      <polygon points="366,18 374,22 366,26" fill="#0f766e"/>
+
+      <rect x="376" y="4" width="152" height="36" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+      <text x="452" y="19" text-anchor="middle" font-size="9.5" font-weight="800" fill="#115e59">③ 提低次幂 xᶜ 降阶</text>
+      <text x="452" y="33" text-anchor="middle" font-size="8.2" fill="#334155">约分分子分母再展开</text>
+
+      <path d="M 532 22 L 550 22" stroke="#0f766e" stroke-width="1.8"/>
+      <polygon points="550,18 558,22 550,26" fill="#0f766e"/>
+
+      <rect x="560" y="4" width="136" height="36" rx="6" fill="#0f766e"/>
+      <text x="628" y="19" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">④ 提取 [xⁿ⁻ᶜ] 系数</text>
+      <text x="628" y="33" text-anchor="middle" font-size="8.2" fill="#ccfbf1">负二项 / 部分分式 {{ref:quick:7}}</text>
+    </svg>
+  </div>
+
+  <!-- 高频约束 -> OGF 因子直接翻译表 -->
+  <div class="card card-accent grow" style="display:flex; flex-direction:column; gap:1.8mm;">
+    <div class="card-title" style="margin-bottom:0;">
+      <span>考场高频约束 → OGF 因子速查翻译表（直接抄进连乘式）</span>
+      <span class="ref-pill ref-ppt">PPT2 {{ref:ppt-2:23-28}}</span>
+    </div>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:28%;">题目对单个变量 $u$ 的要求</th>
+          <th style="width:30%;">展开形式（直观写）</th>
+          <th style="width:22%;">封闭形式（计算用）</th>
+          <th style="width:20%;">典型考题场景</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>非负整数</strong> $u\ge 0$（无上限）</td>
+          <td>$1+x+x^2+x^3+\cdots$</td>
+          <td>$\dfrac{1}{1-x}$</td>
+          <td>可重复选、允许空盒</td>
+        </tr>
+        <tr>
+          <td><strong>至少 $a$ 次</strong> $u\ge a$</td>
+          <td>$x^a+x^{a+1}+x^{a+2}+\cdots$</td>
+          <td>$\dfrac{x^a}{1-x}$</td>
+          <td>正整数解 ($a=1$)、每类至少 $a$ 个</td>
+        </tr>
+        <tr>
+          <td><strong>至多 $b$ 次</strong> $0\le u\le b$</td>
+          <td>$1+x+x^2+\cdots+x^b$</td>
+          <td>$\dfrac{1-x^{b+1}}{1-x}$</td>
+          <td>某物库存只有 $b$ 件</td>
+        </tr>
+        <tr class="row-hl">
+          <td><strong>闭区间</strong> $a\le u\le b$</td>
+          <td>$x^a+x^{a+1}+\cdots+x^b$</td>
+          <td>$x^a\cdot\dfrac{1-x^{b-a+1}}{1-x}$</td>
+          <td>骰子 $1\text{–}6$：$x\frac{1-x^6}{1-x}$</td>
+        </tr>
+        <tr>
+          <td><strong>仅取偶数</strong> $u=0,2,4,\dots$</td>
+          <td>$1+x^2+x^4+x^6+\cdots$</td>
+          <td>$\dfrac{1}{1-x^2}$</td>
+          <td>成双出现、偶次约束</td>
+        </tr>
+        <tr>
+          <td><strong>仅取奇数</strong> $u=1,3,5,\dots$</td>
+          <td>$x+x^3+x^5+\cdots$</td>
+          <td>$\dfrac{x}{1-x^2}$</td>
+          <td>奇次出现</td>
+        </tr>
+        <tr>
+          <td><strong>$d$ 的倍数</strong> $u=0,d,2d,\dots$</td>
+          <td>$1+x^d+x^{2d}+\cdots$</td>
+          <td>$\dfrac{1}{1-x^d}$</td>
+          <td>面额 $d$ 元的硬币任意枚</td>
+        </tr>
+        <tr>
+          <td><strong>至多选 1 次</strong> $u\in\{0,1\}$</td>
+          <td>$1+x$（面额 $w$ 为 $1+x^w$）</td>
+          <td>$1+x^w$</td>
+          <td>二进制唯一表示 / 砝码单边</td>
+        </tr>
+        <tr>
+          <td><strong>天平双边砝码</strong>（左/不放/右）</td>
+          <td>$x^{-w}+1+x^w$</td>
+          <td>$x^{-w}(1+x^w+x^{2w})$</td>
+          <td>三进制称重（样章 {{ref:gen-book:3-4}}）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7: 模块二(2/3) 母函数常用展开与提系数速查 + EGF ==================== -->
+<section class="sheet theme-m2" data-bookmark="07 母函数展开提系数与EGF">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块二 · 母函数与递推 (2/3)</span>
+        <span class="mod-tag">PPT 2 第 19–22 张 · 样章</span>
+      </div>
+      <h1 class="page-title">母函数常用展开 · 提系数手术刀 · EGF 防身卡</h1>
+      <p class="banner-sub">列出封闭式之后怎么稳准狠地抠出 $[x^n]$？一页配齐 6 大黄金展开、部分分式速算与有序标号 EGF</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 07 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT2 {{ref:ppt-2:19-22}}</span>
+        <span class="ref-pill">样章 {{ref:gen-book:1-19}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 六大黄金展开速查表 -->
+  <div class="card card-accent">
+    <div class="card-title">
+      <span>六大黄金展开公式速查表（提系数 95% 都靠这 6 行！）</span>
+      <span class="small muted">注意展开后 $x^n$ 的通项系数</span>
+    </div>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:16%;">名称</th>
+          <th style="width:18%;">封闭形式 $F(x)$</th>
+          <th style="width:44%;">幂级数公式与逐项展开</th>
+          <th style="width:22%;">直接读取 $[x^n]F(x)$</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 几何级数</strong></td>
+          <td>$\dfrac{1}{1-cx}$</td>
+          <td>$\sum_{n=0}^{\infty} c^n x^n = 1 + cx + c^2 x^2 + c^3 x^3 + \cdots$</td>
+          <td>$c^n$（$c=1$ 时恒为 $1$）</td>
+        </tr>
+        <tr class="row-hl">
+          <td><strong>② 负二项展开 ★</strong></td>
+          <td>$\dfrac{1}{(1-cx)^k}$</td>
+          <td>$\sum_{n=0}^{\infty}\binom{n+k-1}{k-1}c^n x^n = 1 + \binom{k}{k-1}cx + \binom{k+1}{k-1}c^2 x^2 + \cdots$</td>
+          <td><strong>$\binom{n+k-1}{k-1}c^n$</strong>（最高频！）</td>
+        </tr>
+        <tr>
+          <td><strong>③ 二项展开</strong></td>
+          <td>$(1\pm x^d)^m$</td>
+          <td>$\sum_{j=0}^{m}(\pm 1)^j\binom{m}{j}x^{dj} = 1\pm\binom{m}{1}x^d+\binom{m}{2}x^{2d}\pm\cdots+(\pm 1)^m x^{dm}$</td>
+          <td>仅 $d\mid n$ 非零：$(\pm 1)^{n/d}\binom{m}{n/d}$</td>
+        </tr>
+        <tr>
+          <td><strong>④ 偶次负二项</strong></td>
+          <td>$\dfrac{1}{(1-x^2)^k}$</td>
+          <td>$\sum_{m=0}^{\infty}\binom{m+k-1}{k-1}x^{2m} = 1 + \binom{k}{k-1}x^2 + \binom{k+1}{k-1}x^4 + \cdots$</td>
+          <td>$n$ 偶 $\binom{n/2+k-1}{k-1}$，$n$ 奇为 $0$</td>
+        </tr>
+        <tr>
+          <td><strong>⑤ 指数级数</strong></td>
+          <td>$e^{cx}$；$\;\dfrac{e^x\pm e^{-x}}{2}$</td>
+          <td>$\sum_{n=0}^{\infty}\frac{c^n x^n}{n!}=1+cx+\frac{c^2 x^2}{2!}+\frac{c^3 x^3}{3!}+\cdots$；偶/奇仅留偶/奇次</td>
+          <td>$[x^n/n!]e^{cx}=c^n$（EGF 主力）</td>
+        </tr>
+        <tr>
+          <td><strong>⑥ 根式/Catalan</strong></td>
+          <td>$(1-4x)^{-1/2}$；$\;\frac{1-\sqrt{1-4x}}{2x}$</td>
+          <td>$\sum_{n=0}^{\infty}\binom{2n}{n}x^n=1+2x+6x^2+20x^3+\cdots$；$\;\sum_{n=0}^{\infty}C_n x^n=1+x+2x^2+5x^3+\cdots$</td>
+          <td>$\binom{2n}{n}$；$\;C_n=\frac{1}{n+1}\binom{2n}{n}$</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 中部左右双栏：三大提系数手术刀 + EGF 防身 5 段卡 -->
+  <div class="grid-2 grow">
+    <!-- 左：三大提系数手术刀 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>三大提系数手术刀（拆分 · 截断 · 变换）</h2>
+        <span class="card-badge">OGF 核心操作</span>
+      </div>
+      <div class="card-body">
+        <div class="formula-box small p-gap">
+          <p><strong style="color:#115e59;">1. 部分分式拆解（“盖住法”秒算系数）</strong></p>
+          <p>若 $F(x)=\dfrac{P(x)}{(1-r_1 x)(1-r_2 x)}=\dfrac{A}{1-r_1 x}+\dfrac{B}{1-r_2 x}$（$r_1\ne r_2$）：</p>
+          <p>• 盖住 $(1-r_1 x)$ 令 $x=\frac{1}{r_1}$ 直接得 $A$；最终 $a_n=A r_1^n + B r_2^n$。</p>
+          <p>• 重根 $\frac{1}{(1-rx)^2}\to (n+1)r^n$，一般 $\frac{A}{1-rx}+\frac{B}{(1-rx)^2}$。</p>
+        </div>
+
+        <div class="formula-box small p-gap">
+          <p><strong style="color:#115e59;">2. 有界分子 $\times$ 负二项分母（超界容斥法）</strong></p>
+          <p>求 $[x^n]\dfrac{(1-x^d)^m}{(1-x)^k}$：把分子用二项式展开成 $\sum_j (-1)^j\binom{m}{j}x^{dj}$，与 $(1-x)^{-k}$ 配对取 $[x^{n-dj}]$：</p>
+          <div class="formula-main" style="font-size:8.4pt;">$$[x^n]\frac{(1-x^d)^m}{(1-x)^k}=\sum_{j=0}^{\lfloor n/d\rfloor}(-1)^j\binom{m}{j}\binom{n-dj+k-1}{k-1}$$</div>
+          <div class="formula-expand"><span class="exp-tag">展开</span>$=\binom{n+k-1}{k-1}-\binom{m}{1}\binom{n-d+k-1}{k-1}+\binom{m}{2}\binom{n-2d+k-1}{k-1}-\cdots$</div>
+        </div>
+
+        <div class="formula-box small p-gap">
+          <p><strong style="color:#115e59;">3. 移位 · 前缀和 · 求导对查表</strong></p>
+          <table class="compact-table mt-1">
+            <tbody>
+              <tr><td>$x^k A(x)$</td><td>右移 $k$ 位：$a_{n-k}$（$n&lt;k$ 为 0）</td></tr>
+              <tr><td>$\dfrac{A(x)}{1-x}$</td><td>前缀和：$\sum_{j=0}^n a_j = a_0+a_1+\cdots+a_n$</td></tr>
+              <tr><td>$x A'(x)$</td><td>系数乘 $n$：$n\,a_n$</td></tr>
+              <tr><td>$A(cx)$</td><td>缩放：$c^n a_n$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="demo-box small">
+          <p><strong style="color:#14532d;">15 秒例（部分分式）</strong>：$F(x)=\dfrac{1}{(1-2x)(1-3x)}=\dfrac{-2}{1-2x}+\dfrac{3}{1-3x}$ $\Rightarrow [x^n]F(x)=3^{n+1}-2^{n+1}$。（验 $n=0$: $3-2=1$ ✓；$n=1$: $9-4=5$ ✓）</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：EGF 防身 5 段原子卡 -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>指数型母函数 (EGF) 防身速查卡</h2>
+        <span class="card-badge">有序/标号专用</span>
+      </div>
+      <div class="card-body">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence">
+            把每项除以 $n!$ 放进级数，乘法自动带上 $\binom{n}{k}=\frac{n!}{k!(n-k)!}$，专解<strong>计排列顺序</strong>或<strong>带标号对象分组</strong>！
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b2">② 信号</span>
+          <div class="band-content band-signal">
+            <span class="sig-chip">多重集排成一列</span>
+            <span class="sig-chip">数字串中某数偶/奇次</span>
+            <span class="sig-chip">标号人分组</span>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b3">③ 公式</span>
+          <div class="band-content formula-box small">
+            <div class="formula-main" style="font-size:8.5pt;">$$G_e(x)=\sum_{n=0}^{\infty} a_n\frac{x^n}{n!},\qquad a_n = n!\,[x^n]G_e(x)$$</div>
+            <div class="formula-expand"><span class="exp-tag">展开</span>$G_e(x)=a_0+a_1\frac{x}{1!}+a_2\frac{x^2}{2!}+a_3\frac{x^3}{3!}+\cdots$</div>
+            <div class="sym-list">
+              <span>任取：$e^x$</span>
+              <span>至少 1 次：$e^x-1$</span>
+              <span>偶次：$\frac{e^x+e^{-x}}{2}$</span>
+              <span>奇次：$\frac{e^x-e^{-x}}{2}$</span>
+              <span>至多 $b$ 次：$\sum_{k=0}^b\frac{x^k}{k!}=1+x+\frac{x^2}{2!}+\cdots+\frac{x^b}{b!}$</span>
+            </div>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b4">④ 20秒例</span>
+          <div class="band-content demo-box small p-gap">
+            <p><strong>例1</strong>：用 $\{1,2,3\}$ 组 $n$ 位数，要求 1 出现偶数次。</p>
+            <p>$G_e(x)=\frac{e^x+e^{-x}}{2}\cdot e^x\cdot e^x = \frac{1}{2}(e^{3x}+e^x) \Rightarrow a_n = \mathbf{\frac{3^n+1}{2}}$。</p>
+            <p><strong>例2（错排 EGF）</strong>：$D(x)=\sum\frac{D_n}{n!}x^n=\dfrac{e^{-x}}{1-x}$（因为 $D_n=n!\sum_{k=0}^n\frac{(-1)^k}{k!}$ 正是 $e^{-x}$ 与 $\frac{1}{1-x}$ 的卷积！）。</p>
+          </div>
+        </div>
+        <div class="pitfall-bar">
+          <div class="pitfall-text"><strong>踩坑：</strong>EGF 提取的系数是 $\frac{a_n}{n!}$，最后<strong>千万别忘乘 $n!$</strong>（即直接读 $e^{cx}\to c^n$）！</div>
+          <div class="ref-row">
+            <span class="ref-pill ref-book">样章 {{ref:gen-book:15-19}}</span>
+            <span class="ref-pill ref-worked">MIT {{ref:mit-homework:4}}</span>
+          </div>
+        </div>
+        <table class="compact-table mt-1">
+          <thead>
+            <tr><th style="width:28%;">对比维度</th><th style="width:36%;">普通母函数 OGF</th><th style="width:36%;">指数型母函数 EGF</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>适用对象</strong></td><td>无序组合 / 方程整数解</td><td>有序排列 / 带标号分组</td></tr>
+            <tr><td><strong>基元因子</strong></td><td>$x^k$（等比 $\frac{1}{1-x}$）</td><td>$\frac{x^k}{k!}$（指数 $e^x$）</td></tr>
+            <tr><td><strong>提系数方式</strong></td><td>直接读 $[x^n]A(x)$</td><td>读 $n!\,[x^n]G_e(x)$</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部自检条 -->
+  <div class="pitfall-bar" style="flex-shrink:0;">
+    <div class="pitfall-text"><strong>提系数 10 秒防错自检：</strong>算出通项 $a_n$ 后，立刻代入 $n=0,1,2$ 手算前 3 项，和原题/原级数展开逐项比对；只要前 3 项全对，部分分式符号出错的概率几乎归零！</div>
+    <div class="ref-row">
+      <span class="ref-pill ref-quick">OGF 建模 {{ref:quick:6}}</span>
+      <span class="ref-pill ref-quick">母函数解递推 {{ref:quick:8}}</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8: 模块二(3/3) 递推关系建模与三大解法 ==================== -->
+<section class="sheet theme-m2" data-bookmark="08 递推建模与三大解法">
+  <div class="page-banner">
+    <div class="banner-left">
+      <div class="banner-kicker">
+        <span class="mod-tag">模块二 · 母函数与递推 (3/3)</span>
+        <span class="mod-tag">PPT 2 第 29–60 张</span>
+      </div>
+      <h1 class="page-title">递推关系建模 · 特征根法 · 母函数解递推骨架</h1>
+      <p class="banner-sub">建模盯住“最后一步”写清初值；常系数用特征根秒杀，复杂/联立用母函数 5 步骨架稳拿满分</p>
+    </div>
+    <div class="banner-right">
+      <span class="page-tag">速查 08 / 16</span>
+      <div class="banner-refs">
+        <span class="ref-pill">PPT2 {{ref:ppt-2:29-60}}</span>
+        <span class="ref-pill">A7–A8a {{ref:worked-a:10-12}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 上半部左右两张 5 段式原子卡 -->
+  <div class="grid-2">
+    <!-- 左：递推建模（拆末步 + Hanoi + 奇偶5联立） -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>递推建模：拆最后一步 &amp; 双状态联立</h2>
+        <span class="card-badge">含 PPT2 原题</span>
+      </div>
+      <div class="card-body">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence">
+            按<strong>最后一位 / 最大盘</strong>把合法对象切成互斥几类，每类剥掉尾部后正好缩回规模 $n-1$ 或 $n-2$。
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b2">② 信号</span>
+          <div class="band-content band-signal">
+            <span class="sig-chip">无相邻 1 串</span>
+            <span class="sig-chip">Hanoi 塔</span>
+            <span class="sig-chip">数字 5 出现偶/奇次</span>
+            <span class="sig-chip">铺砖 / 兔子</span>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b3">③ 模板</span>
+          <div class="band-content formula-box small p-gap">
+            <p><strong>1. 无相邻 1 二进串 (A7)</strong>：末位 <span class="kbd">0</span> ($a_{n-1}$) 或 <span class="kbd">01</span> ($a_{n-2}$) $\Rightarrow a_n=a_{n-1}+a_{n-2}$，$a_0=1,a_1=2$（$a_6=21$）。</p>
+            <p><strong>2. Hanoi 塔</strong>：移顶 $n-1$ 盘 → 移底盘 → 移回 $n-1$ 盘 $\Rightarrow h_n=2h_{n-1}+1,\;h_1=1\Rightarrow h_n=2^n-1$。</p>
+            <p><strong>3. 数字 5 奇偶递推 (A8a, PPT2 原题!)</strong>：$n$ 位<strong>正整数</strong>（首位 $1\text{–}9$），设偶/奇个 5 为 $E_n, O_n$：初值 $E_1=8,\;O_1=1$；对 $n\ge 2$，末位填非 5（9 种保持）或填 5（1 种翻转）：</p>
+            <div class="formula-main" style="font-size:8.3pt;">$$E_n=9E_{n-1}+O_{n-1},\quad O_n=E_{n-1}+9O_{n-1}$$</div>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b4">④ 秒杀</span>
+          <div class="band-content demo-box small">
+            <strong>和差解耦（最稳！）</strong>：两式相加 $E_n+O_n=10(E_{n-1}+O_{n-1})=9\cdot 10^{n-1}$；两式相减 $E_n-O_n=8(E_{n-1}-O_{n-1})=7\cdot 8^{n-1}$；半和半差即得：
+            $E_n=\dfrac{9\cdot 10^{n-1}+7\cdot 8^{n-1}}{2}$，$\;O_n=\dfrac{9\cdot 10^{n-1}-7\cdot 8^{n-1}}{2}$。
+          </div>
+        </div>
+        <div class="pitfall-bar">
+          <div class="pitfall-text"><strong>踩坑：</strong>务必看清是“$n$ 位正整数”（首位禁 0，$E_1=8$）还是“允许前导 0 的数字串”（$E_0=1,O_0=0$）！</div>
+          <div class="ref-row">
+            <span class="ref-pill ref-ppt">PPT2 {{ref:ppt-2:50-53}}</span>
+            <span class="ref-pill ref-worked">A8a {{ref:worked-a:12}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：解法一 特征根法（齐次 + 非齐次） -->
+    <div class="atomic-card">
+      <div class="card-head">
+        <h2>解法一：常系数线性递推（特征根 + 特解）</h2>
+        <span class="card-badge">手算最快</span>
+      </div>
+      <div class="card-body">
+        <div class="band">
+          <span class="band-tag b1">① 本质</span>
+          <div class="band-content band-essence">
+            把 $a_n=r^n$ 代进齐次方程解出特征根，线性组合即通解；有非齐次项 $f(n)$ 时，<strong>通解 = 齐次通解 + 一个特解</strong>。
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b2">② 信号</span>
+          <div class="band-content band-signal">
+            <span class="sig-chip">$a_n+c_1a_{n-1}+c_2a_{n-2}=0$</span>
+            <span class="sig-chip">$b_n=2b_{n-1}+n$</span>
+            <span class="sig-chip">$a_n=c a_{n-1}+q^n$</span>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b3">③ 配方</span>
+          <div class="band-content formula-box small p-gap">
+            <p><strong>齐次 $a_n+c_1a_{n-1}+c_2a_{n-2}=0 \Rightarrow r^2+c_1 r+c_2=0$</strong>：</p>
+            <p>• 两异根 $r_1\ne r_2 \Rightarrow a_n^{(h)}=A r_1^n + B r_2^n$；</p>
+            <p>• $m$ 重根 $r \Rightarrow (A_0+A_1 n+\dots+A_{m-1}n^{m-1})r^n$。</p>
+            <p><strong>非齐次特解 $a_n^*$ 试探表</strong>（若底数是 $m$ 重特征根，整体再乘 $n^m$）：</p>
+            <table class="compact-table mt-1">
+              <tbody>
+                <tr><td>$f(n)=d$（常数）</td><td>试 $a_n^*=C$（$r=1$ 重根试 $Cn$）</td></tr>
+                <tr><td>$f(n)=P_k(n)$（$k$ 次多项式）</td><td>试 $C_k n^k+\dots+C_0$</td></tr>
+                <tr><td>$f(n)=d\cdot q^n$</td><td>试 $C\cdot q^n$（$r=q$ 重根试 $C n^m q^n$）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="band">
+          <span class="band-tag b4">④ 20秒例</span>
+          <div class="band-content demo-box small p-gap">
+            <p><strong>A8 原题</strong>：$b_n=2b_{n-1}+n,\; b_0=0$。</p>
+            <p>齐次根 $r=2 \Rightarrow b_n^{(h)}=A\cdot 2^n$；$f(n)=n$ 试 $b_n^*=pn+q$ 代入：$pn+q=2p(n-1)+2q+n\Rightarrow p=-1,\;q=-2$。</p>
+            <p>合并 $b_n=A\cdot 2^n - n - 2$，代 $b_0=0 \Rightarrow A=2$，得 <strong>$b_n=2^{n+1}-n-2$</strong>（或平移 $c_n=b_n+n+2\Rightarrow c_n=2c_{n-1}$）。</p>
+          </div>
+        </div>
+        <div class="pitfall-bar">
+          <div class="pitfall-text"><strong>踩坑：</strong>代初值定 $A,B$ 必须用<strong>完整通解 $a_n^{(h)}+a_n^*$</strong>，绝不能先用齐次通解去凑初值！</div>
+          <div class="ref-row">
+            <span class="ref-pill ref-worked">A7 {{ref:worked-a:10}}</span>
+            <span class="ref-pill ref-worked">A8 {{ref:worked-a:11}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下半部：解法二 母函数法解递推 5 步完整骨架 -->
+  <div class="atomic-card grow">
+    <div class="card-head">
+      <h2>解法二：母函数法解递推完整 5 步骨架（Fibonacci + 联立递推通用）</h2>
+      <span class="card-badge">万能通法</span>
+    </div>
+    <div class="card-body">
+      <!-- 5 步流程条 SVG -->
+      <div class="svg-box" style="padding:1mm 1.5mm;">
+        <svg viewBox="0 0 700 40" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+          <rect x="2" y="3" width="124" height="34" rx="5" fill="#f0fdfa" stroke="#0f766e"/>
+          <text x="64" y="17" text-anchor="middle" font-size="9" font-weight="800" fill="#115e59">① 设 A(x) = Σ aₙxⁿ</text>
+          <text x="64" y="30" text-anchor="middle" font-size="7.8" fill="#334155">写清起始下标 0 或 1</text>
+          <polygon points="130,16 138,20 130,24" fill="#0f766e"/>
+
+          <rect x="142" y="3" width="132" height="34" rx="5" fill="#f0fdfa" stroke="#0f766e"/>
+          <text x="208" y="17" text-anchor="middle" font-size="9" font-weight="800" fill="#115e59">② 两边乘 xⁿ 并求和</text>
+          <text x="208" y="30" text-anchor="middle" font-size="7.8" fill="#334155">对递推成立的 n ≥ k 求和</text>
+          <polygon points="278,16 286,20 278,24" fill="#0f766e"/>
+
+          <rect x="290" y="3" width="134" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+          <text x="357" y="17" text-anchor="middle" font-size="9" font-weight="800" fill="#92400e">③ 下标对齐抠掉初项</text>
+          <text x="357" y="30" text-anchor="middle" font-size="7.8" fill="#78350f">最易漏项，逐个核对！</text>
+          <polygon points="428,16 436,20 428,24" fill="#0f766e"/>
+
+          <rect x="440" y="3" width="124" height="34" rx="5" fill="#f0fdfa" stroke="#0f766e"/>
+          <text x="502" y="17" text-anchor="middle" font-size="9" font-weight="800" fill="#115e59">④ 解出 A(x)=P(x)/Q(x)</text>
+          <text x="502" y="30" text-anchor="middle" font-size="7.8" fill="#334155">联立组用行列式消元</text>
+          <polygon points="568,16 576,20 568,24" fill="#0f766e"/>
+
+          <rect x="580" y="3" width="118" height="34" rx="5" fill="#0f766e"/>
+          <text x="639" y="17" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">⑤ 拆部分分式提 [xⁿ]</text>
+          <text x="639" y="30" text-anchor="middle" font-size="7.8" fill="#ccfbf1">代 n=0,1,2 验算</text>
+        </svg>
+      </div>
+
+      <div class="grid-2 mt-1">
+        <div class="demo-box small p-gap">
+          <p><strong style="color:#14532d;">模板 A · Fibonacci（PPT2 p.57–60）</strong>：$F_0=0,F_1=1,F_n=F_{n-1}+F_{n-2}\;(n\ge 2)$。</p>
+          <p>对 $n\ge 2$ 乘 $x^n$ 求和：$(F(x)-0-x) = x(F(x)-0) + x^2 F(x)$</p>
+          <p>$\Rightarrow F(x)=\dfrac{x}{1-x-x^2}=\dfrac{1}{\sqrt 5}\left(\dfrac{1}{1-\phi x}-\dfrac{1}{1-\bar\phi x}\right)$，其中 $\phi,\bar\phi=\frac{1\pm\sqrt 5}{2}$。</p>
+          <p>提取 $[x^n]$ 得 Binet 公式：$F_n=\dfrac{1}{\sqrt 5}\!\left[\left(\dfrac{1+\sqrt 5}{2}\right)^n-\left(\dfrac{1-\sqrt 5}{2}\right)^n\right]$。</p>
+        </div>
+
+        <div class="demo-box small p-gap">
+          <p><strong style="color:#14532d;">模板 B · 双状态联立母函数（PPT2 p.52 原例）</strong>：$E(x)=\sum_{n=1}^{\infty}E_n x^n=E_1 x+E_2 x^2+\cdots$，$O(x)$ 同理。</p>
+          <p>乘 $x^n$ 对 $n\ge 2$ 求和并补初项 $8x, x$：</p>
+          <p>$(1-9x)E(x)-xO(x)=8x,\qquad -xE(x)+(1-9x)O(x)=x$。</p>
+          <p>系数行列式 $\Delta=(1-9x)^2-x^2=1-18x+80x^2=(1-10x)(1-8x)$；</p>
+          <p>解得 $E(x)=\dfrac{8x-71x^2}{(1-10x)(1-8x)}=\frac{1}{2}\left(\frac{9x}{1-10x}+\frac{7x}{1-8x}\right)\Rightarrow E_n=\frac{9\cdot 10^{n-1}+7\cdot 8^{n-1}}{2}$ ✓。</p>
+        </div>
+      </div>
+
+      <div class="pitfall-bar">
+        <div class="pitfall-text"><strong>下标对齐速查（展开对照）：</strong>$\sum_{n\ge 2}a_n x^n = a_2 x^2+a_3 x^3+\cdots = A(x)-a_0-a_1 x$；$\sum_{n\ge 2}a_{n-1}x^n = a_1 x^2+a_2 x^3+\cdots = x\bigl(A(x)-a_0\bigr)$；$\sum_{n\ge 2}a_{n-2}x^n = a_0 x^2+a_1 x^3+\cdots = x^2 A(x)$！</div>
+        <div class="ref-row">
+          <span class="ref-pill ref-ppt">PPT2 {{ref:ppt-2:36-40}}</span>
+          <span class="ref-pill ref-ppt">PPT2 {{ref:ppt-2:54-60}}</span>
+          <span class="ref-pill ref-book">教材 {{ref:course-book:42-44}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

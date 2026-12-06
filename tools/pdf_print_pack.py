@@ -1,6 +1,6 @@
 """Assemble a single A4 print pack from editable sections and original sources."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from io import BytesIO
 from itertools import groupby
 import json
@@ -20,23 +20,47 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen.canvas import Canvas
 
+from pdf_detailed_toc import render_detailed_toc
+from pdf_html_guide import count_html_guide_pages, extract_html_guide_bookmarks, render_html_guide
 from pdf_powerpoint import native_pdf, print_slide_pdf
 
 WIDTH, HEIGHT = A4
-LEFT, RIGHT = 17 * mm, WIDTH - 16 * mm
+LEFT, RIGHT = 19 * mm, WIDTH - 10 * mm
+BINDING_MARGIN, OUTER_MARGIN = 17 * mm, 8 * mm
+FOOTER_Y = 15 * mm
+TAB_LEFT = 15 * mm
+TAB_RIGHT = WIDTH - 8 * mm
+TAB_BOTTOM = 5.5 * mm
+TAB_HEIGHT = 6.8 * mm
+TAB_GAP = 1.6 * mm
 INK = HexColor("#181c22")
 MUTED = HexColor("#41464e")
 DIVIDER_COLOR = HexColor("#9CACB6")
 DIVIDER_WEIGHT = 0.5
-BODY_FRAME = (9 * mm, 17 * mm, RIGHT, HEIGHT - 21 * mm)
-TRIMMED_BODY_FRAME = (7 * mm, 16 * mm, WIDTH - 15 * mm, HEIGHT - 17 * mm)
+BODY_FRAME = (15 * mm, 21 * mm, WIDTH - 8 * mm, HEIGHT - 21 * mm)
+TRIMMED_BODY_FRAME = (14 * mm, 20.5 * mm, WIDTH - 7.5 * mm, HEIGHT - 17 * mm)
 PRESENTATIONS = {".ppt", ".pptx"}
 INDEX_COLORS = ("#27607f", "#7c3e72", "#176d61", "#8b4c1f")
 INDEX_ROWS_PER_PAGE = 21
 
 
-def _grid_frames(columns, rows, *, trimmed=False):
+def duplex_edges(number):
+    """Return horizontal content edges (left, right) for 1-based page `number`."""
+    if number % 2:
+        return BINDING_MARGIN, WIDTH - OUTER_MARGIN
+    return OUTER_MARGIN, WIDTH - BINDING_MARGIN
+
+
+def duplex_body_shift(number):
+    """Return horizontal translation keeping 181 mm body centered in duplex margins."""
+    left, right = duplex_edges(number)
+    return (left + right - LEFT - RIGHT) / 2
+
+
+def _grid_frames(columns, rows, *, trimmed=False, horizontal=None):
     left, bottom, right, top = TRIMMED_BODY_FRAME if trimmed else BODY_FRAME
+    if horizontal is not None:
+        left, right = horizontal
     gap = (3 if trimmed else 5) * mm
     width = (right - left - (columns - 1) * gap) / columns
     height = (top - bottom) / rows
@@ -96,23 +120,30 @@ class PrintSheet:
     columns: int
 
 
-def _print_sheets(count, grid, overrides, *, trimmed):
-    def span(first, stop, dimensions):
-        frames = _grid_frames(*dimensions, trimmed=trimmed) if dimensions else (BODY_FRAME,)
-        columns = dimensions[0] if dimensions else 1
-        return [PrintSheet(page, min(page + len(frames), stop), frames, columns)
-                for page in range(first, stop, len(frames))]
-
+def _print_sheets(count, grid, overrides, *, trimmed, duplex_start=None):
     sheets = []
+
+    def add_span(first, stop, dimensions):
+        columns, rows = dimensions or (1, 1)
+        for page in range(first, stop, columns * rows):
+            horizontal = duplex_edges(duplex_start + len(sheets)) if duplex_start is not None else None
+            if dimensions:
+                frames = _grid_frames(columns, rows, trimmed=trimmed, horizontal=horizontal)
+            elif horizontal is not None:
+                frames = ((horizontal[0], BODY_FRAME[1], horizontal[1], BODY_FRAME[3]),)
+            else:
+                frames = (BODY_FRAME,)
+            sheets.append(PrintSheet(page, min(page + len(frames), stop), frames, columns))
+
     start = 0
     for override in overrides:
         first, last = override["pages"]
         if not start < first <= last <= count:
             raise ValueError(f"缩印范围须有序、不重叠且在原稿页数内：{first}–{last}")
-        sheets.extend(span(start, first - 1, grid))
-        sheets.extend(span(first - 1, last, override["grid"]))
+        add_span(start, first - 1, grid)
+        add_span(first - 1, last, override["grid"])
         start = last
-    sheets.extend(span(start, count, grid))
+    add_span(start, count, grid)
     return tuple(sheets)
 
 
@@ -130,6 +161,7 @@ class Section:
     trimmed: bool = False
     preserve_links: bool = False
     embed_pages: bool = False
+    html_guide: bool = False
 
     def page(self, local_page):
         if self.printed_pages:
@@ -198,6 +230,8 @@ def prepare(manifest, staging):
             name = source.relative_to(course)
             raise SystemExit(f"缺少打印原件 {name}。下载入口见 {course.name}/references/来源.md。")
     sections = {}
+    toc_ids = []
+    sheet_specs = {}
     page = _index_start(config) + len(sheets)
     for group in config["groups"]:
         for entry in group["sections"]:
@@ -209,8 +243,14 @@ def prepare(manifest, staging):
             overrides = entry.get("page_grid_overrides", ())
             trimmed = entry.get("trim_white_margins", group.get("trim_white_margins", False))
             slides = source.suffix.lower() in PRESENTATIONS
-            if source.suffix == ".xml":
+            is_html_guide = entry.get("html_guide", False) or source.suffix == ".html"
+            if is_html_guide:
+                count = count_html_guide_pages(source)
+            elif source.suffix == ".xml":
                 count = len(ET.parse(source).getroot().findall("page"))
+            elif source.suffix == ".json":
+                count = 1
+                toc_ids.append(entry["id"])
             elif source.suffix == ".txt":
                 count = 1
             elif source.suffix == ".pdf" or slides:
@@ -220,10 +260,12 @@ def prepare(manifest, staging):
                 white_master = entry.get("print_white", False)
                 background = entry.get("print_background")
                 extra_margins = entry.get("extra_slide_margins")
-                if white_master or background or extra_margins:
+                slide_fixes = entry.get("slide_fixes")
+                if white_master or background or extra_margins or slide_fixes:
                     print_source = staging / f"{entry['id']}-print.pdf"
                     print_slide_pdf(pdf_path, print_source, white_master=white_master,
-                                    background=background, extra_margins=extra_margins)
+                                    background=background, extra_margins=extra_margins,
+                                    slide_fixes=slide_fixes)
                     pdf_path = print_source
                 pdf = PdfReader(pdf_path)
                 if any(page.rotation % 360 for page in pdf.pages):
@@ -262,6 +304,7 @@ def prepare(manifest, staging):
                 if expected is not None and len(originals) != expected:
                     raise ValueError(f"{source.name}: 预期 {expected} 个原页，实际 {len(originals)} 个")
                 print_sheets = _print_sheets(len(originals), grid, overrides, trimmed=trimmed)
+                sheet_specs[entry["id"]] = (grid, overrides)
                 count = len(print_sheets)
             else:
                 raise ValueError(f"不支持的打印源文件 {source.name}")
@@ -273,8 +316,42 @@ def prepare(manifest, staging):
                 unit=entry.get("unit", "张" if slides else "页"), trimmed=trimmed,
                 preserve_links=entry.get("preserve_links", False),
                 embed_pages=entry.get("embed_pages", False),
+                html_guide=is_html_guide,
             )
             page += count
+    duplex = config.get("duplex", False)
+    page_shift = duplex_body_shift if duplex else None
+    for _ in range(5):
+        changed = False
+        for tid in toc_ids:
+            new_count, _, _ = render_detailed_toc(
+                sections[tid].source, config, sections,
+                start_page=sections[tid].start + 1, page_shift=page_shift,
+            )
+            old_count = sections[tid].count
+            if new_count != old_count:
+                delta = new_count - old_count
+                after = False
+                for sid, sec in list(sections.items()):
+                    if sid == tid:
+                        sections[sid] = replace(sec, count=new_count)
+                        after = True
+                    elif after:
+                        sections[sid] = replace(sec, start=sec.start + delta)
+                page += delta
+                changed = True
+        if not changed:
+            break
+    if duplex:
+        for sid, (grid, overrides) in sheet_specs.items():
+            sec = sections[sid]
+            sections[sid] = replace(
+                sec,
+                sheets=_print_sheets(
+                    len(sec.originals), grid, overrides,
+                    trimmed=sec.trimmed, duplex_start=sec.start + 1,
+                ),
+            )
     return config, sheets, sections, page
 
 
@@ -293,24 +370,78 @@ def _header(canvas, course):
     _text(canvas, LEFT, HEIGHT - 39, course, 9, color=MUTED)
 
 
-def _footer(canvas, number, total):
-    _text(canvas, WIDTH - 8 * mm, 32, f"{number} / {total}", 9, color=MUTED, right=True)
+def _footer(canvas, number, total, *, duplex=False):
+    if duplex:
+        on_left = number % 2 == 0
+        x = OUTER_MARGIN if on_left else WIDTH - OUTER_MARGIN
+        _text(canvas, x, FOOTER_Y, f"{number} / {total}", 9, color=INK, bold=True, right=not on_left)
+    else:
+        _text(canvas, WIDTH - 8 * mm, FOOTER_Y, f"{number} / {total}", 9, color=MUTED, right=True)
 
 
-def _draw_tab(canvas, number, label, y, color):
-    x, width = WIDTH - 13.5 * mm, 7.5 * mm
-    height = (20 if number is not None else 9) + 10.5 * len(label)
-    canvas.setFillColor(_tint(color, 0.12))
+def _inner_footer(canvas, page_number, text):
+    left, right = duplex_edges(page_number)
+    on_right = page_number % 2 == 0
+    _text(canvas, right if on_right else left, FOOTER_Y, text, 8, color=MUTED, right=on_right)
+
+
+def _duplex_tabs(config, sections, front_count):
+    tabs = [("总目录", 0, "#36465C")]
+    if front_count > 1:
+        tabs.append(("索引", _index_start(config), INDEX_COLORS[0]))
+    for group in config["groups"]:
+        tabs.append((group["label"], sections[group["sections"][0]["id"]].start, group["color"]))
+    return tabs
+
+
+def _draw_duplex_tabs(canvas, page_number, tabs, active_index):
+    left, right = duplex_edges(page_number)
+    cell = (right - left) / len(tabs)
+    gap = 2.0
+    box_w = cell - gap
+    tab_links = []
+    canvas.saveState()
+    for i, (label, target, color) in enumerate(tabs):
+        x = left + i * cell
+        active = i == active_index
+        canvas.setFillColor(HexColor(color if active else "#F4F5F6"))
+        canvas.roundRect(x, TAB_BOTTOM, box_w, TAB_HEIGHT, 2, fill=1, stroke=0)
+        size = 8.5
+        while size > 6.5 and stringWidth(label, "Handbook-Bold", size) > box_w - 4:
+            size -= 0.25
+        canvas.setFillColor(HexColor("#FFFFFF" if active else "#34414D"))
+        canvas.setFont("Handbook-Bold", size)
+        canvas.drawCentredString(x + box_w / 2, TAB_BOTTOM + (TAB_HEIGHT - size) / 2 + 1.2, label)
+        tab_links.append(((x, TAB_BOTTOM, x + box_w, TAB_BOTTOM + TAB_HEIGHT), target))
+    canvas.restoreState()
+    return tab_links
+
+
+def draw_tab(canvas, slot, tab_count, number, label, color, *, fill_tint=0.12):
+    """Draw a horizontal section tab along the bottom edge."""
+    span = TAB_RIGHT - TAB_LEFT
+    if tab_count <= 9:
+        width = (span - max(tab_count - 1, 0) * TAB_GAP) / max(tab_count, 1)
+        x = TAB_LEFT + slot * (width + TAB_GAP)
+    else:
+        width = min(24 * mm, span)
+        x = TAB_LEFT + (span - width) * slot / max(tab_count - 1, 1)
+    y = TAB_BOTTOM
+    text = label if number is None else f"{number:02} {label}"
+    size = 8.5
+    max_width = width - 5
+    while size > 6.5 and stringWidth(text, "Handbook-Bold", size) > max_width:
+        size -= 0.25
+    canvas.saveState()
+    canvas.setFillColor(_tint(color, fill_tint))
     canvas.setStrokeColor(color)
     canvas.setLineWidth(0.5)
-    canvas.roundRect(x, y - height, width, height, 3, fill=1)
+    canvas.roundRect(x, y, width, TAB_HEIGHT, 2.8, fill=1)
     canvas.setFillColor(color)
-    canvas.rect(x + width - 3.2, y - height, 3.2, height, stroke=0, fill=1)
-    canvas.setFont("Handbook-Bold", 8.5)
-    if number is not None:
-        canvas.drawCentredString(x + 9.5, y - 10, f"{number:02}")
-    for i, char in enumerate(label):
-        canvas.drawCentredString(x + 9.5, y - (22 if number is not None else 13) - i * 10.5, char)
+    canvas.rect(x, y, width, 2.6, stroke=0, fill=1)
+    canvas.setFont("Handbook-Bold", size)
+    canvas.drawCentredString(x + width / 2, y + 7.6, text)
+    canvas.restoreState()
 
 
 def _group_sections(group, sections):
@@ -401,18 +532,31 @@ def _draw_contents(canvas, course, config, sheets, sections):
                 links.append(((LEFT, y - 3, RIGHT, y + 11), entry.start))
                 y -= 15
             y -= 8
-    if y < 51:
+        elif sub_entries := group["sections"][0].get("contents_entries"):
+            entry = entries[0]
+            for pages, subtitle in sub_entries:
+                first_local, last_local = (pages if isinstance(pages, list) else (pages, pages))
+                target_start = entry.page(first_local)
+                target_end = entry.page(last_local)
+                _index_text(canvas, LEFT + 22, y, subtitle, RIGHT - LEFT - 90, 9.5)
+                _text(canvas, RIGHT - 8, y, _page_range(target_start + 1, target_end + 1),
+                      9, color=MUTED, right=True)
+                links.append(((LEFT, y - 3, RIGHT, y + 11), target_start))
+                y -= 15
+            y -= 8
+    if y < 62:
         raise ValueError("目录空间不足")
     return links
 
 
-def _draw_topic_tree(canvas, sheets, sections):
+def _draw_topic_tree(canvas, sheets, sections, tab_count, *, duplex=False):
     rose = HexColor("#894054")
     teal = HexColor(INDEX_COLORS[0])
     _navigation_title(canvas, "组合数学", "考点树", rose, "上半页查纪要点名的重点，下半页按 PPT 章节进入分章索引。")
     _text(canvas, RIGHT, HEIGHT - 83, "目录 · 第 1 页", 9, color=rose, right=True)
     links = [((RIGHT - 75, HEIGHT - 87, RIGHT, HEIGHT - 71), 0)]
-    _draw_tab(canvas, 0, "索引", HEIGHT - 18 * mm, teal)
+    if not duplex:
+        draw_tab(canvas, 0, tab_count, 0, "索引", teal)
     spine, x = LEFT + 9, LEFT + 24
     canvas.setFillColor(_tint(rose, .055))
     canvas.roundRect(LEFT, 389, RIGHT - LEFT, 308, 6, stroke=0, fill=1)
@@ -465,7 +609,7 @@ def _draw_topic_tree(canvas, sheets, sections):
     return links
 
 
-def _draw_topic_sheet(canvas, course, sheet, sections, labels, section_colors, *, note=None, absolute=False):
+def _draw_topic_sheet(canvas, course, sheet, sections, labels, section_colors, *, tab_count, note=None, absolute=False, duplex=False):
     title, group, part, topics = sheet
     color = HexColor(INDEX_COLORS[group % len(INDEX_COLORS)])
     heading = f"{title}（续）" if part else title
@@ -475,7 +619,8 @@ def _draw_topic_sheet(canvas, course, sheet, sections, labels, section_colors, *
             note = "右侧为总册页码。「书」是教材印刷页，「原」是课件张号或讲义的原页序。"
     _navigation_title(canvas, course, heading, color, note)
     _text(canvas, RIGHT, HEIGHT - 83, "返回总目录", 9, color=color, right=True)
-    _draw_tab(canvas, None if absolute else 0, "索引", HEIGHT - 18 * mm, HexColor(INDEX_COLORS[0]))
+    if not duplex:
+        draw_tab(canvas, 0, tab_count, None if absolute else 0, "索引", HexColor(INDEX_COLORS[0]))
     links = [((RIGHT - 73, HEIGHT - 86, RIGHT, HEIGHT - 72), 0)]
 
     left_width = 221
@@ -513,20 +658,45 @@ def _front_pages(course, config, sheets, sections, total):
         for group in config["groups"]
         for entry in group["sections"]
     }
+    duplex = config.get("duplex", False)
+    front_count = _index_start(config) + len(sheets)
+    has_index = bool(sheets or config.get("topic_tree", True))
+    tab_count = (1 if has_index else 0) + len(config["groups"])
+    tabs = _duplex_tabs(config, sections, front_count) if duplex else None
     buffer = BytesIO()
     canvas = Canvas(buffer, pagesize=A4, invariant=True)
-    links = [_draw_contents(canvas, course, config, sheets, sections)]
-    _footer(canvas, 1, total)
-    canvas.showPage()
+    links = []
+
+    def draw_page(draw, active_tab, caption, *args, **kwargs):
+        number = len(links) + 1
+        shift = duplex_body_shift(number) if duplex else 0
+        canvas.saveState()
+        if shift:
+            canvas.translate(shift, 0)
+        page_links = [
+            ((x0 + shift, y0, x1 + shift, y1), destination)
+            for (x0, y0, x1, y1), destination in draw(canvas, *args, **kwargs)
+        ]
+        canvas.restoreState()
+        _footer(canvas, number, total, duplex=duplex)
+        if duplex:
+            if caption:
+                _inner_footer(canvas, number, caption)
+            page_links.extend(_draw_duplex_tabs(canvas, number, tabs, active_tab))
+        links.append(page_links)
+        canvas.showPage()
+
+    contents_caption = f"索引见第 {_index_start(config) + 1}–{front_count} 页" if front_count > 1 else ""
+    draw_page(_draw_contents, 0, contents_caption, course, config, sheets, sections)
     if config.get("topic_tree", True):
-        links.append(_draw_topic_tree(canvas, sheets, sections))
-        _footer(canvas, 2, total)
-        canvas.showPage()
-    for index, sheet in enumerate(sheets, _index_start(config) + 1):
-        links.append(_draw_topic_sheet(canvas, course, sheet, sections, config["index_labels"], section_colors,
-                                       note=config.get("index_note"), absolute=config.get("absolute_page_numbers", False)))
-        _footer(canvas, index, total)
-        canvas.showPage()
+        draw_page(_draw_topic_tree, 1, "考点树 · 总目录见第 1 页", sheets, sections, tab_count, duplex=duplex)
+    for sheet in sheets:
+        draw_page(
+            _draw_topic_sheet, 1, f"{sheet[0]} · 总目录见第 1 页",
+            course, sheet, sections, config["index_labels"], section_colors,
+            tab_count=tab_count, note=config.get("index_note"),
+            absolute=config.get("absolute_page_numbers", False), duplex=duplex,
+        )
     canvas.save()
     return PdfReader(buffer).pages, links
 
@@ -614,13 +784,40 @@ def _add_original_links(writer, section):
             writer.add_annotation(index, link)
 
 
-def _append_section(writer, section, temporary, render):
+def _append_section(writer, section, temporary, render, *, config=None, sections=None, toc_links=None, duplex=False):
+    if section.html_guide:
+        part = temporary / f"section-{section.start}.pdf"
+        render_html_guide(
+            section.source, part,
+            sections=sections,
+            start_page=section.start + 1,
+            duplex=duplex,
+        )
+        writer.append(PdfReader(part), import_outline=False)
+        return section.bookmarks or extract_html_guide_bookmarks(section.source)
+
     if section.source.suffix == ".xml":
         part = temporary / f"section-{section.start}.pdf"
-        render(section.source, part, page_offset=section.start)
+        options = {"duplex": True} if duplex else {}
+        if sections is not None:
+            options["sections"] = sections
+        render(section.source, part, page_offset=section.start, **options)
         reader = PdfReader(part)
         bookmarks = [(reader.get_destination_page_number(item) + 1, item.title) for item in reader.outline]
         writer.append(reader, import_outline=False)
+        return bookmarks
+
+    if section.source.suffix == ".json":
+        part = temporary / f"section-{section.start}.pdf"
+        page_shift = duplex_body_shift if duplex else None
+        _, bookmarks, page_links = render_detailed_toc(
+            section.source, config, sections, part,
+            start_page=section.start + 1, page_shift=page_shift,
+        )
+        writer.append(PdfReader(part), import_outline=False)
+        if toc_links is not None:
+            for offset, page_annots in enumerate(page_links):
+                toc_links[section.start + offset] = page_annots
         return bookmarks
 
     if section.originals:
@@ -634,6 +831,8 @@ def _append_section(writer, section, temporary, render):
     else:
         buffer = BytesIO()
         canvas = Canvas(buffer, pagesize=A4, invariant=True)
+        if duplex:
+            canvas.translate(duplex_body_shift(section.start + 1), 0)
         _text(canvas, LEFT, HEIGHT - 91, section.title, 17, bold=True)
         _text(canvas, LEFT, HEIGHT - 114, "授课教师发布文本 · 原始公式与符号照录", 10, color=MUTED)
         text = canvas.beginText(LEFT, HEIGHT - 150)
@@ -646,8 +845,10 @@ def _append_section(writer, section, temporary, render):
     return section.bookmarks
 
 
-def _draw_grid_dividers(canvas, frames, columns, *, trimmed):
-    left, bottom, right, top = TRIMMED_BODY_FRAME if trimmed else BODY_FRAME
+def _draw_grid_dividers(canvas, frames, columns, *, trimmed, duplex=False):
+    _, bottom, _, top = TRIMMED_BODY_FRAME if trimmed else BODY_FRAME
+    left, right = frames[0][0], frames[columns - 1][2]
+    overhang = 0 if duplex else 0.45 * mm
     canvas.saveState()
     canvas.setStrokeColor(DIVIDER_COLOR)
     canvas.setLineWidth(DIVIDER_WEIGHT)
@@ -656,7 +857,7 @@ def _draw_grid_dividers(canvas, frames, columns, *, trimmed):
         canvas.line(center, bottom + 0.6 * mm, center, top - 0.65 * mm)
     for _, _, _, content_top in frames[columns::columns]:
         y = content_top + 0.88 * mm
-        canvas.line(left - 0.45 * mm, y, right + 0.45 * mm, y)
+        canvas.line(left - overhang, y, right + overhang, y)
     canvas.restoreState()
 
 
@@ -664,15 +865,28 @@ def _add_navigation(writer, course, config, sections, total, front_count):
     buffer = BytesIO()
     canvas = Canvas(buffer, pagesize=A4, invariant=True)
     absolute = config.get("absolute_page_numbers", False)
+    duplex = config.get("duplex", False)
+    tab_offset = 1 if front_count > 1 else 0
+    tab_count = tab_offset + len(config["groups"])
+    tabs = _duplex_tabs(config, sections, front_count) if duplex else None
+    tab_links = {}
     for number, group in enumerate(config["groups"], start=1):
         color = HexColor(group["color"])
         label = group["label"]
-        y = HEIGHT - (35 + 26 * (number - 1)) * mm
         for section in _group_sections(group, sections):
             for page in range(section.start, section.start + section.count):
+                page_num = page + 1
                 sheet = section.sheets[page - section.start] if section.sheets else None
                 if section.source.suffix != ".xml":
-                    _header(canvas, course)
+                    if duplex:
+                        header_x = (
+                            duplex_edges(page_num)[0]
+                            if (section.originals or section.html_guide)
+                            else LEFT + duplex_body_shift(page_num)
+                        )
+                        _text(canvas, header_x, HEIGHT - 39, course, 9, color=MUTED)
+                    else:
+                        _header(canvas, course)
                     source_label = section.title
                     if sheet and not absolute:
                         first, last = sheet.first + 1, sheet.stop
@@ -689,22 +903,37 @@ def _add_navigation(writer, course, config, sections, total, front_count):
                             box = section.originals[ordinal - 1].cropbox
                             scale, left, bottom = _fit_frame(box, frame)
                             canvas.drawCentredString(left + float(box.width) * scale / 2, bottom - 9, f"{source_number:02}")
-                    _text(canvas, LEFT, 32, source_label, 8, color=MUTED)
+                    if duplex:
+                        _inner_footer(canvas, page_num, source_label)
+                    else:
+                        _text(canvas, LEFT, FOOTER_Y, source_label, 8, color=MUTED)
+                elif duplex:
+                    _inner_footer(canvas, page_num, section.title)
                 if sheet and len(sheet.frames) > 1:
-                    _draw_grid_dividers(canvas, sheet.frames, sheet.columns, trimmed=section.trimmed)
-                _footer(canvas, page + 1, total)
-                _draw_tab(canvas, None if absolute else number, label, y, color)
+                    _draw_grid_dividers(canvas, sheet.frames, sheet.columns, trimmed=section.trimmed, duplex=duplex)
+                _footer(canvas, page_num, total, duplex=duplex)
+                if duplex:
+                    tab_links[page] = _draw_duplex_tabs(canvas, page_num, tabs, tab_offset + number)
+                else:
+                    draw_tab(canvas, tab_offset + number - 1, tab_count, None if absolute else number, label, color)
                 canvas.showPage()
     canvas.save()
     for page, overlay in zip(writer.pages[front_count:], PdfReader(buffer).pages, strict=True):
         page.merge_page(overlay)
+    return tab_links
 
 
 def build_print_pack(manifest, output, render):
     config, sheets, sections, total = prepare(manifest, output.parent)
     course = config.get("course_title", manifest.parent.parent.name)
+    duplex = config.get("duplex", False)
     index_start = _index_start(config)
     writer = PdfWriter()
+    if duplex:
+        writer.pdf_header = "%PDF-1.7"
+        preferences = writer.create_viewer_preferences()
+        preferences[NameObject("/Duplex")] = NameObject("/DuplexFlipLongEdge")
+        preferences[NameObject("/PrintScaling")] = NameObject("/None")
     front, links = _front_pages(course, config, sheets, sections, total)
     for page in front:
         writer.add_page(page)
@@ -714,8 +943,10 @@ def build_print_pack(manifest, output, render):
     index_outline = writer.add_outline_item(title="索引", page_number=index_start)
     for title, start, _ in _index_groups(sheets, index_start):
         writer.add_outline_item(title=title, page_number=start, parent=index_outline)
+    toc_links = {}
     bookmarks = {
-        section.start: _append_section(writer, section, output.parent, render)
+        section.start: _append_section(writer, section, output.parent, render,
+                                       config=config, sections=sections, toc_links=toc_links, duplex=duplex)
         for section in sections.values()
     }
     for group in config["groups"]:
@@ -727,11 +958,17 @@ def build_print_pack(manifest, output, render):
                 heading = writer.add_outline_item(title=section.title, page_number=section.start, parent=parent)
             for local_page, label in bookmarks[section.start]:
                 writer.add_outline_item(title=label, page_number=section.page(local_page), parent=heading)
-    _add_navigation(writer, course, config, sections, total, len(front))
+    body_tab_links = _add_navigation(writer, course, config, sections, total, len(front))
     for section in sections.values():
         if section.preserve_links:
             _add_original_links(writer, section)
     for page, annotations in enumerate(links):
+        for rect, index in annotations:
+            writer.add_annotation(page, Link(rect=rect, target_page_index=index))
+    for page, annotations in toc_links.items():
+        for rect, index in annotations:
+            writer.add_annotation(page, Link(rect=rect, target_page_index=index))
+    for page, annotations in body_tab_links.items():
         for rect, index in annotations:
             writer.add_annotation(page, Link(rect=rect, target_page_index=index))
     writer.add_metadata({"/Title": course, "/Subject": "A4 合订打印版"})
@@ -753,10 +990,20 @@ def build_print_pack(manifest, output, render):
     for page, annotations in enumerate(links):
         if destinations(page) != [index for _, index in annotations]:
             raise ValueError(f"第 {page + 1} 页目录或索引链接有误")
+    for page, annotations in toc_links.items():
+        expected = [index for _, index in annotations] + [index for _, index in body_tab_links.get(page, ())]
+        if destinations(page) != expected:
+            raise ValueError(f"第 {page + 1} 页详细目录链接有误")
+    if duplex:
+        for page, annotations in body_tab_links.items():
+            if destinations(page)[-len(annotations):] != [index for _, index in annotations]:
+                raise ValueError(f"第 {page + 1} 页底边导航栏链接有误")
     for section in sections.values():
         if section.source.suffix == ".xml":
             with_contents = ET.parse(section.source).getroot().get("contents", "true") == "true"
-            expected = list(range(section.start, section.start + section.count)) if with_contents else []
+            expected = (list(range(section.start, section.start + section.count)) if with_contents else []) + [
+                index for _, index in body_tab_links.get(section.start, ())
+            ]
             if destinations(section.start) != expected:
                 raise ValueError(f"{section.title} 分册目录链接有误")
     group_pages = [pdf.get_destination_page_number(item) for item in pdf.outline if not isinstance(item, list)]
