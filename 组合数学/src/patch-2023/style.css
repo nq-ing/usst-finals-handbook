@@ -1,0 +1,467 @@
+/* 《组合数学 2023 真题超详精解与五大盲区押题补丁》（16 页高密紧凑 390 风格）
+ * Exact A4 duplex-ready stylesheet: compact padding, zero wasted whitespace, high contrast.
+ */
+
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 8.2pt;
+  line-height: 1.34;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ==================== Color Themes ==================== */
+.theme-orig {
+  --accent: #9f1239;
+  --accent-dark: #7f1030;
+  --accent-soft: #fff1f2;
+  --accent-tint: #fff8f9;
+  --accent-border: #fecdd3;
+  --accent-pill: #ffe4e6;
+}
+
+.theme-tbl {
+  --accent: #1d4ed8;
+  --accent-dark: #1e3a8a;
+  --accent-soft: #eff6ff;
+  --accent-tint: #f8fbff;
+  --accent-border: #bfdbfe;
+  --accent-pill: #dbeafe;
+}
+
+.theme-var {
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --accent-soft: #f0fdfa;
+  --accent-tint: #f7fefc;
+  --accent-border: #99f6e4;
+  --accent-pill: #ccfbf1;
+}
+
+.theme-back {
+  --accent: #c2410c;
+  --accent-dark: #9a3412;
+  --accent-soft: #fff7ed;
+  --accent-tint: #fffbf7;
+  --accent-border: #fdba74;
+  --accent-pill: #ffedd5;
+}
+
+/* ==================== Exact A4 Sheet & Duplex Margins ==================== */
+.sheet {
+  width: 210mm;
+  height: 296.8mm;
+  padding: 6.5mm 8mm 6.5mm 14.5mm; /* Odd: inner 187.5mm x 283.8mm */
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+  page-break-after: always;
+  break-after: page;
+}
+
+.sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.sheet.sheet-odd {
+  padding-left: 14.5mm;
+  padding-right: 8mm;
+}
+
+.sheet.sheet-even {
+  padding-left: 8mm;
+  padding-right: 14.5mm;
+}
+
+/* ==================== Running Header & Footer ==================== */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5mm;
+  border-bottom: 1.5pt solid var(--accent);
+  padding-bottom: 1.2mm;
+  flex: 0 0 auto;
+}
+
+.ph-left {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  min-width: 0;
+}
+
+.ph-badge {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 7.2pt;
+  padding: 0.45mm 2mm;
+  border-radius: 1.1mm;
+  white-space: nowrap;
+}
+
+.ph-title {
+  font-size: 10pt;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.ph-sub {
+  font-size: 7pt;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.ph-page {
+  font-size: 8.4pt;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: var(--accent-pill);
+  padding: 0.4mm 2mm;
+  border-radius: 1.1mm;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+  overflow: hidden;
+}
+
+.page-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 0.6pt solid #cbd5e1;
+  padding-top: 0.9mm;
+  font-size: 6.8pt;
+  color: #64748b;
+}
+
+/* ==================== Compact 390-Style Problem Card (Zero Wasted Space) ==================== */
+.pcard {
+  border: 0.85pt solid var(--accent-border);
+  border-radius: 1.6mm;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pcard-head {
+  background: var(--accent-soft);
+  border-bottom: 0.75pt solid var(--accent-border);
+  padding: 1mm 2mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+}
+
+.pcard-head-l {
+  display: flex;
+  align-items: center;
+  gap: 1.6mm;
+  min-width: 0;
+}
+
+.pid-chip {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 7.3pt;
+  padding: 0.3mm 1.6mm;
+  border-radius: 1mm;
+  white-space: nowrap;
+}
+
+.ptitle {
+  font-size: 8.6pt;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.ptag {
+  font-size: 6.8pt;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.pans-box {
+  background: #ffffff;
+  border: 0.9pt solid var(--accent);
+  color: var(--accent-dark);
+  font-weight: 900;
+  font-size: 7.8pt;
+  padding: 0.35mm 2mm;
+  border-radius: 1mm;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.pcard-body {
+  padding: 1.2mm 2mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05mm;
+}
+
+.p-stmt {
+  background: #f8fafc;
+  border-left: 2.2pt solid var(--accent);
+  padding: 0.85mm 1.8mm;
+  font-size: 7.7pt;
+  line-height: 1.32;
+  color: #0f172a;
+}
+
+.p-steps {
+  font-size: 7.6pt;
+  line-height: 1.33;
+  color: #111827;
+}
+
+.p-steps p {
+  margin: 0 0 0.65mm 0;
+}
+
+.p-steps p:last-child {
+  margin-bottom: 0;
+}
+
+.p-steps ol, .p-steps ul {
+  margin: 0.3mm 0 0.3mm 3.8mm;
+  padding: 0;
+}
+
+.p-steps li {
+  margin-bottom: 0.5mm;
+}
+
+.p-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.p-check {
+  background: #fffbeb;
+  border: 0.65pt solid #fcd34d;
+  border-left: 2.4pt solid #d97706;
+  border-radius: 1mm;
+  padding: 0.7mm 1.6mm;
+  font-size: 7.1pt;
+  line-height: 1.28;
+  color: #78350f;
+}
+
+.p-check.warn {
+  background: #fff1f2;
+  border-color: #fda4af;
+  border-left-color: #be123c;
+  color: #881337;
+}
+
+.p-split {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2mm;
+  align-items: start;
+}
+
+/* ==================== Panels, Callouts, Grids & Tables ==================== */
+.panel {
+  border: 0.8pt solid var(--accent-border);
+  border-radius: 1.6mm;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-head {
+  background: var(--accent-soft);
+  border-bottom: 0.75pt solid var(--accent-border);
+  padding: 0.9mm 2mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+}
+
+.panel-title {
+  font-size: 8.4pt;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.panel-note {
+  font-size: 7pt;
+  color: #475569;
+}
+
+.panel-body {
+  padding: 1.2mm 1.8mm;
+}
+
+.callout {
+  background: var(--accent-tint);
+  border: 0.75pt solid var(--accent-border);
+  border-left: 2.8pt solid var(--accent);
+  border-radius: 1.2mm;
+  padding: 1mm 1.8mm;
+  font-size: 7.5pt;
+  line-height: 1.32;
+}
+
+.callout.warn {
+  background: #fff1f2;
+  border-color: #fda4af;
+  border-left-color: #be123c;
+}
+
+.callout.gold {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  border-left-color: #d97706;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.6mm; }
+.grid-2-wl { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.6mm; }
+.grid-2-wr { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.6mm; }
+
+table.data-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.4pt;
+  line-height: 1.24;
+  font-variant-numeric: tabular-nums;
+}
+
+table.data-tbl th,
+table.data-tbl td {
+  border: 0.5pt solid #cbd5e1;
+  padding: 0.65mm 1.1mm;
+  text-align: center;
+  vertical-align: middle;
+}
+
+table.data-tbl thead th {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 800;
+  border-bottom: 0.9pt solid var(--accent);
+}
+
+table.data-tbl tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+table.data-tbl td.left, table.data-tbl th.left { text-align: left; }
+table.data-tbl td.right, table.data-tbl th.right { text-align: right; }
+table.data-tbl td.row-head, table.data-tbl th.row-head {
+  background: #f1f5f9;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+table.data-tbl tr.hi-row td {
+  background: #fff1f2 !important;
+}
+
+table.data-tbl tr.gold-row td {
+  background: #fffbeb !important;
+}
+
+table.data-tbl.sm {
+  font-size: 6.95pt;
+  line-height: 1.2;
+}
+table.data-tbl.sm th, table.data-tbl.sm td {
+  padding: 0.5mm 0.9mm;
+}
+
+table.data-tbl.xs {
+  font-size: 6.5pt;
+  line-height: 1.16;
+}
+table.data-tbl.xs th, table.data-tbl.xs td {
+  padding: 0.38mm 0.7mm;
+}
+
+.mono {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.93em;
+}
+
+.num-hi {
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.red-hi {
+  font-weight: 800;
+  color: #be123c;
+}
+
+.back-banner {
+  background: linear-gradient(135deg, #9a3412 0%, #c2410c 60%, #ea580c 100%);
+  color: #ffffff;
+  border-radius: 1.8mm;
+  padding: 2mm 3.2mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3mm;
+}
+
+.back-banner h2 {
+  margin: 0;
+  font-size: 11.6pt;
+  font-weight: 900;
+}
+
+.back-banner .sub {
+  font-size: 7.4pt;
+  color: #ffedd5;
+}
+
+.katex {
+  font-size: 0.99em !important;
+}
+
+.overflow-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 9pt;
+  font-weight: 900;
+  padding: 1mm 2mm;
+  z-index: 9999;
+}
