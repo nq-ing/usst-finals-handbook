@@ -1,0 +1,852 @@
+/* 《组合数学全科可枚举大观与速查周期表》32页舒展大字桌边薄册样式表
+ * Exact A4 duplex-ready academic stylesheet, high contrast, zero squinting.
+ */
+
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.38;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ==================== Five Part Academic Color Palettes ==================== */
+.part-cover {
+  --accent: #1e293b;
+  --accent-dark: #0f172a;
+  --accent-soft: #f1f5f9;
+  --accent-tint: #f8fafc;
+  --accent-border: #cbd5e1;
+  --accent-pill: #e2e8f0;
+}
+
+.part-1 {
+  --accent: #9f1239;
+  --accent-dark: #7f1030;
+  --accent-soft: #fff1f2;
+  --accent-tint: #fff8f9;
+  --accent-border: #fecdd3;
+  --accent-pill: #ffe4e6;
+}
+
+.part-2 {
+  --accent: #1d4ed8;
+  --accent-dark: #1e3a8a;
+  --accent-soft: #eff6ff;
+  --accent-tint: #f8fbff;
+  --accent-border: #bfdbfe;
+  --accent-pill: #dbeafe;
+}
+
+.part-3 {
+  --accent: #15803d;
+  --accent-dark: #166534;
+  --accent-soft: #f0fdf4;
+  --accent-tint: #f7fef9;
+  --accent-border: #86efac;
+  --accent-pill: #dcfce7;
+}
+
+.part-4 {
+  --accent: #0e7490;
+  --accent-dark: #155e75;
+  --accent-soft: #ecfeff;
+  --accent-tint: #f5feff;
+  --accent-border: #67e8f9;
+  --accent-pill: #cffafe;
+}
+
+.part-5 {
+  --accent: #c2410c;
+  --accent-dark: #9a3412;
+  --accent-soft: #fff7ed;
+  --accent-tint: #fffbf7;
+  --accent-border: #fdba74;
+  --accent-pill: #ffedd5;
+}
+
+/* ==================== Exact A4 Sheet & Duplex Margins ==================== */
+.sheet {
+  width: 210mm;
+  height: 296.8mm;
+  padding: 7.5mm 8.5mm 7mm 15.5mm; /* Odd page: inner 186mm x 282.3mm */
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+  page-break-after: always;
+  break-after: page;
+}
+
+.sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.sheet.sheet-odd {
+  padding-left: 15.5mm;
+  padding-right: 8.5mm;
+}
+
+.sheet.sheet-even {
+  padding-left: 8.5mm;
+  padding-right: 15.5mm;
+}
+
+/* ==================== Running Header & Footer ==================== */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3mm;
+  border-bottom: 1.6pt solid var(--accent);
+  padding-bottom: 1.6mm;
+  flex: 0 0 auto;
+}
+
+.ph-left {
+  display: flex;
+  align-items: center;
+  gap: 2.2mm;
+  min-width: 0;
+}
+
+.ph-badge {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 7.6pt;
+  padding: 0.6mm 2.2mm;
+  border-radius: 1.2mm;
+  white-space: nowrap;
+  letter-spacing: 0.2pt;
+}
+
+.ph-title {
+  font-size: 10.2pt;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ph-sub {
+  font-size: 7.1pt;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.ph-page {
+  font-size: 9pt;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: var(--accent-pill);
+  padding: 0.5mm 2.2mm;
+  border-radius: 1.2mm;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+  overflow: hidden;
+}
+
+.page-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 0.6pt solid #cbd5e1;
+  padding-top: 1.1mm;
+  font-size: 7pt;
+  color: #64748b;
+}
+
+.page-footer strong {
+  color: #334155;
+}
+
+/* ==================== Cover Page ==================== */
+.cover-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #334155 100%);
+  color: #ffffff;
+  border-radius: 3mm;
+  padding: 5mm 6mm;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-kicker {
+  font-size: 8.2pt;
+  font-weight: 700;
+  color: #fda4af;
+  letter-spacing: 0.6pt;
+  margin-bottom: 1.2mm;
+}
+
+.cover-title {
+  font-size: 20pt;
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 0 0 1.6mm 0;
+  letter-spacing: 0.3pt;
+}
+
+.cover-subtitle {
+  font-size: 9.2pt;
+  color: #e2e8f0;
+  margin: 0 0 2.5mm 0;
+}
+
+.cover-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.cover-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border: 0.6pt solid rgba(255, 255, 255, 0.28);
+  color: #f8fafc;
+  font-size: 7.6pt;
+  font-weight: 600;
+  padding: 0.8mm 2.4mm;
+  border-radius: 99px;
+}
+
+.cover-pill.gold {
+  background: #fef3c7;
+  color: #78350f;
+  border-color: #f59e0b;
+  font-weight: 800;
+}
+
+.cover-guide-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2.2mm;
+}
+
+.guide-step {
+  background: #f8fafc;
+  border: 0.8pt solid #cbd5e1;
+  border-top: 2.2pt solid #9f1239;
+  border-radius: 1.8mm;
+  padding: 2mm 2.6mm;
+  font-size: 7.7pt;
+  line-height: 1.35;
+}
+
+.guide-step.g2 { border-top-color: #1d4ed8; }
+.guide-step.g3 { border-top-color: #c2410c; }
+
+.guide-step h4 {
+  margin: 0 0 0.8mm 0;
+  font-size: 8.3pt;
+  color: #0f172a;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2mm 3mm;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.toc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8mm;
+}
+
+.toc-section {
+  border: 0.8pt solid var(--accent-border);
+  border-radius: 2mm;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.toc-sec-head {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 8.4pt;
+  padding: 1.2mm 2.5mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toc-sec-head span.pages {
+  font-size: 7.4pt;
+  background: rgba(255,255,255,0.2);
+  padding: 0.2mm 1.8mm;
+  border-radius: 1mm;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 1mm 2mm;
+}
+
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5mm;
+  padding: 0.75mm 0.8mm;
+  border-bottom: 0.4pt dashed #e2e8f0;
+  font-size: 7.8pt;
+}
+
+.toc-item:last-child {
+  border-bottom: none;
+}
+
+.toc-item a {
+  text-decoration: none;
+  color: #0f172a;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  gap: 1.5mm;
+}
+
+.toc-item .ti-title {
+  font-weight: 600;
+  color: #111827;
+}
+
+.toc-item .ti-sub {
+  font-size: 7pt;
+  color: #64748b;
+  margin-left: 1mm;
+  font-weight: 400;
+}
+
+.toc-item .ti-pg {
+  flex: 0 0 auto;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 0.5pt solid var(--accent-border);
+  padding: 0.15mm 1.6mm;
+  border-radius: 1mm;
+  font-size: 7.5pt;
+}
+
+.toc-item.gold-row {
+  background: #fffbeb;
+  border-radius: 1mm;
+  margin: 0.3mm -0.5mm;
+  padding: 0.9mm 1.3mm;
+}
+
+.toc-item.gold-row .ti-pg {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
+}
+
+/* ==================== Generic Panels, Callouts, Grids ==================== */
+.panel {
+  border: 0.8pt solid var(--accent-border);
+  border-radius: 1.8mm;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-head {
+  background: var(--accent-soft);
+  border-bottom: 0.8pt solid var(--accent-border);
+  padding: 1.1mm 2.4mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+}
+
+.panel-title {
+  font-size: 8.6pt;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.panel-note {
+  font-size: 7.2pt;
+  color: #475569;
+}
+
+.panel-body {
+  padding: 1.5mm 2.2mm;
+}
+
+.callout {
+  background: var(--accent-tint);
+  border: 0.8pt solid var(--accent-border);
+  border-left: 3pt solid var(--accent);
+  border-radius: 1.4mm;
+  padding: 1.4mm 2.4mm;
+  font-size: 7.8pt;
+  line-height: 1.35;
+}
+
+.callout.warn {
+  background: #fff1f2;
+  border-color: #fda4af;
+  border-left-color: #be123c;
+}
+
+.callout.gold {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  border-left-color: #d97706;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2mm; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8mm; }
+.grid-2-uneven { display: grid; grid-template-columns: 1.18fr 1fr; gap: 2mm; }
+.grid-2-wideleft { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2mm; }
+.grid-2-wideright { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2mm; }
+
+/* ==================== Data Tables (High Contrast, Anti-Squint) ==================== */
+table.data-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.8pt;
+  line-height: 1.28;
+  font-variant-numeric: tabular-nums;
+}
+
+table.data-tbl th,
+table.data-tbl td {
+  border: 0.5pt solid #cbd5e1;
+  padding: 0.85mm 1.3mm;
+  text-align: center;
+  vertical-align: middle;
+}
+
+table.data-tbl thead th {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 800;
+  border-bottom: 1pt solid var(--accent);
+}
+
+table.data-tbl tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+table.data-tbl td.left, table.data-tbl th.left {
+  text-align: left;
+}
+
+table.data-tbl td.right, table.data-tbl th.right {
+  text-align: right;
+}
+
+table.data-tbl td.row-head, table.data-tbl th.row-head {
+  background: #f1f5f9;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+table.data-tbl tr.zebra-group td {
+  border-top: 1pt solid #94a3b8;
+}
+
+table.data-tbl tr.collide-row td {
+  background: #fff1f2 !important;
+}
+
+table.data-tbl.lg {
+  font-size: 8.6pt;
+  line-height: 1.34;
+}
+
+table.data-tbl.lg th,
+table.data-tbl.lg td {
+  padding: 1.15mm 1.5mm;
+}
+
+table.data-tbl.xl {
+  font-size: 9pt;
+  line-height: 1.36;
+}
+
+table.data-tbl.xl th,
+table.data-tbl.xl td {
+  padding: 1.35mm 1.5mm;
+}
+
+table.data-tbl.sm {
+  font-size: 7.2pt;
+  line-height: 1.22;
+}
+
+table.data-tbl.sm th,
+table.data-tbl.sm td {
+  padding: 0.62mm 1mm;
+}
+
+table.data-tbl.xs {
+  font-size: 6.7pt;
+  line-height: 1.18;
+}
+
+table.data-tbl.xs th,
+table.data-tbl.xs td {
+  padding: 0.45mm 0.8mm;
+}
+
+.mono {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.94em;
+}
+
+.num-hi {
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.badge-warn {
+  display: inline-block;
+  background: #be123c;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 6.4pt;
+  padding: 0.15mm 1.1mm;
+  border-radius: 0.8mm;
+  vertical-align: middle;
+  margin-right: 0.8mm;
+}
+
+.badge-tag {
+  display: inline-block;
+  background: var(--accent-pill);
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: 6.6pt;
+  padding: 0.15mm 1.2mm;
+  border-radius: 0.8mm;
+  white-space: nowrap;
+}
+
+/* ==================== Rook Board Cards ==================== */
+.boards-grid-16 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 1.7mm;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.boards-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 1.9mm;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.boards-grid-10 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 2mm;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.board-card {
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 1.6mm;
+  background: #ffffff;
+  padding: 1.3mm 1.6mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.board-card.collide {
+  border: 1.2pt solid #be123c;
+  background: #fffafb;
+}
+
+.bc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1mm;
+  border-bottom: 0.5pt solid #e2e8f0;
+  padding-bottom: 0.6mm;
+}
+
+.bc-id {
+  font-weight: 900;
+  font-size: 7.8pt;
+  color: #9f1239;
+  white-space: nowrap;
+}
+
+.bc-fp {
+  font-family: "SF Mono", "Menlo", monospace;
+  font-size: 6.7pt;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 0.15mm 1mm;
+  border-radius: 0.8mm;
+  white-space: nowrap;
+}
+
+.board-card.collide .bc-fp {
+  background: #ffe4e6;
+  color: #9f1239;
+}
+
+.bc-mid {
+  display: flex;
+  align-items: center;
+  gap: 1.5mm;
+  margin: 0.6mm 0;
+  min-height: 0;
+}
+
+.bc-svg {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bc-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5mm;
+}
+
+.bc-poly {
+  font-size: 7.4pt;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.22;
+}
+
+.bc-cut {
+  font-size: 6.4pt;
+  color: #475569;
+  line-height: 1.2;
+}
+
+.bc-disc {
+  font-size: 6.4pt;
+  font-weight: 700;
+  color: #be123c;
+  background: #ffe4e6;
+  padding: 0.2mm 0.9mm;
+  border-radius: 0.7mm;
+  line-height: 1.18;
+}
+
+.bc-foot {
+  border-top: 0.5pt dashed #cbd5e1;
+  padding-top: 0.55mm;
+  font-size: 6.5pt;
+  color: #334155;
+  display: flex;
+  justify-content: space-between;
+  gap: 1mm;
+  white-space: nowrap;
+}
+
+.bc-foot strong {
+  color: #0f172a;
+}
+
+/* Big board cards (10 per page, 2x5) */
+.big-card {
+  border: 0.9pt solid var(--accent-border);
+  border-radius: 1.8mm;
+  background: #ffffff;
+  padding: 1.8mm 2.2mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.big-card .bc-mid {
+  gap: 2.5mm;
+  margin: 1mm 0;
+}
+
+.big-card .bc-poly {
+  font-size: 8.6pt;
+}
+
+.big-card .bc-cut {
+  font-size: 7.3pt;
+}
+
+.big-card .bc-foot {
+  font-size: 7.4pt;
+}
+
+/* ==================== Tree & Topology SVG Grids ==================== */
+.tree-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.4mm;
+}
+
+.tree-cell {
+  border: 0.6pt solid #cbd5e1;
+  border-radius: 1.3mm;
+  padding: 0.9mm 1.1mm;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4mm;
+}
+
+.tree-meta {
+  font-size: 6.5pt;
+  color: #334155;
+  text-align: center;
+  line-height: 1.18;
+}
+
+.topo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5mm;
+}
+
+.topo-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5mm;
+}
+
+.topo-card {
+  border: 0.7pt solid var(--accent-border);
+  border-radius: 1.4mm;
+  padding: 1.1mm 1.3mm;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5mm;
+}
+
+.topo-title {
+  font-size: 7.2pt;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.topo-formula {
+  font-size: 6.8pt;
+  color: #334155;
+  line-height: 1.22;
+}
+
+/* ==================== Formula Expansion Strip ==================== */
+.formula-strip {
+  background: #f8fafc;
+  border: 0.7pt solid #cbd5e1;
+  border-radius: 1.4mm;
+  padding: 1.2mm 2mm;
+  font-size: 7.8pt;
+  line-height: 1.35;
+}
+
+.formula-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2mm;
+  padding: 0.7mm 0;
+  border-bottom: 0.4pt dashed #e2e8f0;
+}
+
+.formula-row:last-child {
+  border-bottom: none;
+}
+
+/* ==================== Golden Back Cover (p.32) ==================== */
+.backcover-banner {
+  background: linear-gradient(135deg, #9a3412 0%, #c2410c 60%, #ea580c 100%);
+  color: #ffffff;
+  border-radius: 2mm;
+  padding: 2.2mm 3.6mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3mm;
+}
+
+.backcover-banner h2 {
+  margin: 0;
+  font-size: 12.2pt;
+  font-weight: 900;
+  letter-spacing: 0.2pt;
+}
+
+.backcover-banner .sub {
+  font-size: 7.8pt;
+  color: #ffedd5;
+}
+
+/* ==================== KaTeX Tuning & Overflow Sentinel ==================== */
+.katex {
+  font-size: 1.0em !important;
+}
+
+.overflow-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 9pt;
+  font-weight: 900;
+  padding: 1mm 2mm;
+  z-index: 9999;
+}
